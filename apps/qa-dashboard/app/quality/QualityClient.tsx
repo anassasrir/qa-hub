@@ -115,13 +115,7 @@ const RATING_STYLES: Record<
 };
 
 const PROJECT_SONAR_MAP: Record<string, string> = {
-  "shop-frontend": "acme_shop-frontend",
-  "shop-backend": "acme_shop-backend",
-  "retail-frontend": "acme_shop-front",
-  "shop-advisory-backend": "acme_welearn-back",
-  "shop-algo-service": "acme_algo-service",
-  "advisory-frontend": "acme_advisory-frontend",
-  dashboard: "acme_qa-suite",
+  "demo-ecommerce": "demo-ecommerce",
 };
 
 function SonarRatingCircle({
@@ -166,7 +160,7 @@ function SonarRatings({
 }) {
   const sonar = metrics.sonar;
   const details = sonar?.details || {};
-  const sonarId = PROJECT_SONAR_MAP[projectId] || `acme_${projectId}`;
+  const sonarId = PROJECT_SONAR_MAP[projectId] || projectId;
   const sonarUrl = `https://sonarcloud.io/project/overview?id=${sonarId}`;
 
   const containerClassName = `flex items-start p-2 rounded-xl border transition-all relative group/cell mt-2 w-full ${

@@ -4,16 +4,10 @@ import path from "path";
 
 const SONAR_URL = (process.env.SONAR_URL || "https://sonarcloud.io").trim();
 const SONAR_TOKEN = process.env.SONAR_TOKEN?.trim();
-const SONAR_ORGANIZATION = (process.env.SONAR_ORGANIZATION || "acme").trim();
+const SONAR_ORGANIZATION = (process.env.SONAR_ORGANIZATION || "").trim();
 
 const PROJECT_SONAR_MAP: Record<string, string> = {
-  "shop-frontend": "acme_shop-frontend",
-  "shop-backend": "acme_shop-backend",
-  "retail-frontend": "acme_shop-front",
-  "shop-advisory-backend": "acme_welearn-back",
-  "shop-algo-service": "acme_algo-service",
-  "advisory-frontend": "acme_advisory-frontend",
-  "qa-suite": "acme_qa-dashboard", // Mise à jour de la clé probable
+  "demo-ecommerce": "demo-ecommerce",
 };
 
 const METRICS = [
