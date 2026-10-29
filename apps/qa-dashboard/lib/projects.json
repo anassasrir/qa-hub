@@ -1,51 +1,8 @@
 [
   {
-    "id": "retail-frontend",
-    "projectId": "22710975",
-    "url": "https://gitlab.com/acme/frontend/retail-frontend.git",
-    "branch": "develop",
-    "coverageJob": "check-all"
-  },
-  {
-    "id": "shop-frontend",
-    "projectId": "48197485",
-    "url": "https://gitlab.com/acme/frontend/shop-frontend.git",
-    "branch": "main",
-    "coverageJob": "quality:test"
-  },
-  {
-    "id": "advisory-frontend",
-    "projectId": "13987762",
-    "url": "https://gitlab.com/acme/frontend/advisory-frontend.git",
-    "branch": "cabp-rebased-master",
-    "coverageJob": "test:unit"
-  },
-  {
-    "id": "shop-backend",
-    "projectId": "24810527",
-    "url": "https://gitlab.com/acme/backend/shop-backend.git",
-    "branch": "main",
-    "coverageJob": "quality:coverage"
-  },
-  {
-    "id": "shop-advisory-backend",
-    "projectId": "13921080",
-    "url": "https://gitlab.com/acme/backend/shop-advisory-backend.git",
-    "branch": "develop",
-    "coverageJob": "quality:simplecov"
-  },
-  {
-    "id": "qa-suite",
-    "projectId": "77837137",
-    "url": "https://gitlab.com/acme/frontend/qa/qa-suite.git",
-    "branch": "main",
-    "coverageJob": "quality-gate"
-  },
-  {
-    "id": "shop-algo-service",
-    "projectId": "19653524",
-    "url": "https://gitlab.com/acme/backend/algo-service.git",
-    "branch": "main",
-    "coverageJob": "shop-algo-service-coverage"
+    "id": "demo-ecommerce",
+    "projectId": "demo-ecommerce",
+    "url": "https://github.com/example/demo-ecommerce-qa/actions",
+    "branch": "main"
   }
 ]

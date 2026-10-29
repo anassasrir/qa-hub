@@ -10,22 +10,9 @@ export interface ProjectConfig {
   excludeKeywords?: string[];
 }
 
-export const PROJECTS_CONFIG: ProjectConfig[] = [
-  { id: "all", label: "Tous les projets" },
-  { id: "demo-ecommerce", label: "Demo Store", keywords: ["demo", "ecommerce", "store"] },
-  {
-    id: "shop",
-    label: "SHOP",
-    keywords: ["shop", "shop", "retail"],
-  },
-  { id: "demo", label: "DemoStore", keywords: ["demo", "demo-store", "shop"] },
-  { id: "crm", label: "CRM", keywords: ["crm", "crm"] },
-  {
-    id: "advisory",
-    label: "Advisory",
-    keywords: ["advisory", "wsc", "cabp", "vpl"],
-  },
-];
+import rawProjects from "../lib/projects-registry.json";
+
+export const PROJECTS_CONFIG: ProjectConfig[] = rawProjects as ProjectConfig[];
 
 export interface ProjectSelectorProps {
   selectedProject: string;

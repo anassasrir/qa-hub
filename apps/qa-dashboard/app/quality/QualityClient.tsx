@@ -89,29 +89,10 @@ function TrendBadge({ trend }: { trend?: MetricTrend }) {
 }
 
 const PROJECT_COMPONENTS_MAP: Record<string, string[]> = {
-  demo: ["shop-frontend", "shop-backend"],
-  crm: ["shop-frontend", "shop-backend"], // Shared components
-  shop: ["retail-frontend", "shop-advisory-backend", "shop-algo-service"],
-  advisory: ["advisory-frontend", "shop-advisory-backend"],
-  dashboard: ["dashboard"],
+  "demo-ecommerce": ["demo-ecommerce"],
 };
 
 function getParentProjectId(componentId: string): string {
-  if (["shop-frontend", "shop-backend"].includes(componentId))
-    return "demo";
-  if (
-    [
-      "retail-frontend",
-      "shop-advisory-backend",
-      "shop-algo-service",
-    ].includes(componentId)
-  )
-    return "shop";
-  if (["advisory-frontend", "shop-advisory-backend"].includes(componentId))
-    return "advisory";
-  if (componentId === "dashboard") return "dashboard";
-  if (componentId === "crm") return "crm";
-
   for (const [projectId, components] of Object.entries(
     PROJECT_COMPONENTS_MAP,
   )) {
