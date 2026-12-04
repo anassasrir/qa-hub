@@ -1,0 +1,33 @@
+# Modèle dev-standards (DEP-01) — appliqué par scripts/apply-automation.mjs.
+# main : branche cible des PR (main, ou staging pour le flux « staging »).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: main
+    schedule:
+      interval: daily
+      time: "03:00"
+      timezone: Europe/Paris
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Les types Node suivent le runtime (.nvmrc, engines), pas l'inverse.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

@@ -2,3 +2,13 @@ packages:
   - 'apps/*'
   - 'packages/*'
   - 'tools/*'
+allowBuilds:
+  esbuild: true
+overrides:
+  "adm-zip@0.5.18": "^0.6.0"
+  "postcss@8.4.31": "^8.5.12"
+  "next@15.5.28": "^15.5.29"
+minimumReleaseAgeExclude:
+  - "adm-zip@0.6.0"
+  - "postcss@8.5.12"
+  - "next@15.5.29"
