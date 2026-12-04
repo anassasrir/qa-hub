@@ -19,7 +19,7 @@
     "next": "15.5.28",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "recharts": "2.15.4",
+    "recharts": "3.11.3",
     "unzipper": "^0.12.3"
   },
   "devDependencies": {
