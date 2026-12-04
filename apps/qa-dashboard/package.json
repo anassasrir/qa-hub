@@ -13,7 +13,7 @@
     "sync:sonar": "tsx lib/syncSonar.ts"
   },
   "dependencies": {
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.5.18",
     "axios": "^1.7.9",
     "lucide-react": "0.475.0",
     "next": "15.5.28",
