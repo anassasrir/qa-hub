@@ -72,6 +72,15 @@ pnpm dashboard:dev
 
 Accédez à `http://localhost:3000` pour visualiser le dashboard aux couleurs du projet démo.
 
+### Vérifier le code
+```bash
+pnpm typecheck        # types de tous les paquets
+pnpm lint             # ESLint (dashboard)
+pnpm test:dashboard   # tests unitaires du dashboard (Vitest)
+```
+
+Ces trois commandes tournent dans la CI à chaque pull request.
+
 ---
 
 ## 📖 Documentation Officielle
