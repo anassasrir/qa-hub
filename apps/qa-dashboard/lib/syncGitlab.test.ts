@@ -173,7 +173,8 @@ describe("syncGitlab", () => {
       });
       
       vi.mocked(fs.readdirSync).mockImplementation(((dir: fs.PathLike) => {
-          const dirStr = dir.toString();
+          // Normalise les séparateurs : path.join produit des « \ » sous Windows.
+          const dirStr = dir.toString().replace(/\\/g, "/");
           if (dirStr.match(/\/\d+$/)) return ["artifact"];
           if (dirStr.endsWith("/artifact")) return ["2026-09-22T08-13-31-821Z"];
           if (dirStr.endsWith("/2026-09-22T08-13-31-821Z")) return ["test-results"];
@@ -261,7 +262,8 @@ describe("syncGitlab", () => {
       });
       
       vi.mocked(fs.readdirSync).mockImplementation(((dir: fs.PathLike) => {
-          if (dir.toString().match(/\/\d+$/)) return ["results.json"];
+          if (dir.toString().replace(/\\/g, "/").match(/\/\d+$/))
+            return ["results.json"];
           return [];
       }) as unknown as typeof fs.readdirSync);
       
