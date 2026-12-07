@@ -8,6 +8,7 @@ import {
 import { VisualRunData } from "./parseVisual";
 import fs from "fs";
 import axios, { AxiosInstance } from "axios";
+import { toPosix } from "../test/paths";
 
 // Mock dependencies
 vi.mock("fs", () => ({
@@ -173,8 +174,7 @@ describe("syncGitlab", () => {
       });
       
       vi.mocked(fs.readdirSync).mockImplementation(((dir: fs.PathLike) => {
-          // Normalise les séparateurs : path.join produit des « \ » sous Windows.
-          const dirStr = dir.toString().replace(/\\/g, "/");
+          const dirStr = toPosix(dir);
           if (dirStr.match(/\/\d+$/)) return ["artifact"];
           if (dirStr.endsWith("/artifact")) return ["2026-09-22T08-13-31-821Z"];
           if (dirStr.endsWith("/2026-09-22T08-13-31-821Z")) return ["test-results"];
@@ -262,8 +262,7 @@ describe("syncGitlab", () => {
       });
       
       vi.mocked(fs.readdirSync).mockImplementation(((dir: fs.PathLike) => {
-          if (dir.toString().replace(/\\/g, "/").match(/\/\d+$/))
-            return ["results.json"];
+          if (toPosix(dir).match(/\/\d+$/)) return ["results.json"];
           return [];
       }) as unknown as typeof fs.readdirSync);
       

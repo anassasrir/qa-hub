@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { parsePlaywrightJson, getAllRuns } from "./parseResults";
 import fs from "fs";
+import { toPosix } from "../test/paths";
 import { RunData } from "./utils";
 
 vi.mock("fs", () => ({
@@ -143,7 +144,7 @@ describe("parseResults", () => {
   describe("getAllRuns", () => {
     it("should handle errors in CI run parsing", () => {
       vi.mocked(fs.existsSync).mockImplementation((p) =>
-        p.toString().includes("public/runs"),
+        toPosix(p).includes("public/runs"),
       );
       vi.mocked(fs.readdirSync).mockReturnValue(["bad-run"] as unknown as ReturnType<typeof fs.readdirSync>);
       vi.mocked(fs.readFileSync).mockImplementation(() => {
@@ -159,11 +160,11 @@ describe("parseResults", () => {
 
       vi.mocked(fs.existsSync).mockImplementation(
         (p) =>
-          p.toString().includes("artifact") ||
-          p.toString().includes("public/runs"),
+          toPosix(p).includes("artifact") ||
+          toPosix(p).includes("public/runs"),
       );
       vi.mocked(fs.readdirSync).mockImplementation(((p: fs.PathLike) => {
-        if (p.toString().includes("artifact")) return ["run-local-1"];
+        if (toPosix(p).includes("artifact")) return ["run-local-1"];
         return [];
       }) as unknown as typeof fs.readdirSync);
       vi.mocked(fs.lstatSync).mockReturnValue({
@@ -187,10 +188,10 @@ describe("parseResults", () => {
     it("should read CI runs and fix attachment paths", () => {
       process.env.CI = "true";
       vi.mocked(fs.existsSync).mockImplementation((p) =>
-        p.toString().includes("public/runs"),
+        toPosix(p).includes("public/runs"),
       );
       vi.mocked(fs.readdirSync).mockImplementation(((p: fs.PathLike) => {
-        if (p.toString().includes("public/runs")) return ["run-ci-1"];
+        if (toPosix(p).includes("public/runs")) return ["run-ci-1"];
         return [];
       }) as unknown as typeof fs.readdirSync);
 
@@ -220,8 +221,8 @@ describe("parseResults", () => {
       vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify(mockCiRun));
       vi.mocked(fs.existsSync).mockImplementation(
         (p) =>
-          p.toString().includes("results.json") ||
-          p.toString().includes("public/runs"),
+          toPosix(p).includes("results.json") ||
+          toPosix(p).includes("public/runs"),
       );
 
       const runs = getAllRuns();
@@ -242,7 +243,7 @@ describe("parseResults", () => {
       vi.mocked(fs.existsSync).mockReturnValue(false); // Simplest way to return empty then inject
 
       vi.mocked(fs.existsSync).mockImplementation((p) =>
-        p.toString().includes("public/runs"),
+        toPosix(p).includes("public/runs"),
       );
       vi.mocked(fs.readdirSync).mockImplementation((() => [
         "ci-folder",
@@ -250,9 +251,9 @@ describe("parseResults", () => {
       ]) as unknown as typeof fs.readdirSync);
 
       vi.mocked(fs.readFileSync).mockImplementation((p) => {
-        if (p.toString().includes("ci-folder"))
+        if (toPosix(p).includes("ci-folder"))
           return JSON.stringify({ id: "CI-1", date: "2023-01-01", tests: [] });
-        if (p.toString().includes("local-folder"))
+        if (toPosix(p).includes("local-folder"))
           return JSON.stringify({
             id: "Local Run - 1",
             date: "2023-01-02",
@@ -297,8 +298,8 @@ describe("parseResults", () => {
       vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify(mockCiRun));
       vi.mocked(fs.existsSync).mockImplementation(
         (p) =>
-          p.toString().includes("results.json") ||
-          p.toString().includes("public/runs"),
+          toPosix(p).includes("results.json") ||
+          toPosix(p).includes("public/runs"),
       );
 
       const runs = getAllRuns();
