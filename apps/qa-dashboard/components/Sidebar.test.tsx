@@ -12,13 +12,13 @@ vi.mock("next/navigation", () => ({
 describe("Sidebar", () => {
   it("should render all navigation links in top header and not contain Accueil", () => {
     render(<Sidebar />);
-    expect(screen.getByText("Demo Store QA Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("QA Engineering Hub")).toBeInTheDocument();
     expect(screen.queryByText("Accueil")).not.toBeInTheDocument();
     expect(screen.getByText("Tableau de bord")).toBeInTheDocument();
     expect(screen.getByText("Comparaison des Runs")).toBeInTheDocument();
 
     // Check brand logo links to dashboard cleanly without ?project=all
-    const brandLogo = screen.getByText("Demo Store QA Dashboard").closest("a");
+    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
     expect(brandLogo).toHaveAttribute("href", "/dashboard");
 
     // Check dashboard link default
@@ -34,7 +34,7 @@ describe("Sidebar", () => {
     );
     render(<Sidebar />);
 
-    const brandLogo = screen.getByText("Demo Store QA Dashboard").closest("a");
+    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
     expect(brandLogo).toHaveAttribute("href", "/dashboard");
 
     const dashboardLink = screen.getByText("Tableau de bord").closest("a");
@@ -51,17 +51,17 @@ describe("Sidebar", () => {
 
   it("should include project param in links if present", () => {
     vi.mocked(useSearchParams).mockReturnValue(
-      new URLSearchParams("project=demo") as unknown as ReturnType<
+      new URLSearchParams("project=demo-ecommerce") as unknown as ReturnType<
         typeof useSearchParams
       >,
     );
     render(<Sidebar />);
 
-    const brandLogo = screen.getByText("Demo Store QA Dashboard").closest("a");
-    expect(brandLogo).toHaveAttribute("href", "/dashboard?project=demo");
+    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
+    expect(brandLogo).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
 
     const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveAttribute("href", "/dashboard?project=demo");
+    expect(dashboardLink).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
   });
 
   it("should open and close mobile menu when mobile toggle button is clicked", () => {

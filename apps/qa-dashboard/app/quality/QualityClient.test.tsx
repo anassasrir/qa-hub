@@ -52,6 +52,8 @@ const mockProjects: ProjectQuality[] = [
     id: "shop-frontend",
     label: "shop-frontend",
     type: "frontend",
+    parentProjectId: "demo",
+    sonarKey: "acme_shop-frontend",
     metrics: {
       sonar: {
         label: "Sonar",
@@ -122,6 +124,7 @@ const mockProjects: ProjectQuality[] = [
     id: "shop-backend",
     label: "shop-backend",
     type: "backend",
+    parentProjectId: "demo",
     metrics: {
       sonar: {
         label: "Sonar",
@@ -320,10 +323,17 @@ describe("QualityClient", () => {
   });
 
   it("handles projects with missing data gracefully", () => {
+    const partialProject: ProjectQuality = {
+      ...mockProjects[1],
+      id: "partial-frontend",
+      label: "partial-frontend",
+      parentProjectId: "shop",
+    };
     mockSearchParams = new URLSearchParams("project=shop");
-    render(<QualityClient projects={mockProjects} />);
-    
-    expect(screen.getByText("retail-frontend")).toBeInTheDocument();
+    render(<QualityClient projects={[...mockProjects, partialProject]} />);
+
+    expect(screen.getByText("partial-frontend")).toBeInTheDocument();
+    expect(screen.queryByText("shop-frontend")).not.toBeInTheDocument();
     expect(screen.getAllByText("N/A").length).toBeGreaterThan(0);
   });
 
@@ -348,16 +358,13 @@ describe("QualityClient", () => {
     expect(ratingsA.length).toBeGreaterThan(0);
   });
 
-  it("renders Sonar as a div when not in project view", () => {
-    mockSearchParams = new URLSearchParams(""); 
+  it("renders Sonar as a link in the all-projects view too", () => {
+    mockSearchParams = new URLSearchParams("");
     render(<QualityClient projects={mockProjects} />);
-    // On cherche le texte Sonar mais on ignore celui du filtre (qui est un bouton)
-    // On cible celui qui est dans une div cursor-default
-    const sonarTitle = screen.getAllByText("Sonar").find(el => el.closest('div.cursor-default'));
-    expect(sonarTitle).toBeDefined();
-    const sonarContainer = sonarTitle!.closest('div.cursor-default');
-    expect(sonarContainer).toBeInTheDocument();
-    expect(sonarContainer?.tagName).toBe("DIV");
+    const sonarLinks = screen
+      .getAllByRole("link")
+      .filter((l) => l.getAttribute("href")?.includes("sonarcloud.io"));
+    expect(sonarLinks.length).toBeGreaterThan(0);
   });
 
   it("renders Sonar as a link when in project view", () => {

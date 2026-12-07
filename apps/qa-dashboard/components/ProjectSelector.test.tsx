@@ -15,24 +15,20 @@ describe("ProjectSelector", () => {
     );
 
     expect(screen.getByText("Tous les projets")).toBeInTheDocument();
-    expect(screen.getByText("SHOP")).toBeInTheDocument();
-    expect(screen.getByText("DemoStore")).toBeInTheDocument();
-    expect(screen.getByText("CRM")).toBeInTheDocument();
-    expect(screen.getByText("Advisory")).toBeInTheDocument();
-    //expect(screen.getByText("QA Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("Demo Store QA Hub")).toBeInTheDocument();
   });
 
   it("should highlight the selected project", () => {
     render(
       <ProjectSelector
-        selectedProject="demo"
+        selectedProject="demo-ecommerce"
         onProjectChange={mockOnProjectChange}
       />,
     );
 
-    const demo-storeButton = screen.getByText("DemoStore");
-    expect(demo-storeButton).toHaveClass("bg-white");
-    expect(demo-storeButton).toHaveClass("text-blue-600");
+    const demoButton = screen.getByText("Demo Store QA Hub");
+    expect(demoButton).toHaveClass("bg-white");
+    expect(demoButton).toHaveClass("text-blue-600");
   });
 
   it("should call onProjectChange when a button is clicked", () => {
@@ -43,14 +39,14 @@ describe("ProjectSelector", () => {
       />,
     );
 
-    fireEvent.click(screen.getByText("DemoStore"));
-    expect(mockOnProjectChange).toHaveBeenCalledWith("demo");
+    fireEvent.click(screen.getByText("Demo Store QA Hub"));
+    expect(mockOnProjectChange).toHaveBeenCalledWith("demo-ecommerce");
   });
 
   it('should call onProjectChange("all") when reset button is clicked', () => {
     render(
       <ProjectSelector
-        selectedProject="demo"
+        selectedProject="demo-ecommerce"
         onProjectChange={mockOnProjectChange}
       />,
     );

@@ -22,7 +22,7 @@ describe("GeneratorClient", () => {
 
   it("should render Google Gem by default", () => {
     render(<GeneratorClient />);
-    expect(screen.getByText("Démarrer le Gem Demo Store PO")).toBeInTheDocument();
+    expect(screen.getByText("Démarrer le Gem QA PO Assistant")).toBeInTheDocument();
   });
 
   it("should support switching to Option C (Offline) and inputting text", () => {

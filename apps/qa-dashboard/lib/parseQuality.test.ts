@@ -1,10 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { formatMetric, getQualityData } from "./parseQuality";
 import fs from "fs";
+import { toPosix } from "../test/paths";
 
 vi.mock("fs", () => ({
   default: {
     readFileSync: vi.fn(),
+    readdirSync: vi.fn(),
     existsSync: vi.fn(),
     statSync: vi.fn(),
   },
@@ -130,12 +132,18 @@ describe("parseQuality", () => {
       const mockReadFileSync = vi.mocked(fs.readFileSync);
       const mockStatSync = vi.mocked(fs.statSync);
 
-      // Mock that only qa-suite/eslint.json exists
-      mockExistsSync.mockImplementation((p: import("fs").PathLike) =>
-        p.toString().endsWith("qa-suite/eslint.json"),
-      );
-      mockReadFileSync.mockReturnValue(
-        JSON.stringify({ errors: 0, warnings: 2 }),
+      // Un projet « dashboard » enregistré dans projects/, avec seulement eslint.json.
+      mockExistsSync.mockImplementation((p: import("fs").PathLike) => {
+        const file = toPosix(p);
+        return file.endsWith("/projects") || file.endsWith("dashboard/eslint.json");
+      });
+      vi.mocked(fs.readdirSync).mockReturnValue([
+        "dashboard.json",
+      ] as unknown as ReturnType<typeof fs.readdirSync>);
+      mockReadFileSync.mockImplementation((p) =>
+        toPosix(p as import("fs").PathLike).endsWith("projects/dashboard.json")
+          ? JSON.stringify({ id: "dashboard", name: "QA Dashboard" })
+          : JSON.stringify({ errors: 0, warnings: 2 }),
       );
       mockStatSync.mockReturnValue({
         mtimeMs: 1000,
