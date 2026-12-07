@@ -13,7 +13,7 @@
     "sync:sonar": "tsx lib/syncSonar.ts"
   },
   "dependencies": {
-    "adm-zip": "^0.5.18",
+    "adm-zip": "^0.6.1",
     "axios": "^1.22.0",
     "lucide-react": "1.87.0",
     "next": "16.5.0",
@@ -24,7 +24,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/adm-zip": "^0.6.0",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
