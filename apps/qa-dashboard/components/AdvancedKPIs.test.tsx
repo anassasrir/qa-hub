@@ -1,7 +1,20 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { FeatureHealthChart, FailureTypeChart } from "./AdvancedKPIs";
 import React from "react";
+
+// jsdom n'a pas de mise en page : on donne une taille fixe pour que Recharts dessine les axes.
+vi.mock("recharts", async (importOriginal) => {
+  const recharts = await importOriginal<typeof import("recharts")>();
+  return {
+    ...recharts,
+    ResponsiveContainer: ({ children }: { children: React.ReactElement }) => (
+      <recharts.ResponsiveContainer width={800} height={400}>
+        {children}
+      </recharts.ResponsiveContainer>
+    ),
+  };
+});
 
 const mockTests = [
   {
@@ -51,8 +64,8 @@ describe("AdvancedKPIs", () => {
     it("should render the module names", () => {
       render(<FeatureHealthChart tests={mockTests} />);
       // The component removes .spec.ts
-      expect(screen.getByText(/auth/i)).toBeInTheDocument();
-      expect(screen.getByText(/payment/i)).toBeInTheDocument();
+      expect(screen.getAllByText("auth").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("payment").length).toBeGreaterThan(0);
     });
   });
 

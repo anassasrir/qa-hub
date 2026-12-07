@@ -13,6 +13,45 @@ vi.mock("next/navigation", () => ({
   usePathname: vi.fn(() => ""),
 }));
 
+// Recharts ne dessine rien sous jsdom : on le remplace par des éléments repérables.
+// Chaque point de données devient un bouton dont le clic imite celui de Recharts.
+vi.mock("recharts", () => {
+  const Passthrough = ({ children }: { children?: React.ReactNode }) => (
+    <div>{children}</div>
+  );
+  return {
+    ResponsiveContainer: ({ children }: { children?: React.ReactNode }) => (
+      <div data-testid="responsive-container">{children}</div>
+    ),
+    BarChart: ({
+      children,
+      data,
+      onClick,
+    }: {
+      children?: React.ReactNode;
+      data: { id: string }[];
+      onClick?: (state: { activePayload: { payload: { id: string } }[] }) => void;
+    }) => (
+      <div data-testid="bar-chart">
+        {data.map((point) => (
+          <button
+            key={point.id}
+            aria-label={point.id}
+            onClick={() => onClick?.({ activePayload: [{ payload: point }] })}
+          />
+        ))}
+        {children}
+      </div>
+    ),
+    Bar: () => <div data-testid="bar" />,
+    XAxis: Passthrough,
+    YAxis: Passthrough,
+    CartesianGrid: Passthrough,
+    Tooltip: Passthrough,
+    Legend: Passthrough,
+  };
+});
+
 const mockHistory: RunData[] = [
   {
     id: "CI Run - 2749114565",
@@ -67,18 +106,11 @@ describe("ActivityTrendChart", () => {
 
     render(<ActivityTrendChart history={mockHistory} />);
 
-    const barChart = screen.getByTestId("bar-chart");
-
-    // Simulate Recharts onClick payload
-    fireEvent.click(barChart, {
-      activePayload: [
-        {
-          payload: {
-            id: "Local Run - 2026-08-31T12-15-13-726Z",
-          },
-        },
-      ],
-    });
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Local Run - 2026-08-31T12-15-13-726Z",
+      }),
+    );
 
     expect(mockPush).toHaveBeenCalledWith(
       expect.stringContaining("/details?project=demo&id=Local+Run+-+2026-08-31T12-15-13-726Z"),
