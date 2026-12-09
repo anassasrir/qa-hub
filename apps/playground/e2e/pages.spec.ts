@@ -23,6 +23,26 @@ test.describe("navigation", () => {
     const response = await page.goto("/visual");
     expect(response?.status()).toBe(404);
   });
+
+  test("le menu Runs & historique mène aux trois pages de runs, projet conservé", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/dashboard?project=demo");
+    const menu = page.getByRole("navigation").getByRole("button", { name: "Runs & historique" });
+    for (const [name, path, title] of [
+      ["Historique", "/history", "Historique"],
+      ["Comparaison des runs", "/compare", "Comparaison des runs"],
+      ["Dernier run", "/details", "Rapport de test"],
+    ] as const) {
+      await menu.click();
+      await page.getByRole("navigation").getByRole("link", { name: new RegExp(`^${name}`) }).click();
+      await expect(page).toHaveURL(`${path}?project=demo`);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(menu).toHaveAttribute("aria-expanded", "false");
+    }
+    // Le générateur Gherkin n'existe plus.
+    expect((await page.goto("/generator"))?.status()).toBe(404);
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe("tableau de bord", () => {
