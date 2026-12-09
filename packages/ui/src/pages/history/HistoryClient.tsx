@@ -27,6 +27,13 @@ interface HistoryClientProps {
 
 const DAYS_OF_WEEK = ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"];
 
+/** Date d'un run, lisible : « 09/12/2026 21:53 ». Une valeur non datée reste telle quelle. */
+export function formatRunDate(value: string): string {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
 export default function HistoryClient({ history }: HistoryClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -619,7 +626,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                             )}
                           </div>
                           <p className="text-[10px] text-slate-400 font-mono font-medium flex items-center gap-1 mt-0.5">
-                            <Calendar size={10} /> {run.date}
+                            <Calendar size={10} /> {formatRunDate(run.date)}
                           </p>
                         </div>
                       </div>

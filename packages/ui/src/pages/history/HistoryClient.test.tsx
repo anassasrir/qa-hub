@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "../../test/render";
-import HistoryClient from "./HistoryClient";
+import HistoryClient, { formatRunDate } from "./HistoryClient";
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { RunData, TestData } from "../../lib/utils";
@@ -255,5 +255,15 @@ describe("HistoryClient", () => {
     ];
     render(<HistoryClient history={customMockHistory} />);
     expect(screen.queryByText("run-no-shop")).not.toBeInTheDocument();
+  });
+});
+
+describe("formatRunDate", () => {
+  it("affiche une date ISO au format français, sans secondes", () => {
+    expect(formatRunDate("2026-12-09T06:00:00.000Z")).toMatch(/^09\/12\/2026 \d{2}:00$/);
+  });
+
+  it("laisse telle quelle une valeur qui n'est pas une date", () => {
+    expect(formatRunDate("inconnue")).toBe("inconnue");
   });
 });
