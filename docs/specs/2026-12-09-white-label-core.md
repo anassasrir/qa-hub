@@ -31,7 +31,7 @@ Chaque déploiement est une **instance** : un repo séparé, nommé `<client>-qa
 
 - `qa-hub.config.ts` ;
 - une coquille Next qui monte les pages fournies ;
-- ses migrations et sa configuration d'hébergement.
+- sa configuration d'hébergement. Les migrations sont livrées par le core ; l'instance les applique avec le pilote de son choix.
 
 ## Découpage
 
@@ -67,7 +67,7 @@ Principes :
 
 - **Le nettoyage se fait une seule fois, à l'écriture.** L'interface lit des données déjà propres.
 - **Un test a une identité stable :** le triplet (projet, fichier, titre). C'est ce qui permet l'historique par test et la mesure de la flakiness.
-- **Chaque run a une clé naturelle :** (fournisseur CI, identifiant du run). Rejouer un run ne crée pas de doublon.
+- **Chaque run a une clé naturelle :** (projet, fournisseur CI, identifiant du run). Rejouer un run ne crée pas de doublon, et un même run CI peut publier pour plusieurs projets d'un monorepo sans qu'ils s'écrasent.
 - **L'ingestion est idempotente.** Une seule transaction fait l'upsert du run et des cas de test, supprime puis réinsère les résultats, et met à jour l'état de synchronisation.
 - **Colonnes typées pour ce qui est filtré ou agrégé.** Le JSONB est réservé aux détails propres à un outil.
 - **Aucun fichier en base.** Les pièces jointes vont dans un stockage objet et la base ne garde que leur clé.
