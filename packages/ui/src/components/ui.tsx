@@ -34,7 +34,7 @@ export function PageHeader({ icon: Icon, title, project, selector, actions, ref 
     <div
       ref={ref}
       data-testid="page-header"
-      className="sticky top-0 z-40 -mx-2 px-2 pb-6 border-b border-slate-200 bg-(--qa-bg)/80 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4 md:h-[76px] md:pt-0"
+      className="sticky top-0 z-40 -mx-2 px-2 pb-4 md:pb-0 bg-(--qa-bg)/80 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4 md:h-16 md:pt-0"
     >
       <div className="flex flex-col md:flex-row md:items-center gap-6 min-w-0">
         <div className="md:w-[380px] shrink-0">
@@ -45,7 +45,6 @@ export function PageHeader({ icon: Icon, title, project, selector, actions, ref 
         </div>
         {(project || selector) && (
           <>
-            <div className="hidden md:block h-8 w-px bg-slate-200" />
             {project ? (
               <ProjectSelector selectedProject={project.selected} onProjectChange={project.onChange} />
             ) : (
