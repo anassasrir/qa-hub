@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "../test/render";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen, fireEvent, within, testConfig } from "../test/render";
 import Sidebar from "./Sidebar";
 import React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -9,75 +9,106 @@ vi.mock("next/navigation", () => ({
   useSearchParams: vi.fn(() => new URLSearchParams("")),
 }));
 
+const withSearch = (query: string) =>
+  vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as unknown as ReturnType<typeof useSearchParams>);
+const runsButton = () => screen.getByRole("button", { name: "Runs & historique" });
+
+beforeEach(() => {
+  vi.mocked(usePathname).mockReturnValue("");
+  withSearch("");
+});
+
 describe("Sidebar", () => {
-  it("should render all navigation links in top header and not contain Accueil", () => {
+  it("affiche la marque et les liens principaux, sans page Accueil", () => {
     render(<Sidebar />);
-    expect(screen.getByText("QA Engineering Hub")).toBeInTheDocument();
+    expect(screen.getByText("QA Engineering Hub").closest("a")).toHaveAttribute("href", "/dashboard");
     expect(screen.queryByText("Accueil")).not.toBeInTheDocument();
-    expect(screen.getByText("Tableau de bord")).toBeInTheDocument();
-    expect(screen.getByText("Comparaison des runs")).toBeInTheDocument();
-
-    // Check brand logo links to dashboard cleanly without ?project=all
-    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
-    expect(brandLogo).toHaveAttribute("href", "/dashboard");
-
-    // Check dashboard link default
-    const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByRole("link", { name: "Tableau de bord" })).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByRole("link", { name: "Bugs" })).toBeInTheDocument();
   });
 
-  it("should link cleanly without query params when project is 'all'", () => {
-    vi.mocked(useSearchParams).mockReturnValue(
-      new URLSearchParams("project=all") as unknown as ReturnType<
-        typeof useSearchParams
-      >,
-    );
+  it("n'ajoute pas ?project=all aux liens", () => {
+    withSearch("project=all");
     render(<Sidebar />);
-
-    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
-    expect(brandLogo).toHaveAttribute("href", "/dashboard");
-
-    const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByText("QA Engineering Hub").closest("a")).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByRole("link", { name: "Tableau de bord" })).toHaveAttribute("href", "/dashboard");
   });
 
-  it("should highlight the active link", () => {
+  it("met en évidence la page active", () => {
     vi.mocked(usePathname).mockReturnValue("/dashboard");
     render(<Sidebar />);
-
-    const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveClass("bg-(--qa-primary)");
+    const link = screen.getByRole("link", { name: "Tableau de bord" });
+    expect(link).toHaveClass("bg-(--qa-primary)");
+    expect(link).toHaveAttribute("aria-current", "page");
   });
 
-  it("should include project param in links if present", () => {
-    vi.mocked(useSearchParams).mockReturnValue(
-      new URLSearchParams("project=demo-ecommerce") as unknown as ReturnType<
-        typeof useSearchParams
-      >,
-    );
+  it("garde le projet sélectionné dans les liens", () => {
+    withSearch("project=demo-ecommerce");
     render(<Sidebar />);
-
-    const brandLogo = screen.getByText("QA Engineering Hub").closest("a");
-    expect(brandLogo).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
-
-    const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
+    expect(screen.getByText("QA Engineering Hub").closest("a")).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
+    expect(screen.getByRole("link", { name: "Tableau de bord" })).toHaveAttribute("href", "/dashboard?project=demo-ecommerce");
   });
 
-  it("should open and close mobile menu when mobile toggle button is clicked", () => {
+  it("ouvre et ferme le menu mobile", () => {
     render(<Sidebar />);
-
-    const mobileToggle = screen.getByTestId("mobile-toggle");
-
-    // Initially, desktop links only
+    const toggle = screen.getByTestId("mobile-toggle");
     expect(screen.getAllByText("Tableau de bord")).toHaveLength(1);
-
-    // Click mobile menu toggle
-    fireEvent.click(mobileToggle);
+    fireEvent.click(toggle);
     expect(screen.getAllByText("Tableau de bord")).toHaveLength(2);
-
-    // Click again to close
-    fireEvent.click(mobileToggle);
+    // Les pages du groupe y sont listées directement.
+    expect(screen.getByRole("link", { name: "Historique" })).toBeInTheDocument();
+    fireEvent.click(toggle);
     expect(screen.getAllByText("Tableau de bord")).toHaveLength(1);
+  });
+});
+
+describe("menu Runs & historique", () => {
+  it("regroupe l'historique, la comparaison et le dernier run derrière un seul bouton", () => {
+    withSearch("project=demo-ecommerce");
+    render(<Sidebar />);
+    expect(runsButton()).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("link", { name: /Historique/ })).not.toBeInTheDocument();
+
+    fireEvent.click(runsButton());
+    expect(runsButton()).toHaveAttribute("aria-expanded", "true");
+    const menu = screen.getByRole("list");
+    const links = within(menu).getAllByRole("link");
+    expect(links.map((l) => l.getAttribute("href"))).toEqual([
+      "/history?project=demo-ecommerce",
+      "/compare?project=demo-ecommerce",
+      "/details?project=demo-ecommerce",
+    ]);
+    expect(within(menu).getByText("Régressions et corrections entre deux runs")).toBeInTheDocument();
+  });
+
+  it("se ferme en choisissant une page, avec Échap ou par un clic à l'extérieur", () => {
+    render(<Sidebar />);
+    fireEvent.click(runsButton());
+    fireEvent.click(screen.getByRole("link", { name: /Comparaison des runs/ }));
+    expect(runsButton()).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(runsButton());
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(runsButton()).toHaveAttribute("aria-expanded", "false");
+    expect(runsButton()).toHaveFocus();
+
+    fireEvent.click(runsButton());
+    fireEvent.mouseDown(document.body);
+    expect(runsButton()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("est actif sur une de ses pages, qui est marquée comme courante", () => {
+    vi.mocked(usePathname).mockReturnValue("/compare");
+    render(<Sidebar />);
+    expect(runsButton()).toHaveClass("bg-(--qa-primary)");
+    fireEvent.click(runsButton());
+    expect(screen.getByRole("link", { name: /Comparaison des runs/ })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("devient un lien simple quand une seule de ses pages est activée", () => {
+    const config = { ...testConfig, features: { ...testConfig.features, compare: false, details: false } };
+    render(<Sidebar />, { config });
+    expect(screen.queryByRole("button", { name: "Runs & historique" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Historique" })).toHaveAttribute("href", "/history");
   });
 });
