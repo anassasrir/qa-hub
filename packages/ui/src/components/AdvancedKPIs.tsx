@@ -34,14 +34,14 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
     .sort((a, b) => a.score - b.score);
 
   return (
-    <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[350px] flex flex-col">
+    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-[350px] flex flex-col">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-10 h-10 bg-(--qa-passed-soft) text-(--qa-passed-strong) rounded-xl flex items-center justify-center">
           <Activity size={20} />
         </div>
         <div>
-          <h3 className="text-sm font-black text-slate-800 uppercase tracking-tight">Santé des Modules</h3>
-          <p className="text-[10px] text-slate-400 font-bold uppercase">% de succès par fichier</p>
+          <h3 className="text-sm font-bold text-slate-900 leading-tight">Santé des modules</h3>
+          <p className="text-xs text-slate-500 truncate">% de succès par fichier</p>
         </div>
       </div>
       <div className="flex-1 min-h-0">
@@ -103,14 +103,14 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
   const hasData = data.length > 0;
 
   return (
-    <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[350px] flex flex-col">
+    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-[350px] flex flex-col">
       <div className="flex items-center gap-3 mb-6">
         <div className="w-10 h-10 bg-(--qa-failed-soft) text-(--qa-failed-strong) rounded-xl flex items-center justify-center">
           <Zap size={20} />
         </div>
         <div>
-          <h3 className="text-sm font-black text-slate-800 uppercase tracking-tight">Motifs d&apos;Échec</h3>
-          <p className="text-[10px] text-slate-400 font-bold uppercase">Analyse technique des erreurs</p>
+          <h3 className="text-sm font-bold text-slate-900 leading-tight">Motifs d&apos;échec</h3>
+          <p className="text-xs text-slate-500 truncate">Analyse technique des erreurs</p>
         </div>
       </div>
       <div className="flex-1 min-h-0 relative">

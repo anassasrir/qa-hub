@@ -69,7 +69,7 @@ export default function FailureRadar({ tests, runId }: Props) {
   return (
     <div
       onClick={handleCardClick}
-      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
+      className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
       title="Voir les détails des scénarios en échec"
     >
       {/* Header */}
@@ -82,10 +82,10 @@ export default function FailureRadar({ tests, runId }: Props) {
             <XCircle size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-800 leading-tight">
+            <h3 className="text-sm font-bold text-slate-900 leading-tight">
               Scénarios en échec
             </h3>
-            <p className="text-[10px] text-slate-400 font-mono font-bold mt-0.5">
+            <p className="text-xs text-slate-500 truncate">
               {totalFailed === 0
                 ? "0 échec détecté"
                 : `${totalFailed} ${

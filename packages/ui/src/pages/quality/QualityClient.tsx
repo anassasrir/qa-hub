@@ -117,10 +117,10 @@ function QualityCard({ type, points }: { type: QualityType; points: QualityPoint
     <section
       aria-label={title}
       data-testid={`quality-${type}`}
-      className="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col gap-4 shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col gap-4 shadow-sm"
     >
       <header className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+        <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
           <Icon className="w-4 h-4 text-slate-400" />
           {title}
         </h3>
@@ -212,7 +212,7 @@ export default function QualityClient({ views }: { views: QualityView[] }) {
       ) : (
         withData.map((view) => (
           <section key={view.project.slug} className="space-y-4">
-            <h2 className="text-lg font-bold text-slate-800">{view.project.label}</h2>
+            <h2 className="text-base font-bold text-slate-900">{view.project.label}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
               {QUALITY_TYPES.map((type) => (
                 <QualityCard key={type} type={type} points={view.reports[type]} />

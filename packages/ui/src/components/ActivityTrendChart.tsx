@@ -143,8 +143,8 @@ export default function ActivityTrendChart({ history }: Props) {
   };
 
   return (
-    <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm w-full h-[320px] flex flex-col">
-      <h2 className="text-lg font-bold text-slate-900 mb-6">
+    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full h-[320px] flex flex-col">
+      <h2 className="text-base font-bold text-slate-900 mb-6">
         Historique d&apos;activité
       </h2>
       <div className="flex-grow w-full overflow-hidden">

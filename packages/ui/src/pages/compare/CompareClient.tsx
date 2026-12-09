@@ -164,7 +164,7 @@ function RunSelector({
 
       {/* Dropdown Options Box */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 z-50 mt-1.5 bg-white border border-slate-100 rounded-2xl shadow-xl max-h-[350px] overflow-hidden flex flex-col p-2 gap-1 animate-in fade-in slide-in-from-top-1 duration-200">
+        <div className="absolute top-full left-0 right-0 z-50 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl max-h-[350px] overflow-hidden flex flex-col p-2 gap-1 animate-in fade-in slide-in-from-top-1 duration-200">
           {/* Search Box */}
           <input
             type="text"
@@ -507,7 +507,7 @@ export default function CompareClient({ history }: CompareClientProps) {
           {/* Side-by-Side KPIs - Harmonized with Dashboard */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* Total Tests */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Tests Totaux
@@ -528,7 +528,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             </div>
 
             {/* Passed Tests */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.passed }}
@@ -555,7 +555,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             </div>
 
             {/* Failed Tests */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.failed }}
@@ -582,7 +582,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             </div>
 
             {/* Flaky Tests */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.flaky }}
@@ -609,7 +609,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             </div>
 
             {/* Skipped Tests */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.skipped }}
@@ -640,7 +640,7 @@ export default function CompareClient({ history }: CompareClientProps) {
           {comparison && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Régressions */}
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
                   style={{ backgroundColor: `${alpha(THEME.colors.failed, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
@@ -650,8 +650,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                       style={{ color: THEME.colors.failed }}
                       className="w-4 h-4"
                     />
-                    <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
-                      TESTS EN RÉGRESSION ({comparison.regressions.length})
+                    <h3 className="text-sm font-bold text-slate-900 leading-tight">
+                      Tests en régression ({comparison.regressions.length})
                     </h3>
                   </div>
                   <span
@@ -711,7 +711,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
 
               {/* Améliorations */}
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
                   style={{ backgroundColor: `${alpha(THEME.colors.passed, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
@@ -721,8 +721,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                       style={{ color: THEME.colors.passed }}
                       className="w-4 h-4"
                     />
-                    <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
-                      TESTS REPASSÉS AU VERT ({comparison.improvements.length})
+                    <h3 className="text-sm font-bold text-slate-900 leading-tight">
+                      Tests repassés au vert ({comparison.improvements.length})
                     </h3>
                   </div>
                   <span
@@ -769,7 +769,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
 
               {/* Nouveaux Tests */}
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
                   style={{ backgroundColor: `${alpha(THEME.colors.blue, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
@@ -779,8 +779,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                       style={{ color: THEME.colors.blue }}
                       className="w-4 h-4"
                     />
-                    <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
-                      TESTS EN PLUS ({comparison.added.length})
+                    <h3 className="text-sm font-bold text-slate-900 leading-tight">
+                      Tests en plus ({comparison.added.length})
                     </h3>
                   </div>
                 </div>
@@ -836,7 +836,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
 
               {/* Tests Retirés */}
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
                   style={{ backgroundColor: `${alpha(THEME.colors.skipped, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
@@ -846,8 +846,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                       style={{ color: THEME.colors.skipped }}
                       className="w-4 h-4"
                     />
-                    <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
-                      TESTS EN MOINS ({comparison.removed.length})
+                    <h3 className="text-sm font-bold text-slate-900 leading-tight">
+                      Tests en moins ({comparison.removed.length})
                     </h3>
                   </div>
                 </div>
@@ -905,7 +905,7 @@ export default function CompareClient({ history }: CompareClientProps) {
           )}
         </div>
       ) : (
-        <div className="bg-white p-12 sm:p-16 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center justify-center text-center min-h-[350px]">
+        <div className="bg-white p-12 sm:p-16 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center text-center min-h-[350px]">
           <CircleSlash size={36} className="text-slate-300 mb-3" />
           <p className="text-sm font-bold text-slate-800 mb-1.5 uppercase tracking-tight">
             En attente de comparaison

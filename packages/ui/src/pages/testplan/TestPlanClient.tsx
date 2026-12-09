@@ -303,7 +303,7 @@ function TestPlanInternal({
 
       {/* Barre de résultat du dernier run (Inspiré Xray / Jira) */}
       {latestRunStats && (
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -420,7 +420,7 @@ function TestPlanInternal({
       {/* Worktree Layout: Left Tree View | Right Steps Details */}
       <div className="flex flex-col lg:flex-row gap-6 min-h-[650px] items-start w-full">
         {/* Left Panel: Worktree of Features and Tests */}
-        <div className="w-full lg:w-[42%] xl:w-[38%] shrink-0 min-w-0 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+        <div className="w-full lg:w-[42%] xl:w-[38%] shrink-0 min-w-0 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           {/* Worktree Header */}
           <div className="p-4 sm:p-5 bg-slate-50/40 border-b border-slate-100 flex justify-between items-center gap-2">
             <div className="flex items-center gap-3 min-w-0">
@@ -444,8 +444,8 @@ function TestPlanInternal({
               </div>
               <div className="flex items-center gap-2 min-w-0">
                 <Layers size={14} className="text-(--qa-primary) shrink-0" />
-                <h3 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-tight truncate">
-                  Arborescence des Tests
+                <h3 className="text-sm font-bold text-slate-900 leading-tight truncate">
+                  Arborescence des tests
                 </h3>
               </div>
             </div>
@@ -675,7 +675,7 @@ function TestPlanInternal({
         {/* Right Panel: Steps of the Selected Test */}
         <div className="flex-1 w-full min-w-0">
           {selectedTestCase ? (
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden flex flex-col sticky top-24 w-full animate-in fade-in slide-in-from-right-4 duration-300">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden flex flex-col sticky top-24 w-full animate-in fade-in slide-in-from-right-4 duration-300">
               {/* Steps Header */}
               <div className="p-4 sm:p-5 bg-white border-b border-slate-100 flex justify-between items-start gap-4">
                 <div className="min-w-0 flex-1">
@@ -860,7 +860,7 @@ function TestPlanInternal({
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-3xl border border-slate-100 text-center space-y-3 shadow-sm">
+            <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-2xl border border-slate-200 text-center space-y-3 shadow-sm">
               <div className="w-14 h-14 bg-(--qa-primary)/5 text-(--qa-primary) rounded-2xl flex items-center justify-center">
                 {currentProject !== "all" && filteredSuites.length === 0 ? (
                   <Layers size={28} />
@@ -869,12 +869,12 @@ function TestPlanInternal({
                 )}
               </div>
               <div className="space-y-1 px-6">
-                <h3 className="text-base font-bold text-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 leading-tight">
                   {currentProject === "all"
                     ? "Explorez nos plans de test"
                     : "Sélectionnez un test"}
                 </h3>
-                <p className="text-slate-400 max-w-md mx-auto text-xs leading-relaxed">
+                <p className="text-xs text-slate-500 truncate">
                   {currentProject === "all"
                     ? "Choisissez un projet dans le menu ci-dessus pour visualiser l'ensemble des fonctionnalités couvertes."
                     : "Cliquez sur un test dans l'arborescence à gauche pour afficher le détail de ses étapes d'exécution."}

@@ -39,7 +39,7 @@ export function ComparisonSummaryChart({
     return (
       <div
         data-testid="comparison-summary-empty"
-        className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm h-[350px] flex flex-col items-center justify-center text-center"
+        className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm h-[350px] flex flex-col items-center justify-center text-center"
       >
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center mb-2"
@@ -50,10 +50,10 @@ export function ComparisonSummaryChart({
         >
           <GitCompare size={20} />
         </div>
-        <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-slate-900 leading-tight">
           Comparaison inter-runs
         </h3>
-        <p className="text-[11px] text-slate-400 mt-1 max-w-[220px]">
+        <p className="text-xs text-slate-500 truncate">
           {history.length === 1
             ? "1 seul run disponible. Au moins 2 exécutions sont requises."
             : "Aucun run disponible pour générer la comparaison."}
@@ -107,7 +107,7 @@ export function ComparisonSummaryChart({
     <Link
       href={compareUrl}
       data-testid="comparison-summary-card"
-      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
+      className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
       title="Ouvrir la comparaison détaillée des 2 derniers runs"
     >
       {/* Header */}
@@ -120,10 +120,10 @@ export function ComparisonSummaryChart({
             <GitCompare size={18} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-800 leading-tight">
-              Évolution Inter-Runs
+            <h3 className="text-sm font-bold text-slate-900 leading-tight">
+              Évolution inter-runs
             </h3>
-            <p className="text-[10px] text-slate-400 font-mono font-bold flex items-center gap-1 mt-0.5">
+            <p className="text-xs text-slate-500 truncate">
               <span>{formatRunLabel(runA.id)}</span>
               <ArrowRight size={10} className="text-slate-300" />
               <span style={{ color: THEME.colors.blue }}>

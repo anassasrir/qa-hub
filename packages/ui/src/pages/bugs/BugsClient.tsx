@@ -126,7 +126,7 @@ export default function BugsClient({ views }: { views: BugsView[] }) {
           const issues = showResolved ? view.issues : view.issues.filter((i) => i.statusCategory !== "done");
           return (
             <section key={view.project.slug} className="space-y-4" aria-label={view.project.label}>
-              <h2 className="text-lg font-bold text-slate-800">{view.project.label}</h2>
+              <h2 className="text-base font-bold text-slate-900">{view.project.label}</h2>
               {view.metrics ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Metric label="Bugs ouverts" value={view.metrics.open} icon={Bug} />
