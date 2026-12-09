@@ -19,9 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { RunData, formatDuration, THEME } from "../../lib/utils";
-import ProjectSelector, {
-  PROJECTS_CONFIG,
-} from "../../components/ProjectSelector";
+import ProjectSelector from "../../components/ProjectSelector";
 
 interface HistoryClientProps {
   history: RunData[];
@@ -168,61 +166,13 @@ export default function HistoryClient({ history }: HistoryClientProps) {
   }, [viewDate]);
 
   const filteredHistory = useMemo(() => {
-    // 1. Filtrer et recalculer chaque run en fonction du projet métier
-    const processedHistory = history.map((run) => {
-      if (projectFilter === "all") return run;
-
-      const currentProject = PROJECTS_CONFIG.find(
-        (p) => p.id === projectFilter,
-      );
-      const keywords = currentProject?.keywords || [projectFilter];
-      const excludeKeywords = currentProject?.excludeKeywords || [];
-
-      const filteredTests = run.tests.filter(
-        (test) =>
-          keywords.some((kw) => test.file.toLowerCase().includes(kw)) &&
-          !excludeKeywords.some((ekw) => test.file.toLowerCase().includes(ekw)),
-      );
-
-      if (filteredTests.length === 0) {
-        return {
-          ...run,
-          tests: [],
-          stats: {
-            total: 0,
-            expected: 0,
-            unexpected: 0,
-            flaky: 0,
-            skipped: 0,
-            duration: 0,
-          },
-        };
-      }
-
-      return {
-        ...run,
-        tests: filteredTests,
-        stats: {
-          total: filteredTests.length,
-          expected: filteredTests.filter(
-            (t) => t.status === "passed" || t.status === "expected",
-          ).length,
-          unexpected: filteredTests.filter(
-            (t) => t.status === "failed" || t.status === "unexpected",
-          ).length,
-          skipped: filteredTests.filter((t) => t.status === "skipped").length,
-          flaky: filteredTests.filter((t) => t.status === "flaky").length,
-          duration: filteredTests.reduce((acc, t) => acc + t.duration, 0),
-        },
-      };
-    });
+    // 1. Runs du projet choisi
+    const processedHistory =
+      projectFilter === "all" ? history : history.filter((run) => run.project === projectFilter);
 
     // 2. Filtrer la liste globale
     return processedHistory
       .filter((run) => {
-        // Si on filtre par projet, on ne montre que les runs qui ont des données pour ce projet
-        if (projectFilter !== "all" && run.stats.total === 0) return false;
-
         const matchesSearch =
           searchTerm === "" ||
           run.id.toLowerCase().includes(searchTerm.toLowerCase());

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render as baseRender, screen, fireEvent, testConfig } from "../../test/render";
 import DashboardClient from "./DashboardClient";
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -58,21 +58,22 @@ vi.mock("../../components/ProjectSelector", () => ({
       <option value="shop">SHOP</option>
     </select>
   ),
-  PROJECTS_CONFIG: [
-    { id: "all", label: "All Projects" },
-    { id: "demo", label: "Demo Store", keywords: ["demo", "demo-store"] },
-    {
-      id: "shop",
-      label: "SHOP",
-      keywords: ["shop"],
-    },
-  ],
 }));
+
+const config = {
+  ...testConfig,
+  projects: [
+    { slug: "demo", label: "Demo Store", environments: [] },
+    { slug: "shop", label: "SHOP", environments: [] },
+  ],
+};
+const render = (ui: React.ReactElement) => baseRender(ui, { config });
 
 const mockHistory: RunData[] = [
   {
-    id: "ci run-1",
+    id: "1",
     date: "2023-10-01",
+    project: "demo",
     stats: {
       total: 10,
       expected: 10,
@@ -133,8 +134,9 @@ describe("DashboardClient", () => {
   it("should render charts when shop is selected", () => {
     const shopHistory: RunData[] = [
       {
-        id: "ci run-2853962646",
+        id: "2",
         date: "2026-09-16",
+        project: "shop",
         stats: {
           total: 4,
           expected: 0,
@@ -209,8 +211,27 @@ describe("DashboardClient", () => {
     expect(localStorage.getItem(TMS_PROJECT_STORAGE_KEY)).toBeNull();
   });
 
-  it("should fallback to stored project when searchParams has no project", () => {
+  it("ignores a stored project that is no longer configured", () => {
     localStorage.setItem(TMS_PROJECT_STORAGE_KEY, "crm");
+    const mockReplace = vi.fn();
+    vi.mocked(useRouter).mockReturnValue({ replace: mockReplace } as unknown as ReturnType<typeof useRouter>);
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams("") as unknown as ReturnType<typeof useSearchParams>,
+    );
+    render(<DashboardClient history={mockHistory} />);
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("filters runs by environment when one is chosen", () => {
+    vi.mocked(useSearchParams).mockReturnValue(
+      new URLSearchParams("project=demo&env=dev") as unknown as ReturnType<typeof useSearchParams>,
+    );
+    render(<DashboardClient history={[{ ...mockHistory[0]!, environment: "staging" }]} />);
+    expect(screen.getByText("Aucune donnée disponible")).toBeInTheDocument();
+  });
+
+  it("should fallback to stored project when searchParams has no project", () => {
+    localStorage.setItem(TMS_PROJECT_STORAGE_KEY, "shop");
     const mockReplace = vi.fn();
     vi.mocked(useRouter).mockReturnValue({
       push: vi.fn(),
@@ -226,7 +247,7 @@ describe("DashboardClient", () => {
 
     render(<DashboardClient history={mockHistory} />);
 
-    expect(mockReplace).toHaveBeenCalledWith("?project=crm", {
+    expect(mockReplace).toHaveBeenCalledWith("?project=shop", {
       scroll: false,
     });
   });

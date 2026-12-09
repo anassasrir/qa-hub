@@ -18,9 +18,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { RunData, RunStats, THEME, setStoredProject } from "../../lib/utils";
-import ProjectSelector, {
-  PROJECTS_CONFIG,
-} from "../../components/ProjectSelector";
+import ProjectSelector from "../../components/ProjectSelector";
 
 interface CompareClientProps {
   history: RunData[];
@@ -230,32 +228,15 @@ export default function CompareClient({ history }: CompareClientProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Runs à comparer (CI ou runs locaux si pas de CI)
-  const ciHistory = useMemo(() => {
-    const hasCi = history.some((run) => run.id.toLowerCase().includes("ci run"));
-    return hasCi ? history.filter((run) => run.id.toLowerCase().includes("ci run")) : history;
-  }, [history]);
+  const ciHistory = history;
 
   const selectedProject = searchParams.get("project") || "all";
 
   // Filtrer l'historique des dropdowns pour n'afficher que les runs contenant des tests du projet sélectionné
-  const dropdownHistory = useMemo(() => {
-    if (selectedProject === "all") return ciHistory;
-
-    const currentProject = PROJECTS_CONFIG.find(
-      (p) => p.id === selectedProject,
-    );
-    const keywords = currentProject?.keywords || [selectedProject];
-    const excludeKeywords = currentProject?.excludeKeywords || [];
-
-    return ciHistory.filter((run) => {
-      return run.tests.some(
-        (test) =>
-          keywords.some((kw) => test.file.toLowerCase().includes(kw)) &&
-          !excludeKeywords.some((ekw) => test.file.toLowerCase().includes(ekw)),
-      );
-    });
-  }, [ciHistory, selectedProject]);
+  const dropdownHistory = useMemo(
+    () => (selectedProject === "all" ? ciHistory : ciHistory.filter((run) => run.project === selectedProject)),
+    [ciHistory, selectedProject],
+  );
 
   const run1Id = searchParams.get("run1") || "";
   const run2Id = searchParams.get("run2") || "";
@@ -305,42 +286,8 @@ export default function CompareClient({ history }: CompareClientProps) {
     [ciHistory, run2Id],
   );
 
-  // Filtrer les tests et recalculer les statistiques en fonction du projet sélectionné
-  const getProcessedRun = useCallback(
-    (run: RunData | undefined) => {
-      if (!run) return null;
-      if (selectedProject === "all") return run;
-
-      const currentProject = PROJECTS_CONFIG.find(
-        (p) => p.id === selectedProject,
-      );
-      const keywords = currentProject?.keywords || [selectedProject];
-
-      const filteredTests = run.tests.filter((test) =>
-        keywords.some((kw) => test.file.toLowerCase().includes(kw)),
-      );
-
-      const stats: RunStats = {
-        total: filteredTests.length,
-        expected: filteredTests.filter(
-          (t) => t.status === "passed" || t.status === "expected",
-        ).length,
-        unexpected: filteredTests.filter(
-          (t) => t.status === "failed" || t.status === "unexpected",
-        ).length,
-        skipped: filteredTests.filter((t) => t.status === "skipped").length,
-        flaky: filteredTests.filter((t) => t.status === "flaky").length,
-        duration: filteredTests.reduce((acc, t) => acc + t.duration, 0),
-      };
-
-      return {
-        ...run,
-        tests: filteredTests,
-        stats,
-      };
-    },
-    [selectedProject],
-  );
+  // Un run appartient à un seul projet : il est comparé tel quel.
+  const getProcessedRun = useCallback((run: RunData | undefined) => run ?? null, []);
 
   const runA = useMemo(
     () => getProcessedRun(rawRun1),

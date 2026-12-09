@@ -1,0 +1,28 @@
+/*
+ * Styles de qa-hub, à importer après Tailwind dans la feuille globale de l'instance :
+ *   @import "tailwindcss";
+ *   @import "@anassasrir/qa-hub-ui/styles.css";
+ */
+@source "./";
+
+:root {
+  --background: #f6f8fa;
+  --foreground: #171717;
+  /* Valeurs par défaut ; la mise en page les remplace par les couleurs de la configuration. */
+  --qa-primary: #2563eb;
+  --qa-accent: #f59e0b;
+  --qa-passed: #16a34a;
+  --qa-failed: #dc2626;
+  --qa-flaky: #d97706;
+  --qa-skipped: #737373;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.tech-grid {
+  background-image: radial-gradient(#d0d7de 1px, transparent 1px);
+  background-size: 24px 24px;
+}
