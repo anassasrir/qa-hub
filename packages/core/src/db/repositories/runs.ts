@@ -364,6 +364,41 @@ export function runRepository(db: QaHubDb) {
       return byResult;
     },
 
+    /**
+     * Cas de test d'un projet vus depuis `since`, avec leur dernier résultat (tous navigateurs
+     * confondus), triés par fichier puis titre : le plan de test tel que la CI l'exécute.
+     */
+    async testCases(projectSlug: string, since: Date) {
+      const latest = db
+        .selectDistinctOn([testResults.testCaseId], {
+          testCaseId: testResults.testCaseId,
+          runId: sql<number>`${testResults.runId}`.as("last_run_id"),
+          status: sql<TestStatus>`${testResults.status}`.as("last_status"),
+          tags: sql<string[]>`${testResults.tags}`.as("last_tags"),
+        })
+        .from(testResults)
+        .innerJoin(testRuns, eq(testRuns.id, testResults.runId))
+        .where(eq(testRuns.projectSlug, projectSlug))
+        .orderBy(testResults.testCaseId, desc(testRuns.startedAt), desc(testRuns.id))
+        .as("latest");
+      return db
+        .select({
+          id: testCases.id,
+          file: testCases.file,
+          title: testCases.title,
+          suite: testCases.suite,
+          category: testCases.category,
+          lastSeenAt: testCases.lastSeenAt,
+          lastRunId: latest.runId,
+          lastStatus: latest.status,
+          tags: latest.tags,
+        })
+        .from(testCases)
+        .leftJoin(latest, eq(latest.testCaseId, testCases.id))
+        .where(and(eq(testCases.projectSlug, projectSlug), gte(testCases.lastSeenAt, since)))
+        .orderBy(asc(testCases.file), asc(testCases.title));
+    },
+
     /** Derniers résultats d'un test, du plus récent au plus ancien. */
     history(testCaseId: number, limit = 20) {
       return db
