@@ -11,7 +11,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { QualityView } from "../lib/quality";
-import type { RunData } from "../lib/utils";
+import type { RunData, TestSuite } from "../lib/utils";
 import { createQaHub } from "./qa-hub";
 
 const fixture = JSON.parse(
@@ -137,6 +137,20 @@ describe("createQaHub", () => {
       [70, null],
     ]);
     expect(views[0]!.reports.lint).toEqual([]);
+  });
+
+  it("construit le plan de test à partir des cas exécutés par la CI", async () => {
+    const { qaHub } = setup();
+    // Le plan ne garde que les cas vus récemment : le run est daté d'aujourd'hui.
+    await qaHub.routes.ingestRuns(post({ ...fixture, schemaVersion: 1, startedAt: new Date().toISOString() }));
+    const { initialTestPlan, allRuns } = await clientProps<{ initialTestPlan: TestSuite[]; allRuns: RunData[] }>(
+      qaHub.pages.TestPlan(page({ project: "demo" })),
+    );
+    expect(initialTestPlan.every((s) => s.project === "demo")).toBe(true);
+    const cases = initialTestPlan.flatMap((s) => s.testCases);
+    expect(cases.map((c) => c.title)).toContain("Panier › ajoute un article");
+    expect(cases.every((c) => c.automated)).toBe(true);
+    expect(allRuns).toHaveLength(1);
   });
 
   it("refuse l'ingestion avec un mauvais secret", async () => {
