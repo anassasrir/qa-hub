@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Info, Search, TriangleAlert, X } from "lucide-react";
+import { Activity, Bug, Check, CircleSlash, Info, Palette, RefreshCw, TriangleAlert, X } from "lucide-react";
 import { NEUTRAL_STEPS, type Theme } from "@anassasrir/qa-hub-core/themes";
 import ActivityTrendChart from "../../components/ActivityTrendChart";
 import { FailureTypeChart, FeatureHealthChart } from "../../components/AdvancedKPIs";
@@ -9,12 +9,31 @@ import { ComparisonSummaryChart } from "../../components/ComparisonSummaryChart"
 import DeviceSuccessCards from "../../components/DeviceSuccessCards";
 import FailureRadar from "../../components/FailureRadar";
 import FlakinessRadar from "../../components/FlakinessRadar";
-import ProjectSelector from "../../components/ProjectSelector";
 import TestResultPieChart from "../../components/TestResultPieChart";
 import TestSummaryChart from "../../components/TestSummaryChart";
+import {
+  Button,
+  Card,
+  CardHeader,
+  EmptyState,
+  FilterBar,
+  HeaderPill,
+  PageHeader,
+  PageLayout,
+  SearchField,
+  SECTION_TITLE,
+  SegmentedControl,
+  StatusBadge,
+  type Tone,
+} from "../../components/ui";
 import { contrast } from "../../lib/color";
 import { TONED_KEYS, themeVars, tones, type TonedKey } from "../../lib/theme-tokens";
 import { SAMPLE_HISTORY, SAMPLE_RUN } from "./samples";
+
+/**
+ * Page /design : présente les composants partagés (components/ui) tels que les pages les utilisent.
+ * Corriger un composant ici le corrige partout.
+ */
 
 const COLOR_LABELS: Record<TonedKey, string> = {
   primary: "Primaire",
@@ -25,11 +44,11 @@ const COLOR_LABELS: Record<TonedKey, string> = {
   skipped: "Ignoré",
 };
 
-const STATUS_BADGES: { key: TonedKey; label: string; icon: React.ReactNode }[] = [
-  { key: "passed", label: "Succès", icon: <Check size={12} /> },
-  { key: "failed", label: "Échec", icon: <X size={12} /> },
-  { key: "flaky", label: "Instable", icon: <TriangleAlert size={12} /> },
-  { key: "skipped", label: "Ignoré", icon: <Info size={12} /> },
+const STATUS_BADGES: { tone: Tone; label: string; icon: React.ReactNode }[] = [
+  { tone: "passed", label: "Succès", icon: <Check size={12} /> },
+  { tone: "failed", label: "Échec", icon: <X size={12} /> },
+  { tone: "flaky", label: "Instable", icon: <TriangleAlert size={12} /> },
+  { tone: "skipped", label: "Ignoré", icon: <Info size={12} /> },
 ];
 
 interface Props {
@@ -42,7 +61,7 @@ interface Props {
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className="space-y-4">
-      <h2 id={id} className="text-xs font-black uppercase tracking-widest text-slate-500">
+      <h2 id={id} className={SECTION_TITLE}>
         {title}
       </h2>
       {children}
@@ -50,27 +69,14 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Card({ title, children, className = "" }: { title?: string; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={`bg-white border border-slate-200 rounded-2xl p-5 shadow-sm ${className}`}>
-      {title && <h3 className="text-sm font-bold text-slate-900 mb-4">{title}</h3>}
-      {children}
-    </div>
-  );
-}
-
 function Ratio({ value, min }: { value: number; min: number }) {
   const ok = value >= min;
   return (
-    <span
-      className={`text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-md border ${
-        ok
-          ? "bg-(--qa-passed-soft) text-(--qa-passed-strong) border-(--qa-passed-border)"
-          : "bg-(--qa-failed-soft) text-(--qa-failed-strong) border-(--qa-failed-border)"
-      }`}
-    >
-      {value.toFixed(1)} {ok ? "AA" : "✗"}
-    </span>
+    <StatusBadge tone={ok ? "passed" : "failed"}>
+      <span className="font-mono">
+        {value.toFixed(1)} {ok ? "AA" : "✗"}
+      </span>
+    </StatusBadge>
   );
 }
 
@@ -85,10 +91,7 @@ function ColorCard({ theme, colorKey }: { theme: Theme; colorKey: TonedKey }) {
   ];
   return (
     <Card>
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-bold text-slate-900">{COLOR_LABELS[colorKey]}</h3>
-        <code className="text-[10px] text-slate-500">--qa-{colorKey}</code>
-      </div>
+      <CardHeader title={COLOR_LABELS[colorKey]} subtitle={`--qa-${colorKey}`} />
       <div className="grid grid-cols-4 gap-2 mb-3">
         {swatches.map((s) => (
           <div key={s.name} className="space-y-1">
@@ -113,12 +116,14 @@ function ColorCard({ theme, colorKey }: { theme: Theme; colorKey: TonedKey }) {
 }
 
 export default function DesignClient({ instanceTheme, themes }: Props) {
-  const options = [{ key: "instance", label: `Instance (${instanceTheme.label})`, theme: instanceTheme }].concat(
-    themes.map((t) => ({ key: t.id, label: t.label, theme: t })),
+  const options = [{ id: "instance", label: `Instance (${instanceTheme.label})`, theme: instanceTheme }].concat(
+    themes.map((t) => ({ id: t.id, label: t.label, theme: t })),
   );
   const [selected, setSelected] = useState("instance");
-  const theme = options.find((o) => o.key === selected)?.theme ?? instanceTheme;
+  const theme = options.find((o) => o.id === selected)?.theme ?? instanceTheme;
   const [project, setProject] = useState("all");
+  const [environment, setEnvironment] = useState("all");
+  const [search, setSearch] = useState("");
 
   return (
     <div
@@ -129,33 +134,19 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
     >
       {/* Page interne : pas d'indexation. React place la balise dans <head>. */}
       <meta name="robots" content="noindex, nofollow" />
-      <div className="max-w-7xl mx-auto p-6 md:p-10 space-y-12">
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-900">Design system</h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Couleurs, typographie et composants de l&apos;interface, dans chaque thème.
-            </p>
-          </div>
-          <div role="radiogroup" aria-label="Thème" className="flex flex-wrap gap-2">
-            {options.map((o) => (
-              <button
-                key={o.key}
-                type="button"
-                role="radio"
-                aria-checked={selected === o.key}
-                onClick={() => setSelected(o.key)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
-                  selected === o.key
-                    ? "bg-(--qa-primary) text-(--qa-on-primary) border-(--qa-primary)"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-(--qa-primary-border)"
-                }`}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </header>
+      <PageLayout className="space-y-12">
+        <PageHeader
+          icon={Palette}
+          title="Design system"
+          selector={
+            <SegmentedControl
+              label="Thème"
+              options={options.map(({ id, label }) => ({ id, label }))}
+              value={selected}
+              onChange={setSelected}
+            />
+          }
+        />
 
         <Section id="design-couleurs" title="Couleurs de marque et de statut">
           <p className="text-xs text-slate-600">
@@ -200,117 +191,111 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
 
         <Section id="design-typographie" title="Typographie">
           <Card className="space-y-3">
-            <p className="text-3xl font-black tracking-tight text-slate-900">Titre de page · 3xl black</p>
-            <p className="text-lg font-bold text-slate-900">Titre de carte · lg bold</p>
+            <p className="text-3xl font-bold tracking-tight text-slate-900">Titre de page · PageHeader</p>
+            <p className={SECTION_TITLE}>Titre de section · SECTION_TITLE</p>
+            <p className="text-sm font-bold text-slate-900">Titre de carte · CardHeader</p>
             <p className="text-sm text-slate-700">Texte courant · sm, pour les descriptions et les listes.</p>
-            <p className="text-xs text-slate-500">Texte secondaire · xs, pour les dates et métadonnées.</p>
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Libellé · 10px majuscules</p>
+            <p className="text-xs text-slate-500">Texte secondaire · xs, sous-titres de carte, dates et métadonnées.</p>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Libellé de champ · SECTION_LABEL</p>
             <p className="font-mono text-xs text-slate-700">Code · mono : e2e/panier.spec.ts:42:7</p>
           </Card>
         </Section>
 
         <Section id="design-composants" title="Composants et états">
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title="Badges de statut">
+            <Card>
+              <CardHeader title="Badges de statut" subtitle="StatusBadge (teinté, puis plein avec solid)" />
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-2">
                   {STATUS_BADGES.map((b) => (
-                    <span
-                      key={b.key}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
-                      style={{
-                        backgroundColor: `var(--qa-${b.key}-soft)`,
-                        color: `var(--qa-${b.key}-strong)`,
-                        borderColor: `var(--qa-${b.key}-border)`,
-                      }}
-                    >
-                      {b.icon}
+                    <StatusBadge key={b.tone} tone={b.tone} icon={b.icon}>
                       {b.label}
-                    </span>
+                    </StatusBadge>
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {STATUS_BADGES.map((b) => (
-                    <span
-                      key={b.key}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold"
-                      style={{ backgroundColor: `var(--qa-${b.key})`, color: `var(--qa-on-${b.key})` }}
-                    >
-                      {b.icon}
+                    <StatusBadge key={b.tone} tone={b.tone} icon={b.icon} solid>
                       {b.label}
-                    </span>
+                    </StatusBadge>
                   ))}
                 </div>
               </div>
             </Card>
 
-            <Card title="Boutons">
+            <Card>
+              <CardHeader title="Boutons" subtitle="Button : primary, secondary, ghost" />
               <div className="grid grid-cols-3 gap-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 <span>Normal</span>
-                <span>Survol</span>
+                <span>Avec icône</span>
                 <span>Désactivé</span>
-                <button type="button" className="px-4 py-2 rounded-xl text-xs font-bold bg-(--qa-primary) text-(--qa-on-primary)">
-                  Primaire
-                </button>
-                <button
-                  type="button"
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-(--qa-primary) text-(--qa-on-primary) brightness-110 shadow-md"
-                >
-                  Primaire
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-(--qa-primary) text-(--qa-on-primary) opacity-40 cursor-not-allowed"
-                >
-                  Primaire
-                </button>
-                <button type="button" className="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">
-                  Secondaire
-                </button>
-                <button
-                  type="button"
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-900 border border-(--qa-primary-border)"
-                >
-                  Secondaire
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 opacity-40 cursor-not-allowed"
-                >
-                  Secondaire
-                </button>
+                {(["primary", "secondary", "ghost"] as const).map((variant) => (
+                  <React.Fragment key={variant}>
+                    <Button variant={variant}>{variant}</Button>
+                    <Button variant={variant}>
+                      <RefreshCw size={14} />
+                      {variant}
+                    </Button>
+                    <Button variant={variant} disabled>
+                      {variant}
+                    </Button>
+                  </React.Fragment>
+                ))}
+              </div>
+              <p className="text-[11px] text-slate-500 mt-3">Survolez les boutons pour voir leur état de survol.</p>
+            </Card>
+
+            <Card>
+              <CardHeader title="Barre de filtres" subtitle="FilterBar, SearchField, SegmentedControl" />
+              <FilterBar>
+                <div className="flex flex-col lg:flex-row items-center gap-3">
+                  <SearchField placeholder="Rechercher un scénario..." value={search} onChange={setSearch} />
+                  <SegmentedControl
+                    label="Environnement"
+                    options={[
+                      { id: "all", label: "Tous" },
+                      { id: "staging", label: "Recette" },
+                      { id: "production", label: "Production" },
+                    ]}
+                    value={environment}
+                    onChange={setEnvironment}
+                  />
+                </div>
+              </FilterBar>
+              <div className="mt-3">
+                <SearchField placeholder="Champ désactivé" value="" onChange={() => {}} disabled />
               </div>
             </Card>
 
-            <Card title="Champs">
-              <div className="grid gap-3 sm:grid-cols-3">
-                <label className="space-y-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Normal
-                  <span className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white">
-                    <Search size={14} className="text-slate-400" />
-                    <input className="bg-transparent text-xs text-slate-900 outline-none w-full normal-case" placeholder="Rechercher…" />
-                  </span>
-                </label>
-                <label className="space-y-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Focus
-                  <span className="flex items-center gap-2 px-3 py-2 rounded-xl border border-(--qa-primary) ring-2 ring-(--qa-primary-soft) bg-white">
-                    <Search size={14} className="text-(--qa-primary)" />
-                    <input className="bg-transparent text-xs text-slate-900 outline-none w-full normal-case" defaultValue="panier" />
-                  </span>
-                </label>
-                <label className="space-y-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                  Désactivé
-                  <span className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 opacity-60">
-                    <input disabled className="bg-transparent text-xs text-slate-500 outline-none w-full normal-case" placeholder="Indisponible" />
-                  </span>
-                </label>
+            <Card>
+              <CardHeader title="En-tête de page" subtitle="PageHeader : titre, sélecteur de projet, actions" />
+              <div className="rounded-xl border border-dashed border-slate-300 p-4 bg-(--qa-bg) overflow-hidden">
+                <PageHeader
+                  icon={Activity}
+                  title="Exemple"
+                  project={{ selected: project, onChange: setProject }}
+                  actions={<HeaderPill>16 scénarios • 35s</HeaderPill>}
+                />
+              </div>
+              <p className="text-[11px] text-slate-500 mt-3">
+                Même hauteur et même colonne de titre sur toutes les pages : rien ne se déplace en changeant de page.
+              </p>
+            </Card>
+
+            <Card>
+              <CardHeader icon={Bug} tone="failed" title="En-tête de carte" subtitle="CardHeader, avec une icône et une tonalité" />
+              <div className="flex flex-wrap gap-4">
+                {(["primary", "passed", "failed", "flaky", "skipped"] as const).map((tone) => (
+                  <CardHeader key={tone} icon={Activity} tone={tone} title={tone} className="mb-0" />
+                ))}
               </div>
             </Card>
 
-            <Card title="Sélecteur de projet">
-              <ProjectSelector selectedProject={project} onProjectChange={setProject} />
+            <Card>
+              <CardHeader title="État vide" subtitle="EmptyState" />
+              <EmptyState icon={CircleSlash} title="Aucune donnée disponible">
+                Un message court explique comment remplir la page.
+              </EmptyState>
             </Card>
           </div>
         </Section>
@@ -326,7 +311,8 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
             <FlakinessRadar tests={SAMPLE_RUN.tests} runId={SAMPLE_RUN.id} />
             <FeatureHealthChart tests={SAMPLE_RUN.tests} />
             <FailureTypeChart tests={SAMPLE_RUN.tests} />
-            <Card title="Succès / échecs">
+            <Card>
+              <CardHeader title="Succès / échecs" subtitle="TestSummaryChart" />
               <div className="h-48">
                 <TestSummaryChart
                   passed={SAMPLE_RUN.stats.expected}
@@ -338,7 +324,7 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
           </div>
           <DeviceSuccessCards tests={SAMPLE_RUN.tests} />
         </Section>
-      </div>
+      </PageLayout>
     </div>
   );
 }
