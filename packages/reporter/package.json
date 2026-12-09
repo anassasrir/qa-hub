@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Envoie les résultats de test et de qualité d'une CI vers une instance qa-hub, sans jamais faire échouer le pipeline",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anassasrir/qa-hub.git",
+    "directory": "packages/reporter"
+  },
   "type": "module",
   "bin": {
     "qa-hub-reporter": "./dist/cli.js"
@@ -34,5 +39,8 @@
     "tsx": "^4.19.2",
     "typescript": "^5.6.0",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
