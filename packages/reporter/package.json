@@ -21,13 +21,15 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "fixtures:generate": "tsx scripts/generate-fixtures.ts",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@anassasrir/qa-hub-core": "workspace:*",
     "@electric-sql/pglite": "^0.6.2",
     "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "5.1.2",
     "drizzle-orm": "0.45.4",
     "tsx": "^4.19.2",
     "typescript": "^5.6.0",

@@ -17,6 +17,7 @@ playwright/.cache/
 artifact/
 *.tsbuildinfo
 *.lcov
+coverage/
 
 # Environment and secrets
 .env
