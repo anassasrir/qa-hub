@@ -1,0 +1,2854 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "publicUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "branding": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "name": {
+          "default": "QA Hub",
+          "type": "string",
+          "minLength": 1
+        },
+        "logoUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "string",
+              "format": "starts_with",
+              "pattern": "^\\/.*"
+            }
+          ]
+        },
+        "faviconUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "string",
+              "format": "starts_with",
+              "pattern": "^\\/.*"
+            }
+          ]
+        },
+        "locale": {
+          "default": "fr",
+          "type": "string",
+          "enum": [
+            "fr",
+            "en"
+          ]
+        },
+        "dateFormat": {
+          "default": "dd/MM/yyyy",
+          "type": "string"
+        },
+        "colors": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "primary": {
+              "default": "#2563eb",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "accent": {
+              "default": "#f59e0b",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "passed": {
+              "default": "#16a34a",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "failed": {
+              "default": "#dc2626",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "flaky": {
+              "default": "#d97706",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "skipped": {
+              "default": "#737373",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            }
+          }
+        }
+      }
+    },
+    "environments": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ]
+      }
+    },
+    "projects": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "repo": {
+            "type": "string",
+            "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "environments": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          },
+          "defaultEnvironment": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "allowedBranches": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tracker": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "github"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "repo": {
+                    "type": "string",
+                    "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+                  },
+                  "tokenEnv": {
+                    "default": "GITHUB_TOKEN",
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "bugLabels": {
+                    "default": [
+                      "bug"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "inProgressLabels": {
+                    "default": [
+                      "in-progress"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "autoCreateOnFailure": {
+                    "default": {},
+                    "type": "object",
+                    "properties": {
+                      "enabled": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "branches": {
+                        "default": [
+                          "main"
+                        ],
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "labels": {
+                        "default": [
+                          "bug",
+                          "qa-hub"
+                        ],
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "gitlab"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "jira"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "linear"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "azure-boards"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "trello"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "asana"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "clickup"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "youtrack"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "shortcut"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "redmine"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "mantis"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "gitea"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "monday"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "notion"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "zendesk"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "baseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "issueUrlTemplate": {
+                    "type": "string"
+                  },
+                  "projectKey": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "bugFilter": {
+                    "type": "string"
+                  },
+                  "tokenEnv": {
+                    "type": "string",
+                    "pattern": "^[A-Z_][A-Z0-9_]*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "internal"
+                  },
+                  "tagPrefixes": {
+                    "default": [
+                      "@bug:",
+                      "@issue:"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "ticketRegex": {
+                    "type": "string"
+                  },
+                  "statusMapping": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "in_progress",
+                        "done"
+                      ]
+                    }
+                  },
+                  "labels": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            ]
+          },
+          "featureGroups": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pathSegments": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "pathSegments"
+              ]
+            }
+          },
+          "ingestSecretEnv": {
+            "type": "string",
+            "pattern": "^[A-Z_][A-Z0-9_]*$"
+          },
+          "archived": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "slug",
+          "label"
+        ]
+      }
+    },
+    "tracker": {
+      "default": {
+        "type": "none"
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "github"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "repo": {
+              "type": "string",
+              "pattern": "^[\\w.-]+(\\/[\\w.-]+)+$"
+            },
+            "tokenEnv": {
+              "default": "GITHUB_TOKEN",
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "bugLabels": {
+              "default": [
+                "bug"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "inProgressLabels": {
+              "default": [
+                "in-progress"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "autoCreateOnFailure": {
+              "default": {},
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "branches": {
+                  "default": [
+                    "main"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "labels": {
+                  "default": [
+                    "bug",
+                    "qa-hub"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gitlab"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "jira"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "linear"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "azure-boards"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "trello"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "asana"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "clickup"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "youtrack"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "shortcut"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "redmine"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "mantis"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gitea"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "monday"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "notion"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "zendesk"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "issueUrlTemplate": {
+              "type": "string"
+            },
+            "projectKey": {
+              "type": "string"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "bugFilter": {
+              "type": "string"
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "internal"
+            },
+            "tagPrefixes": {
+              "default": [
+                "@bug:",
+                "@issue:"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "ticketRegex": {
+              "type": "string"
+            },
+            "statusMapping": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in_progress",
+                  "done"
+                ]
+              }
+            },
+            "labels": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "none"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "featureGroups": {
+      "default": [
+        {
+          "id": "components",
+          "title": "Composants",
+          "pathSegments": [
+            "components"
+          ]
+        },
+        {
+          "id": "visual",
+          "title": "Tests Visuels",
+          "pathSegments": [
+            "visual",
+            "visual-tests"
+          ]
+        }
+      ],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pathSegments": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "pathSegments"
+        ]
+      }
+    },
+    "ingest": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "secretEnvPrefix": {
+          "default": "QA_HUB_INGEST_SECRET_",
+          "type": "string",
+          "pattern": "^[A-Z_][A-Z0-9_]*$"
+        },
+        "maxPayloadBytes": {
+          "default": 5242880,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 52428800
+        },
+        "attachments": {
+          "default": "failures-only",
+          "type": "string",
+          "enum": [
+            "none",
+            "failures-only",
+            "all"
+          ]
+        }
+      }
+    },
+    "retention": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "detailMonths": {
+          "default": 12,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "keepAggregates": {
+          "default": true,
+          "type": "boolean"
+        }
+      }
+    },
+    "thresholds": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "passRate": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "ok": {
+              "default": 95,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "warning": {
+              "default": 80,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "coverage": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "ok": {
+              "default": 75,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "warning": {
+              "default": 50,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "flakinessWindowDays": {
+          "default": 30,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "trendRuns": {
+          "default": 20,
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 200
+        }
+      }
+    },
+    "features": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "dashboard": {
+          "default": true,
+          "type": "boolean"
+        },
+        "history": {
+          "default": true,
+          "type": "boolean"
+        },
+        "details": {
+          "default": true,
+          "type": "boolean"
+        },
+        "compare": {
+          "default": true,
+          "type": "boolean"
+        },
+        "quality": {
+          "default": true,
+          "type": "boolean"
+        },
+        "visual": {
+          "default": true,
+          "type": "boolean"
+        },
+        "testplan": {
+          "default": true,
+          "type": "boolean"
+        },
+        "bugs": {
+          "default": true,
+          "type": "boolean"
+        },
+        "generator": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "notifications": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "discord",
+              "webhook"
+            ]
+          },
+          "webhookEnv": {
+            "type": "string",
+            "pattern": "^[A-Z_][A-Z0-9_]*$"
+          },
+          "triggers": {
+            "default": [
+              "on-failure"
+            ],
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "on-failure",
+                "daily-digest"
+              ]
+            }
+          },
+          "projects": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          },
+          "branches": {
+            "default": [
+              "main"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "webhookEnv"
+        ]
+      }
+    },
+    "auth": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "provider": {
+          "default": "none",
+          "type": "string",
+          "enum": [
+            "github",
+            "none"
+          ]
+        },
+        "allowlist": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "title": "QaHubConfig",
+  "description": "Configuration d'une instance qa-hub"
+}
