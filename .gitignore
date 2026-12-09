@@ -38,3 +38,8 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Agents : versionnés dans le dépôt anassasrir/agents
+.agents/
+.gemini/
+AGENTS.md
