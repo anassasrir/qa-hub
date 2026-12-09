@@ -46,3 +46,22 @@ La feuille globale importe Tailwind v4 puis les styles du package :
 Les migrations se lancent hors de Next, depuis `@anassasrir/qa-hub-core/migrations`.
 
 Exemple complet : `apps/playground`.
+
+## Thèmes et page /design
+
+`branding.theme` choisit un thème : `classic` (défaut), `ocean`, `contrast` ou `dark`.
+`branding.colors` surcharge les couleurs du thème (`primary`, `accent`, `passed`, `failed`,
+`flaky`, `skipped`, `empty`).
+
+```ts
+branding: { name: "Acme QA", theme: "dark", colors: { primary: "#7c3aed" } },
+```
+
+La mise en page pose les variables `--qa-*` et redéfinit la palette neutre de Tailwind
+(`--color-slate-*`, `--color-white`). Chaque couleur se décline en `-soft` (fond teinté),
+`-border` et `-strong` (texte, contraste AA garanti). Dans un composant :
+`bg-(--qa-passed-soft) text-(--qa-passed-strong)`.
+
+La page `/design` (`qaHub.pages.Design`, désactivable avec `features.design`) montre les couleurs,
+leurs contrastes, la typographie, les composants et les graphiques dans chaque thème. Elle est
+hors menu et non indexée.

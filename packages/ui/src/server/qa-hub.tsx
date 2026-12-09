@@ -12,6 +12,8 @@ import CompareClient from "../pages/compare/CompareClient";
 import DashboardClient from "../pages/dashboard/DashboardClient";
 import DetailsClient from "../pages/details/DetailsClient";
 import GeneratorClient from "../pages/generator/GeneratorClient";
+import DesignClient from "../pages/design/DesignClient";
+import { THEME_IDS, THEMES } from "@anassasrir/qa-hub-core/themes";
 import HistoryClient from "../pages/history/HistoryClient";
 import QualityClient from "../pages/quality/QualityClient";
 import TestPlanClient from "../pages/testplan/TestPlanClient";
@@ -207,6 +209,16 @@ export function createQaHub(options: QaHubOptions) {
     );
   }
 
+  /** Page interne /design : thèmes, couleurs et composants, hors menu et non indexée. */
+  async function Design() {
+    ensureFeature("design");
+    return (
+      <Suspense fallback={<Loading label="Chargement du design system…" />}>
+        <DesignClient instanceTheme={publicConfig.branding.theme} themes={THEME_IDS.map((id) => THEMES[id])} />
+      </Suspense>
+    );
+  }
+
   // Les handlers de l'ingestion et du tracker sont créés au premier appel (base requise).
   let ingest: ReturnType<typeof createIngestHandlers> | null = null;
   async function ingestHandlers() {
@@ -246,7 +258,7 @@ export function createQaHub(options: QaHubOptions) {
     publicConfig,
     metadata,
     Layout,
-    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Bugs, Generator },
+    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Bugs, Generator, Design },
     routes: {
       ingestRuns: async (request: Request) => (await ingestHandlers()).runs(request),
       ingestQuality: async (request: Request) => (await ingestHandlers()).quality(request),
