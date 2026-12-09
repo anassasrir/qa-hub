@@ -28,7 +28,7 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
 
   const data = Object.entries(healthMap)
     .map(([name, stats]) => ({
-      name: name.replace(".spec.ts", ""),
+      name: name.replace(/\.(spec|test)\.[cm]?[jt]sx?$/, ""),
       score: Math.round((stats.passed / stats.total) * 100),
     }))
     .sort((a, b) => a.score - b.score);
