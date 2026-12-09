@@ -49,7 +49,6 @@ function resolveRunResults(
 ): { totalTests: number; passedCount: number; failedCount: number } | null {
   const candidates = [
     path.resolve(process.cwd(), "public/runs", pipelineId, "results.json"),
-    path.resolve(process.cwd(), "apps/qa-dashboard/public/runs", pipelineId, "results.json"),
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) {
@@ -59,9 +58,7 @@ function resolveRunResults(
         if (json && Array.isArray(json.tests)) {
           const visualTests = json.tests.filter(
             (t: { file?: string; suite?: string }) =>
-              (t.file &&
-                (t.file.includes("visual") ||
-                  t.file.includes("specs/shop/visual"))) ||
+              (t.file && t.file.includes("visual")) ||
               (t.suite && t.suite.toLowerCase().includes("visuel")),
           );
           if (visualTests.length > 0) {
@@ -89,14 +86,9 @@ function resolveRunResults(
 }
 
 export function getAllVisualRuns(): VisualRunData[] {
-  let visualRunsDir = path.resolve(process.cwd(), "data/visual-runs");
+  const visualRunsDir = path.resolve(process.cwd(), "data/visual-runs");
   if (!fs.existsSync(visualRunsDir)) {
-    const fallback = path.resolve(process.cwd(), "apps/qa-dashboard/data/visual-runs");
-    if (fs.existsSync(fallback)) {
-      visualRunsDir = fallback;
-    } else {
-      return [];
-    }
+    return [];
   }
 
   const files = fs

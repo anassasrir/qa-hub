@@ -46,13 +46,7 @@ function getAllRuns(): RunData[] {
     }
 
     // 2. Lire les runs de la CI (public/runs/*)
-    let ciPath = path.resolve(process.cwd(), "public/runs");
-    if (!fs.existsSync(ciPath)) {
-      const fallback = path.resolve(process.cwd(), "apps/qa-dashboard/public/runs");
-      if (fs.existsSync(fallback)) {
-        ciPath = fallback;
-      }
-    }
+    const ciPath = path.resolve(process.cwd(), "public/runs");
     if (fs.existsSync(ciPath)) {
       const ciFolders = fs.readdirSync(ciPath);
       ciFolders.forEach((folder) => {
