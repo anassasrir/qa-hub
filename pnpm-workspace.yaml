@@ -7,6 +7,8 @@ allowBuilds:
 overrides:
   "postcss@8.4.31": "^8.5.12"
   "next@15.5.28": "^15.5.29"
+  "esbuild@0.18.20": "^0.25.0"
 minimumReleaseAgeExclude:
   - "postcss@8.5.12"
   - "next@15.5.29"
+  - "esbuild@0.25.0"
