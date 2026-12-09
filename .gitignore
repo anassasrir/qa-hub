@@ -43,3 +43,7 @@ pnpm-debug.log*
 .agents/
 .gemini/
 AGENTS.md
+
+# Base et pièces jointes du serveur local du core
+.pglite-dev/
+.attachments-dev/
