@@ -3,6 +3,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { schema, type QaHubDb } from "@anassasrir/qa-hub-core/db";
 import { createFileAttachmentStore } from "@anassasrir/qa-hub-core/ingest";
+import { ingestSecretEnvName } from "@anassasrir/qa-hub-core/config";
 import { createQaHub } from "@anassasrir/qa-hub-ui/server";
 import { drizzle } from "drizzle-orm/pglite";
 import config from "./qa-hub.config";
@@ -23,11 +24,13 @@ export const qaHub = createQaHub({
   db: () => drizzle({ client: client(), schema }) as unknown as QaHubDb,
   attachments: createFileAttachmentStore(path.join(dataDir, ".attachments-dev")),
   env: {
-    ...process.env,
-    // Secret de démonstration, uniquement hors production.
-    ...(process.env.NODE_ENV !== "production" && !process.env.QA_HUB_INGEST_SECRET_DEMO
-      ? { QA_HUB_INGEST_SECRET_DEMO: "dev-secret" }
+    // Secrets de démonstration (`dev-secret`, `dev-cron`), uniquement hors production.
+    ...(process.env.NODE_ENV !== "production"
+      ? {
+          ...Object.fromEntries(config.projects.map((p) => [ingestSecretEnvName(config, p), "dev-secret"])),
+          CRON_SECRET: "dev-cron",
+        }
       : {}),
-    CRON_SECRET: process.env.CRON_SECRET ?? (process.env.NODE_ENV !== "production" ? "dev-cron" : undefined),
+    ...process.env,
   },
 });
