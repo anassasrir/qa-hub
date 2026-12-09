@@ -4,13 +4,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { Bug, CircleSlash, ExternalLink, Link2, Timer } from "lucide-react";
 import type { BugIssue, BugsView } from "../../lib/bugs";
-import { PageLayout, PageHeader, EmptyState } from "../../components/ui";
+import { PageLayout, PageHeader, EmptyState, Card, CardHeader, StatusBadge, type Tone } from "../../components/ui";
 import { setStoredProject } from "../../lib/utils";
 
-const STATUS: Record<BugIssue["statusCategory"], { label: string; color: string }> = {
-  todo: { label: "À faire", color: "var(--qa-failed)" },
-  in_progress: { label: "En cours", color: "var(--qa-flaky)" },
-  done: { label: "Résolu", color: "var(--qa-passed)" },
+const STATUS: Record<BugIssue["statusCategory"], { label: string; tone: Tone }> = {
+  todo: { label: "À faire", tone: "failed" },
+  in_progress: { label: "En cours", tone: "flaky" },
+  done: { label: "Résolu", tone: "passed" },
 };
 
 const formatDate = (iso: string | null) =>
@@ -24,13 +24,10 @@ export function formatMttr(hours: number | null): string {
 
 function Metric({ label, value, icon: Icon }: { label: string; value: string | number; icon: typeof Bug }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 px-5 py-4 flex items-center gap-4">
-      <Icon className="w-5 h-5 text-slate-400" />
-      <div>
-        <p className="text-2xl font-black text-slate-900 font-mono">{value}</p>
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{label}</p>
-      </div>
-    </div>
+    <Card>
+      <CardHeader icon={Icon} title={label} className="mb-2" />
+      <p className="text-2xl font-black text-slate-900 font-mono">{value}</p>
+    </Card>
   );
 }
 
@@ -49,11 +46,8 @@ function IssueRow({ issue }: { issue: BugIssue }) {
           <span>{issue.title ?? "Ticket non synchronisé"}</span>
           <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
         </a>
-        <span
-          className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0"
-          style={{ color: status.color, backgroundColor: `color-mix(in srgb, ${status.color} 12%, transparent)` }}
-        >
-          {status.label}
+        <span className="shrink-0">
+          <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
         </span>
       </div>
       <p className="text-xs text-slate-400">

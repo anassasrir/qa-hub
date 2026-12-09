@@ -15,7 +15,7 @@ import {
   type QualityView,
 } from "../../lib/quality";
 import { setStoredProject } from "../../lib/utils";
-import { PageLayout, PageHeader, EmptyState } from "../../components/ui";
+import { PageLayout, PageHeader, EmptyState, CardHeader, StatusBadge, type Tone } from "../../components/ui";
 
 const LABELS: Record<QualityType, { title: string; icon: typeof Percent; unit: string; higherIsBetter: boolean }> = {
   coverage: { title: "Couverture", icon: Percent, unit: "%", higherIsBetter: true },
@@ -24,11 +24,11 @@ const LABELS: Record<QualityType, { title: string; icon: typeof Percent; unit: s
   audit: { title: "Dépendances", icon: ShieldAlert, unit: "vulnérabilités", higherIsBetter: false },
 };
 
-const STATUS_STYLE: Record<QualityStatus, { label: string; color: string }> = {
-  ok: { label: "OK", color: "var(--qa-passed)" },
-  warning: { label: "À surveiller", color: "var(--qa-flaky)" },
-  failed: { label: "À corriger", color: "var(--qa-failed)" },
-  unknown: { label: "Aucune mesure", color: "var(--qa-skipped)" },
+const STATUS_STYLE: Record<QualityStatus, { label: string; tone: Tone }> = {
+  ok: { label: "OK", tone: "passed" },
+  warning: { label: "À surveiller", tone: "flaky" },
+  failed: { label: "À corriger", tone: "failed" },
+  unknown: { label: "Aucune mesure", tone: "skipped" },
 };
 
 const formatDate = (iso: string) =>
@@ -119,18 +119,13 @@ function QualityCard({ type, points }: { type: QualityType; points: QualityPoint
       data-testid={`quality-${type}`}
       className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col gap-4 shadow-sm"
     >
-      <header className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-2">
-          <Icon className="w-4 h-4 text-slate-400" />
-          {title}
-        </h3>
-        <span
-          className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
-          style={{ color: style.color, backgroundColor: `color-mix(in srgb, ${style.color} 12%, transparent)` }}
-        >
-          {style.label}
-        </span>
-      </header>
+      <CardHeader
+        icon={Icon}
+        tone={style.tone}
+        title={title}
+        className="mb-0!"
+        action={<StatusBadge tone={style.tone}>{style.label}</StatusBadge>}
+      />
 
       {latest && value !== null ? (
         <>
