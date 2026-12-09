@@ -215,7 +215,7 @@ function TestPlanInternal({
       flakyPct: (flaky / total) * 100,
       skippedPct: (skipped / total) * 100,
     };
-  }, [latestRun, currentProject]);
+  }, [latestRun]);
 
   const handleProjectChange = (projectId: string) => {
     setSelectedTestCase(null);

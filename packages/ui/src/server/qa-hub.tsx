@@ -85,10 +85,11 @@ export function createQaHub(options: QaHubOptions) {
   function Layout({ children }: { children: React.ReactNode }) {
     return (
       <html lang={publicConfig.branding.locale} className="h-full antialiased">
-        <head>
-          <style dangerouslySetInnerHTML={{ __html: brandingCss(publicConfig) }} />
-        </head>
         <body className="min-h-full flex flex-col bg-[#f6f8fa] tech-grid font-sans">
+          {/* Couleurs de la marque ; React place la feuille dans <head>. */}
+          <style href="qa-hub-branding" precedence="high">
+            {brandingCss(publicConfig)}
+          </style>
           <QaHubProvider config={publicConfig}>
             <Suspense fallback={<div className="h-16 w-full bg-slate-900 border-b border-slate-800" />}>
               <Sidebar />
