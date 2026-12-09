@@ -250,7 +250,7 @@ describe("HistoryClient", () => {
         id: "run-no-shop",
         date: "2023-10-01",
         stats: { total: 0, expected: 0, unexpected: 0, skipped: 0, flaky: 0, duration: 0 },
-        tests: [{ file: "tests/shop/test.spec.ts", status: "passed", duration: 100 } as unknown as TestData],
+        tests: [{ file: "tests/other/test.spec.ts", status: "passed", duration: 100 } as unknown as TestData],
       }
     ];
     render(<HistoryClient history={customMockHistory} />);

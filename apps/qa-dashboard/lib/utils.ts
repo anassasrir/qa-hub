@@ -57,6 +57,14 @@ export interface CategoryBreakdown {
  * Infère la catégorie d'un test ('functional' | 'component' | 'visual')
  * à partir du chemin de fichier et/ou des tags du titre.
  */
+/**
+ * Projet de rattachement : un projet Playwright dédié aux tests visuels
+ * (suffixe `-visual`) est rattaché à son projet de base.
+ */
+export function baseProject(project?: string): string {
+  return (project || "").replace(/-visual$/, "");
+}
+
 export function inferTestCategory(
   file?: string,
   titleOrTags?: string | string[],
@@ -79,9 +87,6 @@ export function inferTestCategory(
 
   if (
     f.includes("/components/") ||
-    f.includes("form-controls") ||
-    f.includes("modals-nav") ||
-    f.includes("vue3-migration") ||
     tags.includes("@components") ||
     tags.includes("@component") ||
     tags.includes("components") ||
@@ -362,128 +367,80 @@ export interface TestSuite {
 }
 
 /**
- * Détermine le nom de la fonctionnalité (Feature) pour un test de manière cohérente
- * entre /testplan et /details, pour tous les projets.
+ * Règle de regroupement des suites en fonctionnalités.
+ * Un fichier appartient au groupe si l'un de ses dossiers figure dans `pathSegments`.
+ */
+export interface FeatureGroupRule {
+  id: string;
+  title: string;
+  pathSegments: string[];
+}
+
+/** Regroupements génériques, valables pour tout projet. */
+export const DEFAULT_FEATURE_GROUPS: FeatureGroupRule[] = [
+  { id: "components", title: "Composants", pathSegments: ["components"] },
+  { id: "visual", title: "Tests Visuels", pathSegments: ["visual", "visual-tests"] },
+];
+
+function normalizePath(filePath?: string): string {
+  return (filePath || "").replace(/\\/g, "/").toLowerCase();
+}
+
+interface FeatureGroupMatch {
+  rule: FeatureGroupRule;
+  /** Chemin jusqu'au dossier du groupe inclus (ex. `shop/components`). */
+  prefix: string;
+}
+
+function findFeatureGroup(
+  filePath: string | undefined,
+  groups: FeatureGroupRule[],
+): FeatureGroupMatch | undefined {
+  const dirs = normalizePath(filePath).split("/").slice(0, -1);
+  for (const rule of groups) {
+    const index = dirs.findIndex((dir) => rule.pathSegments.includes(dir));
+    if (index >= 0) {
+      return { rule, prefix: dirs.slice(0, index + 1).join("/") };
+    }
+  }
+  return undefined;
+}
+
+const IGNORED_SUITE_TITLES = new Set(["untitled", "n/a", "unknown"]);
+
+/**
+ * Détermine le nom de la fonctionnalité (Feature) d'un test, de façon cohérente
+ * entre /testplan et /details.
  */
 export function inferFeatureName(
   filePath?: string,
   suiteTitle?: string,
+  groups: FeatureGroupRule[] = DEFAULT_FEATURE_GROUPS,
 ): string {
-  const fileNormalized = (filePath || "").replace(/\\/g, "/").toLowerCase();
-  const fileName = fileNormalized.split("/").pop() || "";
-  const suiteLower = (suiteTitle || "").trim().toLowerCase();
+  // 1. Regroupements configurés (alignés sur consolidateTestSuites)
+  const match = findFeatureGroup(filePath, groups);
+  if (match) return match.rule.title;
 
-  // 1. Groupes consolidés prioritaires (alignés strictement sur consolidateTestSuites)
+  // 2. Titre de suite pertinent (issu de Feature: ou test.describe)
+  const title = (suiteTitle || "").trim();
   if (
-    fileNormalized.includes("/components/") ||
-    fileNormalized.includes("shop/components") ||
-    fileNormalized.startsWith("components/") ||
-    fileName.includes("form-controls") ||
-    fileName.includes("modals-nav")
+    title &&
+    !title.includes(".spec.") &&
+    !title.includes(".feature") &&
+    !title.includes("/") &&
+    !IGNORED_SUITE_TITLES.has(title.toLowerCase())
   ) {
-    return "Composants";
+    return title;
   }
 
-  if (
-    fileNormalized.includes("/visual/") ||
-    fileNormalized.includes("shop/visual") ||
-    fileNormalized.includes("visual-tests") ||
-    fileNormalized.startsWith("visual/")
-  ) {
-    return "Tests Visuels";
-  }
-
-  if (
-    fileNormalized.includes("account") ||
-    fileNormalized.includes("account") ||
-    fileName.includes("relations") ||
-    fileName.includes("limitation-professions") ||
-    fileName.includes("marital-status") ||
-    fileName.includes("minor-profile")
-  ) {
-    return "Compte";
-  }
-
-  if (
-    fileNormalized.includes("bloc-budget") ||
-    fileNormalized.includes("blocbudget")
-  ) {
-    return "Bloc Budget";
-  }
-
-  if (
-    fileNormalized.includes("crm/checkout") ||
-    fileNormalized.includes("checkout-subscription") ||
-    fileName.includes("checkout-subscription") ||
-    suiteLower.startsWith("commande") ||
-    (fileName.startsWith("subscription-") && fileNormalized.includes("crm"))
-  ) {
-    return "Souscription Tunnel de commande";
-  }
-
-  if (
-    fileName.startsWith("gl-") ||
-    fileNormalized.includes("checkout-actions") ||
-    suiteLower.includes("tunnel de commande")
-  ) {
-    return "Tunnel de commande";
-  }
-
-  // 2. Si suiteTitle est fourni et pertinent (issu de Feature: ou test.describe)
-  if (
-    suiteTitle &&
-    suiteTitle.trim() !== "" &&
-    !suiteTitle.includes(".spec.") &&
-    !suiteTitle.includes(".feature") &&
-    !suiteTitle.includes("/") &&
-    suiteTitle.toLowerCase() !== "untitled" &&
-    suiteTitle.toLowerCase() !== "n/a" &&
-    suiteTitle.toLowerCase() !== "auth" &&
-    suiteTitle.toLowerCase() !== "unknown"
-  ) {
-    return suiteTitle.trim();
-  }
-
-  // 3. Extraction du nom de base sans extension
+  // 3. Nom de fichier sans extension, en Title Case
+  const fileName = normalizePath(filePath).split("/").pop() || "";
   const cleanBaseName = fileName
     .replace(/\.feature\.spec\.(js|ts)$/i, "")
     .replace(/\.spec\.(js|ts)$/i, "")
     .replace(/\.feature$/i, "")
     .replace(/\.plan\.md$/i, "");
 
-  const KNOWN_FEATURES: Record<string, string> = {
-    auth: "Authentification",
-    authentification: "Authentification",
-    indicators: "Indicateurs",
-    indicateurs: "Indicateurs",
-    navigation: "Navigation",
-    transmission: "Transmission",
-    operations: "Opérations",
-    operation: "Opérations",
-    subscription: "Souscription",
-    souscription: "Souscription",
-    simulator: "Simulateur",
-    simulateur: "Simulateur",
-    consent: "Consentement",
-    consentement: "Consentement",
-  };
-
-  if (KNOWN_FEATURES[cleanBaseName]) {
-    return KNOWN_FEATURES[cleanBaseName];
-  }
-
-  // 4. Si suiteTitle est disponible même s'il ne rentrait pas dans le filtre strict
-  if (
-    suiteTitle &&
-    suiteTitle.trim() &&
-    !suiteTitle.includes("/") &&
-    suiteTitle.toLowerCase() !== "untitled" &&
-    suiteTitle.toLowerCase() !== "unknown"
-  ) {
-    return suiteTitle.trim();
-  }
-
-  // 5. Fallback : Formater le nom de fichier propre en Title Case
   if (cleanBaseName && cleanBaseName !== "unknown") {
     return cleanBaseName
       .split("-")
@@ -495,112 +452,36 @@ export function inferFeatureName(
 }
 
 /**
- * Regroupe les suites par fonctionnalité pour harmoniser l'arborescence (notamment pour SHOP).
- * - Tout ce qui est sous shop/components/** -> fonctionnalité "Composants"
- * - Tout ce qui est sous shop/visual/** -> fonctionnalité "Tests Visuels"
- * - Tout ce qui est sous shop/account/** -> fonctionnalité "Compte"
+ * Regroupe les suites selon les règles de fonctionnalité (par défaut : composants
+ * et tests visuels), les autres suites restant telles quelles. Un groupe est créé
+ * par dossier (ex. `shop/components`), pour ne pas mélanger les projets.
  */
-export function consolidateTestSuites(suites: TestSuite[]): TestSuite[] {
+export function consolidateTestSuites(
+  suites: TestSuite[],
+  groups: FeatureGroupRule[] = DEFAULT_FEATURE_GROUPS,
+): TestSuite[] {
   const result: TestSuite[] = [];
-
-  const shopComponentsGroup: TestSuite = {
-    id: "shop-components",
-    title: "Composants",
-    file: "shop/components",
-    testCases: [],
-    automatedCount: 0,
-  };
-
-  const shopVisualGroup: TestSuite = {
-    id: "shop-visual",
-    title: "Tests Visuels",
-    file: "shop/visual",
-    testCases: [],
-    automatedCount: 0,
-  };
-
-  const shopBlocVousGroup: TestSuite = {
-    id: "shop-account",
-    title: "Compte",
-    file: "shop/account",
-    testCases: [],
-    automatedCount: 0,
-  };
-
-  const crmSouscriptionGlGroup: TestSuite = {
-    id: "crm-souscription-gl",
-    title: "Souscription Tunnel de commande",
-    file: "crm/checkout",
-    testCases: [],
-    automatedCount: 0,
-  };
+  const merged = new Map<string, TestSuite>();
 
   for (const suite of suites) {
-    const fileNormalized = (suite.file || "").replace(/\\/g, "/").toLowerCase();
-    const titleLower = (suite.title || "").toLowerCase();
-
-    const isShopComponent =
-      suite.id === "shop-components" ||
-      fileNormalized.includes("shop/components") ||
-      fileNormalized.includes("/components/") ||
-      fileNormalized.startsWith("components/");
-
-    const isShopVisual =
-      suite.id === "shop-visual" ||
-      fileNormalized.includes("shop/visual") ||
-      fileNormalized.includes("/visual/") ||
-      fileNormalized.includes("visual-tests") ||
-      fileNormalized.startsWith("visual/");
-
-    const isShopBlocVous =
-      suite.id === "shop-account" ||
-      fileNormalized.includes("shop/account") ||
-      fileNormalized.includes("account") ||
-      fileNormalized.includes("account");
-
-    const isCrmSouscriptionGl =
-      suite.id === "crm-souscription-gl" ||
-      fileNormalized.includes("crm/checkout") ||
-      fileNormalized.includes("checkout-subscription") ||
-      titleLower.startsWith("commande");
-
-    if (isShopComponent) {
-      shopComponentsGroup.testCases.push(...suite.testCases);
-      shopComponentsGroup.automatedCount =
-        (shopComponentsGroup.automatedCount || 0) +
-        (suite.automatedCount || 0);
-    } else if (isShopVisual) {
-      shopVisualGroup.testCases.push(...suite.testCases);
-      shopVisualGroup.automatedCount =
-        (shopVisualGroup.automatedCount || 0) + (suite.automatedCount || 0);
-    } else if (isShopBlocVous) {
-      shopBlocVousGroup.testCases.push(...suite.testCases);
-      shopBlocVousGroup.automatedCount =
-        (shopBlocVousGroup.automatedCount || 0) +
-        (suite.automatedCount || 0);
-    } else if (isCrmSouscriptionGl) {
-      crmSouscriptionGlGroup.testCases.push(...suite.testCases);
-      crmSouscriptionGlGroup.automatedCount =
-        (crmSouscriptionGlGroup.automatedCount || 0) +
-        (suite.automatedCount || 0);
-    } else {
+    const match = findFeatureGroup(suite.file, groups);
+    if (!match) {
       result.push(suite);
+      continue;
     }
+    const target = merged.get(match.prefix) ?? {
+      id: `${match.rule.id}:${match.prefix}`,
+      title: match.rule.title,
+      file: match.prefix,
+      testCases: [],
+      automatedCount: 0,
+    };
+    target.testCases.push(...suite.testCases);
+    target.automatedCount = (target.automatedCount || 0) + (suite.automatedCount || 0);
+    merged.set(match.prefix, target);
   }
 
-  if (shopBlocVousGroup.testCases.length > 0) {
-    result.push(shopBlocVousGroup);
-  }
-  if (shopComponentsGroup.testCases.length > 0) {
-    result.push(shopComponentsGroup);
-  }
-  if (shopVisualGroup.testCases.length > 0) {
-    result.push(shopVisualGroup);
-  }
-  if (crmSouscriptionGlGroup.testCases.length > 0) {
-    result.push(crmSouscriptionGlGroup);
-  }
-
+  result.push(...merged.values());
   result.sort((a, b) =>
     a.title.localeCompare(b.title, "fr", { sensitivity: "base" }),
   );

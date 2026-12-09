@@ -114,11 +114,7 @@ export function getAllVisualRuns(): VisualRunData[] {
           const failedSpecsCount = new Set(
             data.items.map((i) => i.specTitle || i.file).filter(Boolean),
           ).size;
-          const defaultTotal =
-            data.project === "shop" || data.environment?.includes("shop")
-              ? 12
-              : Math.max(12, failedSpecsCount);
-          data.totalTests = data.totalTests || defaultTotal;
+          data.totalTests = data.totalTests || failedSpecsCount;
           data.failedCount = data.failedCount ?? failedSpecsCount;
           data.passedCount =
             data.passedCount ?? Math.max(0, data.totalTests - data.failedCount);

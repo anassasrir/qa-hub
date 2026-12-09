@@ -49,7 +49,7 @@ const mockRuns: RunData[] = [
     tests: [
       {
         title: "Login success",
-        suite: "auth",
+        suite: "Authentification",
         file: "tests/shop/auth.spec.ts",
         project: "chrome",
         status: "passed",
@@ -65,7 +65,7 @@ const mockRuns: RunData[] = [
       },
       {
         title: "Login failed @flaky",
-        suite: "auth",
+        suite: "Authentification",
         file: "tests/shop/auth.spec.ts",
         project: "iphone",
         status: "flaky",

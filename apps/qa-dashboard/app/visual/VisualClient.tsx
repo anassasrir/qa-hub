@@ -21,7 +21,7 @@ import {
   ListFilter,
 } from "lucide-react";
 import { VisualRunData, VisualDiffItem } from "../../lib/parseVisual";
-import { THEME, setStoredProject } from "../../lib/utils";
+import { THEME, setStoredProject, baseProject } from "../../lib/utils";
 import ProjectSelector from "../../components/ProjectSelector";
 
 interface VisualClientProps {
@@ -35,54 +35,13 @@ export interface BranchOption {
 }
 
 /**
- * Traduit le nom technique d'une branche en libellé convivial pour les tests visuels SHOP.
- * - main / master -> "Recette"
- * - test/DEMO-1867-visual-tests-dev-isNewUiDisabled -> "DEV sans FF"
- * - test/DEMO-1867-visual-tests-dev-isNewUiEnabled -> "DEV avec FF"
- * - test/DEMO-1866-visual-tests-dev3-tailwind4 -> "DEV3 (Vue3)"
+ * Libellé affiché pour une branche : la branche principale est nommée
+ * explicitement, les autres gardent leur nom.
  */
 export function getBranchFriendlyLabel(branch: string): string {
   if (!branch) return branch;
   if (branch === "all") return "Toutes les branches";
-
-  // Recette
-  if (
-    branch === "main" ||
-    branch === "master" ||
-    branch.toLowerCase().includes("recette")
-  ) {
-    return "Recette";
-  }
-
-  // DEV sans FF (Feature Flag Design System désactivé)
-  if (
-    branch.includes("isNewUiDisabled") ||
-    branch.includes("disable-design-system") ||
-    branch.toLowerCase().includes("sans-ff") ||
-    branch.toLowerCase().includes("sans-ds")
-  ) {
-    return "DEV sans FF";
-  }
-
-  // DEV avec FF (Feature Flag Design System activé)
-  if (
-    branch.includes("isNewUiEnabled") ||
-    branch.includes("enable-design-system") ||
-    branch.toLowerCase().includes("avec-ff") ||
-    branch.toLowerCase().includes("avec-ds")
-  ) {
-    return "DEV avec FF";
-  }
-
-  // DEV3 (Vue 3 / Tailwind 4)
-  if (
-    branch.includes("dev3-tailwind4") ||
-    branch.includes("tailwind4") ||
-    branch.toLowerCase().includes("dev3")
-  ) {
-    return "DEV3 (Vue3)";
-  }
-
+  if (branch === "main" || branch === "master") return "Branche principale";
   return branch;
 }
 
@@ -1052,18 +1011,11 @@ export default function VisualClient({ runs }: VisualClientProps) {
   // Runs disponibles
   const availableRuns = useMemo(() => {
     if (!runs || runs.length === 0) return [];
-    if (
-      selectedProject === "all" ||
-      selectedProject === "shop-visual" ||
-      selectedProject === "shop"
-    ) {
+    if (selectedProject === "all") {
       return runs;
     }
-    return runs.filter(
-      (r) =>
-        r.project === selectedProject ||
-        (selectedProject === "shop" && r.project === "shop-visual"),
-    );
+    const target = baseProject(selectedProject);
+    return runs.filter((r) => baseProject(r.project) === target);
   }, [runs, selectedProject]);
 
   // Options de branches uniques
@@ -1093,10 +1045,7 @@ export default function VisualClient({ runs }: VisualClientProps) {
     }
 
     const BRANCH_ORDER: Record<string, number> = {
-      Recette: 1,
-      "DEV sans FF": 2,
-      "DEV avec FF": 3,
-      "DEV3 (Vue3)": 4,
+      "Branche principale": 1,
     };
 
     list.sort((a, b) => {

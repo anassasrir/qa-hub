@@ -163,7 +163,7 @@ Fonctionnalité: Actualisation
   });
 
   describe("consolidateTestSuites", () => {
-    it("should group shop components, visual, and account suites together", () => {
+    it("should group components and visual suites with the default rules", () => {
       const rawSuites: TestSuite[] = [
         {
           id: "suite-date-picker",
@@ -194,12 +194,12 @@ Fonctionnalité: Actualisation
           ],
         },
         {
-          id: "suite-account-prof",
-          title: "Compte - Professions",
-          file: "shop/account/limitation-professions.feature",
+          id: "suite-account-profile",
+          title: "Compte - Profil",
+          file: "shop/account/profile-limits.feature",
           automatedCount: 1,
           testCases: [
-            { id: "tc-bv-1", title: "Limite 3 professions", steps: [], file: "shop/account/limitation-professions.feature" },
+            { id: "tc-bv-1", title: "Limite du profil", steps: [], file: "shop/account/profile-limits.feature" },
           ],
         },
         {
@@ -216,7 +216,7 @@ Fonctionnalité: Actualisation
       const consolidated = consolidateTestSuites(rawSuites);
 
       expect(consolidated).toHaveLength(4);
-      
+
       const compSuite = consolidated.find((s) => s.title === "Composants");
       expect(compSuite).toBeDefined();
       expect(compSuite?.testCases).toHaveLength(3);
@@ -226,7 +226,8 @@ Fonctionnalité: Actualisation
       expect(visSuite).toBeDefined();
       expect(visSuite?.testCases).toHaveLength(1);
 
-      const bvSuite = consolidated.find((s) => s.title === "Compte");
+      // Sans règle dédiée, une suite garde son titre d'origine.
+      const bvSuite = consolidated.find((s) => s.title === "Compte - Profil");
       expect(bvSuite).toBeDefined();
       expect(bvSuite?.testCases).toHaveLength(1);
 
@@ -235,24 +236,47 @@ Fonctionnalité: Actualisation
       expect(authSuite?.testCases).toHaveLength(1);
     });
 
-    it("should group crm Commande suites under Souscription Tunnel de commande", () => {
+    it("should keep one group per project folder", () => {
+      const consolidated = consolidateTestSuites([
+        {
+          id: "a",
+          title: "Bouton",
+          file: "shop/components/button.feature",
+          testCases: [{ id: "a1", title: "A", steps: [], file: "shop/components/button.feature" }],
+        },
+        {
+          id: "b",
+          title: "Bouton",
+          file: "crm/components/button.feature",
+          testCases: [{ id: "b1", title: "B", steps: [], file: "crm/components/button.feature" }],
+        },
+      ]);
+
+      expect(consolidated.map((s) => s.file).sort()).toEqual([
+        "crm/components",
+        "shop/components",
+      ]);
+      expect(consolidated.every((s) => s.title === "Composants")).toBe(true);
+    });
+
+    it("should group suites with custom feature rules", () => {
       const crmSuites: TestSuite[] = [
         {
           id: "suite-gl-details",
-          title: "Commande - Page détail d'un fonds",
-          file: "crm/checkout/subscription-fund-details.feature",
+          title: "Commande - Détail produit",
+          file: "crm/checkout/product-details.feature",
           automatedCount: 1,
           testCases: [
-            { id: "tc-gl-1", title: "Détail fonds", steps: [], file: "crm/checkout/subscription-fund-details.feature" },
+            { id: "tc-gl-1", title: "Détail produit", steps: [], file: "crm/checkout/product-details.feature" },
           ],
         },
         {
           id: "suite-gl-summary",
-          title: "Commande - Récapitulatif de l'allocation",
-          file: "crm/checkout-subscription-summary.feature",
+          title: "Commande - Récapitulatif",
+          file: "crm/checkout/summary.feature",
           automatedCount: 1,
           testCases: [
-            { id: "tc-gl-2", title: "Récapitulatif allocation", steps: [], file: "crm/checkout-subscription-summary.feature" },
+            { id: "tc-gl-2", title: "Récapitulatif commande", steps: [], file: "crm/checkout/summary.feature" },
           ],
         },
         {
@@ -266,11 +290,13 @@ Fonctionnalité: Actualisation
         },
       ];
 
-      const consolidated = consolidateTestSuites(crmSuites);
+      const consolidated = consolidateTestSuites(crmSuites, [
+        { id: "checkout", title: "Tunnel de commande", pathSegments: ["checkout"] },
+      ]);
 
       expect(consolidated).toHaveLength(2);
 
-      const glSubSuite = consolidated.find((s) => s.title === "Souscription Tunnel de commande");
+      const glSubSuite = consolidated.find((s) => s.title === "Tunnel de commande");
       expect(glSubSuite).toBeDefined();
       expect(glSubSuite?.testCases).toHaveLength(2);
       expect(glSubSuite?.automatedCount).toBe(2);

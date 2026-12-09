@@ -31,7 +31,7 @@ vi.mock("../../components/ProjectSelector", () => ({
   PROJECTS_CONFIG: [
     { id: "all", label: "All Projects" },
     { id: "demo", label: "Demo Store", keywords: ["demo", "demo-store"] },
-    { id: "shop", label: "SHOP", keywords: ["shop", "shop", "retail"] },
+    { id: "shop", label: "SHOP", keywords: ["shop", "shop"] },
     { id: "crm", label: "CRM", keywords: ["crm", "crm"] },
   ],
 }));
@@ -380,7 +380,7 @@ describe("TestPlanClient", () => {
     expect(screen.queryByText("Open page")).not.toBeInTheDocument();
   });
 
-  it("should consolidate shop components, visual, and account into single features", () => {
+  it("should consolidate components and visual suites into single features", () => {
     const shopMockPlan: TestSuite[] = [
       {
         id: "suite-btn",
@@ -426,14 +426,14 @@ describe("TestPlanClient", () => {
       },
       {
         id: "suite-bv",
-        title: "Compte - Professions",
-        file: "shop/account/limitation-professions.feature",
+        title: "Compte - Profil",
+        file: "shop/account/profile-limits.feature",
         automatedCount: 1,
         testCases: [
           {
             id: "tc-bv",
-            title: "Limite 3 professions",
-            file: "shop/account/limitation-professions.feature",
+            title: "Limite du profil",
+            file: "shop/account/profile-limits.feature",
             steps: [{ title: "Ajouter profession" }],
           },
         ],
@@ -448,10 +448,10 @@ describe("TestPlanClient", () => {
 
     render(<TestPlanClient initialTestPlan={shopMockPlan} />);
 
-    // Should display the 3 consolidated folders
+    // Components and visual suites are consolidated; other suites keep their title
     expect(screen.getByText("Composants")).toBeInTheDocument();
     expect(screen.getByText("Tests Visuels")).toBeInTheDocument();
-    expect(screen.getByText("Compte")).toBeInTheDocument();
+    expect(screen.getByText("Compte - Profil")).toBeInTheDocument();
 
     // Opening Composants reveals all component test cases together
     fireEvent.click(screen.getByText("Composants"));
@@ -463,32 +463,32 @@ describe("TestPlanClient", () => {
     expect(screen.getByText("Saisir date")).toBeInTheDocument();
   });
 
-  it("should consolidate CRM Commande suites under Souscription Tunnel de commande", () => {
+  it("should keep suites without a matching rule as separate features", () => {
     const crmMockPlan: TestSuite[] = [
       {
         id: "suite-gl-funds",
-        title: "Commande - Sélection des fonds",
-        file: "crm/checkout/subscription-fund-selection.feature",
+        title: "Commande - Choix des produits",
+        file: "crm/checkout/product-selection.feature",
         automatedCount: 1,
         testCases: [
           {
             id: "tc-gl-funds",
-            title: "Sélection fonds",
-            file: "crm/checkout/subscription-fund-selection.feature",
-            steps: [{ title: "Choisir fonds" }],
+            title: "Choix produits",
+            file: "crm/checkout/product-selection.feature",
+            steps: [{ title: "Choisir produits" }],
           },
         ],
       },
       {
         id: "suite-gl-nav",
         title: "Commande - Navigation",
-        file: "crm/checkout-subscription-navigation.feature",
+        file: "crm/checkout-navigation.feature",
         automatedCount: 1,
         testCases: [
           {
             id: "tc-gl-nav",
-            title: "Navigation GL",
-            file: "crm/checkout-subscription-navigation.feature",
+            title: "Navigation commande",
+            file: "crm/checkout-navigation.feature",
             steps: [{ title: "Page suivante" }],
           },
         ],
@@ -503,10 +503,10 @@ describe("TestPlanClient", () => {
 
     render(<TestPlanClient initialTestPlan={crmMockPlan} />);
 
-    expect(screen.getByText("Souscription Tunnel de commande")).toBeInTheDocument();
+    expect(screen.getByText("Commande - Choix des produits")).toBeInTheDocument();
+    expect(screen.getByText("Commande - Navigation")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("Souscription Tunnel de commande"));
-    expect(screen.getByText("Sélection fonds")).toBeInTheDocument();
-    expect(screen.getByText("Navigation GL")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Commande - Choix des produits"));
+    expect(screen.getByText("Choix produits")).toBeInTheDocument();
   });
 });

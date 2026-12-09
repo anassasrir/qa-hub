@@ -142,7 +142,7 @@ describe("parseQuality", () => {
       ] as unknown as ReturnType<typeof fs.readdirSync>);
       mockReadFileSync.mockImplementation((p) =>
         toPosix(p as import("fs").PathLike).endsWith("projects/dashboard.json")
-          ? JSON.stringify({ id: "dashboard", name: "QA Dashboard" })
+          ? JSON.stringify({ id: "dashboard", name: "Dashboard" })
           : JSON.stringify({ errors: 0, warnings: 2 }),
       );
       mockStatSync.mockReturnValue({

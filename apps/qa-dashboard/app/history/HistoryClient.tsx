@@ -628,8 +628,8 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                       t.file?.includes("/visual/"),
                   );
                 const isVisualRun =
-                  projectFilter === "shop-visual" ||
-                  run.project?.toLowerCase() === "shop-visual" ||
+                  projectFilter.endsWith("-visual") ||
+                  (run.project?.toLowerCase().endsWith("-visual") ?? false) ||
                   run.id.toLowerCase().includes("visual") ||
                   isVisualOnly;
                 const cleanRunId = run.id

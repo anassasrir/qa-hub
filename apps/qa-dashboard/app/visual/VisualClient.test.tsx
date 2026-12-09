@@ -105,7 +105,7 @@ describe("VisualClient", () => {
     expect(screen.getByText("Choisir la branche")).toBeInTheDocument();
     expect(screen.getByText("Choisir le run de test visuel")).toBeInTheDocument();
     expect(screen.getByTestId("branch-selector-trigger")).toHaveTextContent(
-      "DEV avec FF",
+      "test/shop-enable-design-system",
     );
     expect(screen.getByText("Run #2874347016")).toBeInTheDocument();
     // Branch name should not appear inside RunSelector
@@ -179,14 +179,14 @@ describe("VisualClient", () => {
       ...mockVisualRun,
       pipelineId: "1000000002",
       jobId: "2000000002",
-      branch: "feat/DEMO-1866-visual-tests-dev3-tailwind4",
+      branch: "feat/visual-refresh",
     };
 
     render(<VisualClient runs={[mockVisualRun, secondRun]} />);
 
     // Friendly branch label displayed in branch trigger
     const branchTrigger = screen.getByTestId("branch-selector-trigger");
-    expect(branchTrigger).toHaveTextContent("DEV avec FF");
+    expect(branchTrigger).toHaveTextContent("test/shop-enable-design-system");
 
     // Open branch dropdown
     fireEvent.click(branchTrigger);
@@ -194,21 +194,21 @@ describe("VisualClient", () => {
     // All branches and "Toutes les branches" displayed in options
     expect(screen.getByText("Toutes les branches")).toBeInTheDocument();
     expect(
-      screen.getAllByText("DEV avec FF").length,
+      screen.getAllByText("test/shop-enable-design-system").length,
     ).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText("DEV3 (Vue3)")).toBeInTheDocument();
+    expect(screen.getByText("feat/visual-refresh")).toBeInTheDocument();
 
     // Search in branch selector by friendly label
     const searchBranchInput = screen.getByPlaceholderText(
       "Rechercher une branche...",
     );
-    fireEvent.change(searchBranchInput, { target: { value: "DEV3" } });
-    expect(screen.getByText("DEV3 (Vue3)")).toBeInTheDocument();
+    fireEvent.change(searchBranchInput, { target: { value: "refresh" } });
+    expect(screen.getByText("feat/visual-refresh")).toBeInTheDocument();
     // Option should no longer be in dropdown list (only trigger has it)
-    expect(screen.getAllByText("DEV avec FF").length).toBe(1);
+    expect(screen.getAllByText("test/shop-enable-design-system").length).toBe(1);
 
     // Select the branch
-    fireEvent.click(screen.getByText("DEV3 (Vue3)"));
+    fireEvent.click(screen.getByText("feat/visual-refresh"));
     expect(mockPush).toHaveBeenCalledWith(
       expect.stringContaining(`branch=${encodeURIComponent(secondRun.branch)}`),
       { scroll: false },
@@ -220,7 +220,7 @@ describe("VisualClient", () => {
       ...mockVisualRun,
       pipelineId: "1000000002",
       jobId: "2000000002",
-      branch: "feat/DEMO-1866-visual-tests-dev3-tailwind4",
+      branch: "feat/visual-refresh",
     };
 
     mockSearchParams = new URLSearchParams("branch=all");
@@ -463,18 +463,9 @@ describe("VisualClient", () => {
   });
 
   describe("getBranchFriendlyLabel", () => {
-    it("maps known SHOP cascade branches to friendly human-readable names", () => {
-      expect(getBranchFriendlyLabel("main")).toBe("Recette");
-      expect(getBranchFriendlyLabel("master")).toBe("Recette");
-      expect(
-        getBranchFriendlyLabel("test/DEMO-1867-visual-tests-dev-isNewUiDisabled"),
-      ).toBe("DEV sans FF");
-      expect(
-        getBranchFriendlyLabel("test/DEMO-1867-visual-tests-dev-isNewUiEnabled"),
-      ).toBe("DEV avec FF");
-      expect(
-        getBranchFriendlyLabel("test/DEMO-1866-visual-tests-dev3-tailwind4"),
-      ).toBe("DEV3 (Vue3)");
+    it("names the main branch explicitly", () => {
+      expect(getBranchFriendlyLabel("main")).toBe("Branche principale");
+      expect(getBranchFriendlyLabel("master")).toBe("Branche principale");
     });
 
     it("handles all and unknown branch fallbacks properly", () => {

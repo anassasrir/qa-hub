@@ -7,6 +7,7 @@ import {
   PlaywrightJson,
   PlaywrightSuite,
   inferTestCategory,
+  baseProject,
 } from "./utils";
 
 export { getAllRuns, parsePlaywrightJson };
@@ -91,8 +92,8 @@ function getAllRuns(): RunData[] {
               if (!test.category) {
                 test.category = inferTestCategory(test.file, test.title);
               }
-              if (test.project === "shop-visual") {
-                test.project = "shop";
+              if (test.project) {
+                test.project = baseProject(test.project);
               }
               
               // Unifier la structure : on s'assure que results existe
@@ -123,8 +124,8 @@ function getAllRuns(): RunData[] {
               });
             });
 
-            if (content.project === "shop-visual") {
-              content.project = "shop";
+            if (content.project) {
+              content.project = baseProject(content.project);
             }
             
             allRuns.push(content);
@@ -215,8 +216,9 @@ function parsePlaywrightJson(filePath: string, id: string, date: string): RunDat
             if (status === "unexpected") status = "failed";
 
             const rawTestProject = test.projectName || project;
-            const normalizedProject =
-              rawTestProject === "shop-visual" ? "shop" : rawTestProject;
+            const normalizedProject = rawTestProject
+              ? baseProject(rawTestProject)
+              : rawTestProject;
             const category = inferTestCategory(spec.file, spec.title);
 
             const specTags = Array.isArray(spec.tags) ? spec.tags : [];

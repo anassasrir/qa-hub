@@ -290,7 +290,6 @@ describe("inferTestCategory", () => {
   it("should classify component tests correctly", () => {
     expect(inferTestCategory("specs/shop/components/date-picker.feature")).toBe("component");
     expect(inferTestCategory("tests/shop/components/form-controls.spec.ts")).toBe("component");
-    expect(inferTestCategory("tests/shop/vue3-migration/modal.spec.ts")).toBe("component");
     expect(inferTestCategory("tests/test.spec.ts", "@components")).toBe("component");
     expect(inferTestCategory("tests/test.spec.ts", ["@shop", "@component"])).toBe("component");
   });
@@ -372,7 +371,7 @@ describe("computeCategoryBreakdown", () => {
 });
 
 describe("inferFeatureName", () => {
-  it("should categorize SHOP components, visual, and account correctly", () => {
+  it("should categorize components and visual tests with the default rules", () => {
     expect(
       inferFeatureName("specs/shop/components/date-picker.feature.spec.js"),
     ).toBe("Composants");
@@ -380,8 +379,8 @@ describe("inferFeatureName", () => {
       inferFeatureName("specs/shop/visual/actualisation.feature.spec.js"),
     ).toBe("Tests Visuels");
     expect(
-      inferFeatureName("specs/shop/account/marital-status.feature.spec.js"),
-    ).toBe("Compte");
+      inferFeatureName("specs/shop/account/address-book.feature.spec.js"),
+    ).toBe("Address Book");
   });
 
   it("should categorize SHOP individual features matching /testplan", () => {
@@ -399,13 +398,19 @@ describe("inferFeatureName", () => {
     ).toBe("Transmission");
   });
 
-  it("should categorize CRM and DEMO features correctly", () => {
+  it("should apply custom feature rules before suite titles", () => {
+    const groups = [
+      { id: "checkout", title: "Tunnel de commande", pathSegments: ["checkout"] },
+    ];
     expect(
-      inferFeatureName("specs/crm/checkout/subscription.feature"),
-    ).toBe("Souscription Tunnel de commande");
-    expect(
-      inferFeatureName("specs/crm/checkout-actions.feature"),
+      inferFeatureName("specs/crm/checkout/subscription.feature", "Détail", groups),
     ).toBe("Tunnel de commande");
+    expect(
+      inferFeatureName("specs/crm/components/modal.feature", undefined, groups),
+    ).toBe("Modal");
+  });
+
+  it("should use suite titles for other features", () => {
     expect(
       inferFeatureName("specs/demo/operations.feature.spec.js", "Opérations"),
     ).toBe("Opérations");
