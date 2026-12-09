@@ -17,7 +17,7 @@ import {
   ExternalLink,
   RotateCcw,
 } from "lucide-react";
-import { RunData, RunStats, THEME, setStoredProject } from "../../lib/utils";
+import { RunData, THEME, setStoredProject } from "../../lib/utils";
 import ProjectSelector from "../../components/ProjectSelector";
 
 interface CompareClientProps {
