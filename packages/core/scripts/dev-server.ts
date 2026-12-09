@@ -17,7 +17,6 @@
  *   GET  /api/issues?project=demo     GET  /api/bugs?project=demo
  *   GET  /api/cron/trackers            (Authorization: Bearer dev-cron)
  */
-import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import path from "node:path";
 import { Readable } from "node:stream";
@@ -26,7 +25,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { defineConfig } from "../src/config";
 import { createRepositories, MIGRATIONS_FOLDER, schema, type QaHubDb, type QualityReportType } from "../src/db";
-import { createIngestHandlers, type AttachmentStore } from "../src/ingest";
+import { createFileAttachmentStore, createIngestHandlers } from "../src/ingest";
 import { createTracker, createTrackerSyncHandler } from "../src/trackers";
 
 const PORT = Number(process.env.PORT ?? 4100);
@@ -51,14 +50,7 @@ const client = new PGlite(path.join(root, ".pglite-dev"));
 const db = drizzle({ client, schema }) as unknown as QaHubDb;
 await migrate(drizzle({ client }), { migrationsFolder: MIGRATIONS_FOLDER });
 
-const attachmentsDir = path.join(root, ".attachments-dev");
-const fileStore: AttachmentStore = {
-  async put(key, body) {
-    const target = path.join(attachmentsDir, key);
-    await mkdir(path.dirname(target), { recursive: true });
-    await writeFile(target, body);
-  },
-};
+const fileStore = createFileAttachmentStore(path.join(root, ".attachments-dev"));
 
 const env = {
   ...process.env,
