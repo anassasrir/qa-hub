@@ -23,11 +23,8 @@ J'ai donc construit mon propre outil pour répondre à ces manques : un socle **
    Centre de pilotage visuel (Next.js) intégrant le branding client dynamique (couleurs, logos), radar d'instabilité (flakiness), plan de test vivant, et ingestion de rapports multi-CI (GitHub Actions, GitLab CI, Azure Pipelines, Local).
 3. **Moteur d'Automatisation Playwright (`packages/playwright-tests`)** :  
    Architecture industrielle POM/COM (Page & Component Object Model), gestion multi-environnements, fixtures avancées et moteur de tests visuels.
-4. **Écosystème Multi-Agents IA (`.agents/`)** :  
-   Orchestration de 9 agents spécialisés couvrant l'intégralité du cycle de test :
-   - `@qa-scaffolder` : Initialisation instantanée d'un nouveau projet (dossiers Playwright + Dashboard).
-   - `@qa-devops` : Génération automatique des pipelines CI/CD selon l'hébergeur.
-   - `@qa-tester`, `@qa-healer`, `@qa-validator`, `@qa-visual`, `@qa-publisher`, `@qa-workflow`.
+4. **Agents QA (dépôt dédié)** :  
+   Les agents qui accompagnent le cycle de test (initialisation d'un projet, CI, écriture, réparation et validation des tests) sont maintenus dans un dépôt séparé, partagé entre les projets.
 5. **Gouvernance Git & Traçabilité Complète** :  
    Conventional Commits et vérifications de branches automatisées par Husky, alignées sur les règles de chaque projet.
 
@@ -37,7 +34,6 @@ J'ai donc construit mon propre outil pour répondre à ces manques : un socle **
 
 ```
 qa-hub/
-├── .agents/                      # Système Agentique & Prompts d'orchestration
 ├── apps/
 │   └── qa-dashboard/             # Dashboard d'analyse qualité (Next.js) - Marque blanche
 ├── packages/
@@ -98,5 +94,4 @@ Consultez le dossier [`docs/`](./docs/README.md) pour accéder à l'ensemble des
 * [Architecture Globale](./docs/index.md)
 * [Ajouter un Nouveau Client/Projet](./docs/projects-and-clients/adding-a-project.md)
 * [Marque Blanche & Personnalisation du Dashboard](./docs/qa-dashboard/white-label-guide.md)
-* [Matrice des Agents IA](./docs/agents-and-skills/master-workflow.md)
 * [Intégration CI/CD](./docs/devops-ci-cd/index.md)
