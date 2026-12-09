@@ -1,0 +1,27 @@
+{
+  "project": "demo",
+  "provider": "local",
+  "externalRunId": "essai-echec",
+  "branch": "main",
+  "commitSha": "def5678",
+  "runUrl": "https://example.com/runs/essai-echec",
+  "startedAt": "2026-12-09T09:00:00Z",
+  "durationMs": 12000,
+  "results": [
+    {
+      "file": "e2e/commande.spec.ts",
+      "title": "Commande › affiche le récapitulatif",
+      "browserProject": "chromium",
+      "status": "unexpected",
+      "attempts": [
+        {
+          "attempt": 0,
+          "status": "failed",
+          "durationMs": 4200,
+          "errorMessage": "Error: expect(locator).toHaveText(expected)\nExpected: \"Total : 42,00 €\"\nReceived: \"Total : 0,00 €\""
+        }
+      ]
+    },
+    { "file": "e2e/accueil.spec.ts", "title": "Accueil › s'affiche", "browserProject": "chromium", "status": "expected" }
+  ]
+}
