@@ -112,8 +112,8 @@ Tables de la phase 2 :
 ```ts
 interface IssueTracker {
   capabilities: { read: boolean; create: boolean; comment: boolean };
-  buildUrl(id: string): string;
-  listBugs?(since: Date): AsyncIterable<NormalizedIssue>;
+  buildUrl(id: string): string | null;
+  listIssues?(since?: Date): AsyncIterable<NormalizedIssue>; // isBug distingue les bugs
   createIssue?(input: NewIssue): Promise<NormalizedIssue>;
 }
 ```
@@ -123,8 +123,11 @@ interface IssueTracker {
   - `trello`, `asana`, `clickup`, `youtrack`, `shortcut`, `redmine`, `mantis` ;
   - `gitea`, `monday`, `notion`, `zendesk` ;
   - `internal`, `none`.
-- **`github`** est implémenté entièrement : lecture des bugs, regroupement des statuts en `todo`, `in_progress` ou `done`, et création optionnelle d'une issue sur un échec.
-- **Les autres types** passent par `createLinkOnlyTracker`. Les liens et les tags fonctionnent, mais `read` vaut `false`, donc l'interface masque les métriques de bugs. Ajouter un adapter reviendra à implémenter `listBugs`.
+- **`github`** est implémenté entièrement :
+  - lecture des issues (les pull requests sont écartées), regroupement des statuts en `todo`, `in_progress` ou `done`, `statusMapping` prioritaire ;
+  - synchronisation incrémentale par cron (`Authorization: Bearer $CRON_SECRET`), un dépôt partagé n'étant lu qu'une fois ;
+  - création optionnelle d'une issue sur un échec (`autoCreateOnFailure`), une seule tant que le bug lié reste ouvert, 10 au plus par run.
+- **Les autres types** passent par `createLinkOnlyTracker`. Les liens et les tags fonctionnent, mais `read` vaut `false`, donc l'interface masque les métriques de bugs. Ajouter un adapter reviendra à implémenter `listIssues`.
 - **`internal`** arrive en phase 2.
 
 ## Hors périmètre
