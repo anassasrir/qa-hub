@@ -28,7 +28,6 @@ export const testConfig: PublicConfig = {
     visual: true,
     testplan: true,
     bugs: true,
-    generator: true,
     design: true,
   },
   thresholds: {

@@ -13,7 +13,6 @@ import {
   X,
   ShieldCheck,
   GitCompare,
-  Sparkles,
   Eye,
   Bug,
 } from "lucide-react";
@@ -31,7 +30,6 @@ export const NAVIGATION: { name: string; href: string; icon: typeof LayoutDashbo
   { name: "Plan de test", href: "/testplan", icon: BookOpen, feature: "testplan" },
   { name: "Bugs", href: "/bugs", icon: Bug, feature: "bugs" },
   { name: "Qualité du code", href: "/quality", icon: ShieldCheck, feature: "quality" },
-  { name: "Générateur Gherkin", href: "/generator", icon: Sparkles, feature: "generator" },
 ];
 
 export default function Sidebar({ hidden = [] }: { hidden?: Feature[] }) {

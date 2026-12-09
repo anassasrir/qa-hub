@@ -11,7 +11,6 @@ import BugsClient from "../pages/bugs/BugsClient";
 import CompareClient from "../pages/compare/CompareClient";
 import DashboardClient from "../pages/dashboard/DashboardClient";
 import DetailsClient from "../pages/details/DetailsClient";
-import GeneratorClient from "../pages/generator/GeneratorClient";
 import DesignClient from "../pages/design/DesignClient";
 import { THEME_IDS, THEMES } from "@anassasrir/qa-hub-core/themes";
 import HistoryClient from "../pages/history/HistoryClient";
@@ -19,7 +18,6 @@ import QualityClient from "../pages/quality/QualityClient";
 import TestPlanClient from "../pages/testplan/TestPlanClient";
 import { brandingCss, toPublicConfig, type PublicConfig } from "../public-config";
 import { createDataLoaders } from "./data";
-import { generateGherkin } from "./generate-gherkin";
 import { themeChoiceCss } from "../lib/theme-tokens";
 import { themeInitScript } from "../lib/theme-preference";
 
@@ -214,15 +212,6 @@ export function createQaHub(options: QaHubOptions) {
     );
   }
 
-  async function Generator() {
-    ensureFeature("generator");
-    return (
-      <Suspense fallback={<Loading label="Chargement du générateur Gherkin…" />}>
-        <GeneratorClient />
-      </Suspense>
-    );
-  }
-
   /** Page interne /design : thèmes, couleurs et composants, hors menu et non indexée. */
   async function Design() {
     ensureFeature("design");
@@ -272,7 +261,7 @@ export function createQaHub(options: QaHubOptions) {
     publicConfig,
     metadata,
     Layout,
-    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Bugs, Generator, Design },
+    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Bugs, Design },
     routes: {
       ingestRuns: async (request: Request) => (await ingestHandlers()).runs(request),
       ingestQuality: async (request: Request) => (await ingestHandlers()).quality(request),
@@ -281,10 +270,6 @@ export function createQaHub(options: QaHubOptions) {
         return createTrackerSyncHandler({ db, config, env, ...(options.fetch ? { fetch: options.fetch } : {}) })(request);
       },
       getAttachment,
-      generateGherkin: async (request: Request) =>
-        config.features.generator
-          ? generateGherkin(request, env, options.fetch)
-          : Response.json({ error: "Générateur désactivé" }, { status: 404 }),
     },
     /** Accès direct aux données, pour des pages propres à l'instance. */
     loaders,
