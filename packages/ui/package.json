@@ -30,7 +30,7 @@
   "dependencies": {
     "@anassasrir/qa-hub-core": "workspace:*",
     "lucide-react": "1.88.0",
-    "recharts": "2.15.4",
+    "recharts": "3.11.3",
     "simple-icons": "^16.40.0"
   },
   "peerDependencies": {
