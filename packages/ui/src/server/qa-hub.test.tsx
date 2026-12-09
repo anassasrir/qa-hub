@@ -10,6 +10,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { BugsView } from "../lib/bugs";
 import type { QualityView } from "../lib/quality";
 import type { RunData, TestSuite } from "../lib/utils";
 import { createQaHub } from "./qa-hub";
@@ -151,6 +152,21 @@ describe("createQaHub", () => {
     expect(cases.map((c) => c.title)).toContain("Panier › ajoute un article");
     expect(cases.every((c) => c.automated)).toBe(true);
     expect(allRuns).toHaveLength(1);
+  });
+
+  it("liste les tickets liés par les tags, avec les indicateurs du tracker GitHub", async () => {
+    const { qaHub } = setup({ tracker: { type: "github", repo: "acme/demo" } });
+    await qaHub.routes.ingestRuns(post({ ...fixture, schemaVersion: 1 }));
+    const { views } = await clientProps<{ views: BugsView[] }>(qaHub.pages.Bugs(page({ project: "demo" })));
+    expect(views).toHaveLength(1);
+    expect(views[0]).toMatchObject({ trackerType: "github", canRead: true, metrics: { open: expect.any(Number) } });
+    const bug12 = views[0]!.issues.find((i) => i.externalId === "12")!;
+    expect(bug12.url).toBe("https://github.com/acme/demo/issues/12");
+    expect(bug12.tests.map((t) => t.title)).toContain("Panier › ajoute un article");
+
+    const linksOnly = setup({ tracker: { type: "jira", baseUrl: "https://acme.atlassian.net" } });
+    const jira = await clientProps<{ views: BugsView[] }>(linksOnly.qaHub.pages.Bugs(page({ project: "demo" })));
+    expect(jira.views[0]).toMatchObject({ trackerType: "jira", canRead: false, metrics: null });
   });
 
   it("refuse l'ingestion avec un mauvais secret", async () => {

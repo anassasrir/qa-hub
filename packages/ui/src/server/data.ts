@@ -1,8 +1,13 @@
 import type { QaHubConfig } from "@anassasrir/qa-hub-core/config";
+import { createTracker } from "@anassasrir/qa-hub-core/trackers";
+import type { BugIssue, BugsView } from "../lib/bugs";
 import type { QaHubRepositories, RunRow } from "@anassasrir/qa-hub-core/db";
 import { QUALITY_TYPES, type QualityPoint, type QualityView } from "../lib/quality";
 import type { RunData, TestSuite } from "../lib/utils";
 import { toRunData } from "./view-models";
+
+/** Fenêtre des indicateurs de bugs (résolus, MTTR). */
+export const BUG_METRICS_WINDOW_DAYS = 90;
 
 /** Un cas de test absent de la CI depuis plus longtemps sort du plan de test. */
 export const TEST_PLAN_WINDOW_DAYS = 90;
@@ -12,6 +17,8 @@ export interface DataLoaderOptions {
   config: QaHubConfig;
   /** Préfixe des URL de l'instance (pièces jointes), sans « / » final. */
   basePath?: string;
+  /** Variables d'environnement (jetons des trackers), pour connaître leurs capacités. */
+  env?: Record<string, string | undefined>;
 }
 
 export interface RecentRunsQuery {
@@ -23,7 +30,7 @@ export interface RecentRunsQuery {
 }
 
 /** Lecture des données des pages, à partir des repositories. */
-export function createDataLoaders({ repos, config, basePath = "" }: DataLoaderOptions) {
+export function createDataLoaders({ repos, config, basePath = "", env }: DataLoaderOptions) {
   const activeSlugs = () => config.projects.filter((p) => !p.archived).map((p) => p.slug);
 
   /** Ne garde que les projets connus de la configuration. */
@@ -60,6 +67,49 @@ export function createDataLoaders({ repos, config, basePath = "" }: DataLoaderOp
   const labelOf = (slug: string) => config.projects.find((p) => p.slug === slug)?.label ?? slug;
 
   return {
+    /**
+     * Tickets liés aux projets (via les tags des tests ou le tracker), avec les tests concernés.
+     * Les indicateurs ne sont calculés que si le tracker du projet est lu par qa-hub.
+     */
+    async bugs(query: { project?: string | null } = {}): Promise<BugsView[]> {
+      const since = new Date(Date.now() - BUG_METRICS_WINDOW_DAYS * 86_400_000);
+      return Promise.all(
+        projectsFor(query.project).map(async (slug): Promise<BugsView> => {
+          const project = config.projects.find((p) => p.slug === slug)!;
+          const tracker = createTracker(config, project, env ? { env } : {});
+          const canRead = tracker.capabilities.read;
+          const [rows, metrics] = await Promise.all([
+            repos.issues.list({ projectSlug: slug, limit: 200 }),
+            canRead ? repos.issues.bugMetrics(slug, since) : Promise.resolve(null),
+          ]);
+          const issues = await Promise.all(
+            rows.map(async ({ issue, linkedTests }): Promise<BugIssue> => ({
+              id: issue.id,
+              externalId: issue.externalId,
+              title: issue.title,
+              url: issue.url,
+              statusCategory: issue.statusCategory as BugIssue["statusCategory"],
+              rawStatus: issue.rawStatus,
+              priority: issue.priority,
+              isBug: issue.isBug,
+              createdAt: issue.createdAt?.toISOString() ?? null,
+              resolvedAt: issue.resolvedAt?.toISOString() ?? null,
+              tests: linkedTests > 0
+                ? (await repos.issues.testsForIssue(issue.id)).map((t) => ({ file: t.file, title: t.title }))
+                : [],
+            })),
+          );
+          return {
+            project: { slug, label: project.label },
+            trackerType: (project.tracker ?? config.tracker).type,
+            canRead,
+            metrics: metrics ? { ...metrics, windowDays: BUG_METRICS_WINDOW_DAYS } : null,
+            issues,
+          };
+        }),
+      );
+    },
+
     /**
      * Plan de test : cas vus par la CI depuis `TEST_PLAN_WINDOW_DAYS`, regroupés par fichier, avec
      * leurs tags et le statut de leur dernière exécution.
