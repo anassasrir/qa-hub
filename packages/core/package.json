@@ -1,6 +1,6 @@
 {
   "name": "@anassasrir/qa-hub-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Moteur white label de qa-hub : configuration, modèle de données, ingestion et trackers",
   "license": "MIT",
   "repository": {
