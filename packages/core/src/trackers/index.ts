@@ -1,3 +1,4 @@
+export * from "./auto-issues";
 export * from "./factory";
 export * from "./github";
 export * from "./sync";
