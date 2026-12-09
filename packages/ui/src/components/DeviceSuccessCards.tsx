@@ -87,9 +87,9 @@ const DEVICES = [
 ];
 
 const PROJECT_COLORS = {
-  success: "#76B09A",
-  failure: "#933F4D",
-  flaky: "#E6B35F",
+  success: "var(--qa-passed)",
+  failure: "var(--qa-failed)",
+  flaky: "var(--qa-flaky)",
 };
 
 interface Props {

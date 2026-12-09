@@ -182,7 +182,7 @@ export default function DashboardClient({ history }: DashboardClientProps) {
 
   return (
     <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">

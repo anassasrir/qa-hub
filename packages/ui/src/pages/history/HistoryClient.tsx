@@ -18,7 +18,7 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { RunData, formatDuration, THEME } from "../../lib/utils";
+import { RunData, formatDuration, THEME, alpha } from "../../lib/utils";
 import ProjectSelector from "../../components/ProjectSelector";
 
 interface HistoryClientProps {
@@ -237,7 +237,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
   return (
     <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
@@ -476,7 +476,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                             setStartDate("");
                             setEndDate("");
                           }}
-                          className="text-rose-500 hover:text-rose-700 px-1 py-0.5 rounded transition-colors text-[11px]"
+                          className="text-(--qa-failed-strong) hover:text-(--qa-failed-strong) px-1 py-0.5 rounded transition-colors text-[11px]"
                         >
                           Effacer
                         </button>
@@ -653,8 +653,8 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         <span
                           className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border"
                           style={{
-                            backgroundColor: `${THEME.colors.failed}15`,
-                            borderColor: `${THEME.colors.failed}30`,
+                            backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
+                            borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                             color: THEME.colors.failed,
                           }}
                         >
@@ -664,8 +664,8 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         <span
                           className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border"
                           style={{
-                            backgroundColor: `${THEME.colors.passed}15`,
-                            borderColor: `${THEME.colors.passed}30`,
+                            backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+                            borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
                             color: THEME.colors.passed,
                           }}
                         >

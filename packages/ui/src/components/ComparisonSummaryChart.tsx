@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   Equal,
 } from "lucide-react";
-import { RunData, THEME, computeRunComparison } from "../lib/utils";
+import { RunData, THEME, alpha, computeRunComparison } from "../lib/utils";
 
 export interface ComparisonSummaryChartProps {
   history: RunData[];
@@ -95,11 +95,11 @@ export function ComparisonSummaryChart({
         }
       : regressionsCount > 0
         ? {
-            backgroundColor: `${THEME.colors.failed}15`,
+            backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
             color: THEME.colors.failed,
           }
         : {
-            backgroundColor: `${THEME.colors.blue}15`,
+            backgroundColor: `${alpha(THEME.colors.blue, 0x15)}`,
             color: THEME.colors.blue,
           };
 
@@ -167,8 +167,8 @@ export function ComparisonSummaryChart({
               data-testid="delta-improvements"
               className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
               style={{
-                backgroundColor: `${THEME.colors.passed}12`,
-                borderColor: `${THEME.colors.passed}30`,
+                backgroundColor: `${alpha(THEME.colors.passed, 0x12)}`,
+                borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
                 color: THEME.colors.passed,
               }}
             >
@@ -190,8 +190,8 @@ export function ComparisonSummaryChart({
               data-testid="delta-regressions"
               className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
               style={{
-                backgroundColor: `${THEME.colors.failed}12`,
-                borderColor: `${THEME.colors.failed}30`,
+                backgroundColor: `${alpha(THEME.colors.failed, 0x12)}`,
+                borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                 color: THEME.colors.failed,
               }}
             >
@@ -213,8 +213,8 @@ export function ComparisonSummaryChart({
               data-testid="delta-added"
               className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
               style={{
-                backgroundColor: `${THEME.colors.blue}12`,
-                borderColor: `${THEME.colors.blue}30`,
+                backgroundColor: `${alpha(THEME.colors.blue, 0x12)}`,
+                borderColor: `${alpha(THEME.colors.blue, 0x30)}`,
                 color: THEME.colors.blue,
               }}
             >
@@ -234,8 +234,8 @@ export function ComparisonSummaryChart({
               data-testid="delta-removed"
               className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
               style={{
-                backgroundColor: `${THEME.colors.skipped}15`,
-                borderColor: `${THEME.colors.skipped}35`,
+                backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
+                borderColor: `${alpha(THEME.colors.skipped, 0x35)}`,
                 color: THEME.colors.slate[500],
               }}
             >

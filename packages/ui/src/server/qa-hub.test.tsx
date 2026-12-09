@@ -188,7 +188,9 @@ describe("createQaHub", () => {
       tracker: { type: "github", repo: "acme/demo", tokenEnv: "GH_TOKEN" },
     });
     expect(qaHub.metadata.title).toBe("Recette Acme");
-    expect(qaHub.publicConfig.branding.colors.primary).toBe("#00aa00");
+    expect(qaHub.publicConfig.branding.theme.id).toBe("classic");
+    expect(qaHub.publicConfig.branding.theme.colors.primary).toBe("#00aa00");
+    expect(qaHub.publicConfig.branding.theme.colors.passed).toBe("#76b09a");
     expect(qaHub.publicConfig.projects.map((p) => p.slug)).toEqual(["demo", "autre"]);
     const serialized = JSON.stringify(qaHub.publicConfig);
     expect(serialized).not.toMatch(/GH_TOKEN|tracker|ingest|secret/i);

@@ -1,6 +1,7 @@
 import React from "react";
 import { render as rtlRender, type RenderOptions } from "@testing-library/react";
 import { QaHubProvider } from "../client/QaHubProvider";
+import { THEMES } from "@anassasrir/qa-hub-core/themes";
 import type { PublicConfig } from "../public-config";
 
 export * from "@testing-library/react";
@@ -11,14 +12,7 @@ export const testConfig: PublicConfig = {
     name: "QA Engineering Hub",
     locale: "fr",
     dateFormat: "dd/MM/yyyy",
-    colors: {
-      primary: "#2563eb",
-      accent: "#f59e0b",
-      passed: "#76b09a",
-      failed: "#933f4d",
-      flaky: "#e6b35f",
-      skipped: "#a3a3a3",
-    },
+    theme: THEMES.classic,
   },
   environments: [
     { id: "dev", label: "Dev" },
@@ -35,6 +29,7 @@ export const testConfig: PublicConfig = {
     testplan: true,
     bugs: true,
     generator: true,
+    design: true,
   },
   thresholds: {
     passRate: { ok: 95, warning: 80 },

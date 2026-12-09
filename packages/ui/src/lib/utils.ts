@@ -205,24 +205,28 @@ export function formatDuration(ms: number): string {
   return `${hours}h ${remainingMinutes}min ${remainingSeconds}s`;
 }
 
+/**
+ * Couleurs du thème pour les styles en ligne et les graphiques : des variables CSS, posées par la
+ * mise en page (ou par un conteneur, comme sur la page /design).
+ */
 export const THEME = {
   colors: {
-    passed: "#76B09A",
-    failed: "#933F4D",
-    flaky: "#E6B35F",
-    skipped: "#A3A3A3",
-    empty: "#F3F4F6",
-    blue: "#2563EB",
+    passed: "var(--qa-passed)",
+    failed: "var(--qa-failed)",
+    flaky: "var(--qa-flaky)",
+    skipped: "var(--qa-skipped)",
+    empty: "var(--qa-empty)",
+    blue: "var(--qa-primary)",
     slate: {
-      50: "#F8FAFC",
-      100: "#F1F5F9",
-      200: "#E2E8F0",
-      300: "#CBD5E1",
-      400: "#94A3B8",
-      500: "#64748B",
-      600: "#475569",
-      900: "#0F172A",
-    }
+      50: "var(--color-slate-50)",
+      100: "var(--color-slate-100)",
+      200: "var(--color-slate-200)",
+      300: "var(--color-slate-300)",
+      400: "var(--color-slate-400)",
+      500: "var(--color-slate-500)",
+      600: "var(--color-slate-600)",
+      900: "var(--color-slate-900)",
+    },
   },
   radius: {
     "3xl": "24px",
@@ -230,6 +234,14 @@ export const THEME = {
     "full": "9999px"
   }
 };
+
+/**
+ * Couleur à une opacité donnée, `opacity` sur 255 comme l'ancien suffixe hexadécimal (`0x15`).
+ * Passe par `color-mix()` : la couleur peut être une variable CSS.
+ */
+export function alpha(color: string, opacity: number): string {
+  return `color-mix(in srgb, ${color} ${Math.round((opacity / 255) * 100)}%, transparent)`;
+}
 
 export const TMS_PROJECT_STORAGE_KEY = "tms_project";
 

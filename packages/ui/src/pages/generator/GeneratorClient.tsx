@@ -380,7 +380,7 @@ function highlightGherkin(text: string): React.ReactNode {
               return (
                 <span
                   key={i}
-                  className="text-yellow-200 font-bold bg-yellow-400/5 px-1 rounded border border-yellow-400/10 whitespace-pre"
+                  className="text-(--qa-flaky-border) font-bold bg-(--qa-flaky)/5 px-1 rounded border border-(--qa-flaky)/10 whitespace-pre"
                 >
                   {part}
                 </span>
@@ -404,7 +404,7 @@ function highlightGherkin(text: string): React.ReactNode {
             return (
               <div
                 key={index}
-                className="text-rose-400 font-extrabold mt-2 whitespace-pre-wrap"
+                className="text-(--qa-failed-strong) font-extrabold mt-2 whitespace-pre-wrap"
               >
                 {match[1]}
                 <span className="underline">{match[2]}</span>
@@ -430,10 +430,10 @@ function highlightGherkin(text: string): React.ReactNode {
             return (
               <div
                 key={index}
-                className="text-sky-400 font-bold mt-4 whitespace-pre-wrap"
+                className="text-(--qa-primary-strong) font-bold mt-4 whitespace-pre-wrap"
               >
                 {match[1]}
-                <span className="text-sky-400">{match[2]}</span>
+                <span className="text-(--qa-primary-strong)">{match[2]}</span>
                 <span className="text-slate-100">
                   {highlightQuotes(match[3])}
                 </span>
@@ -463,7 +463,7 @@ function highlightGherkin(text: string): React.ReactNode {
                 className="text-slate-300 leading-relaxed font-semibold whitespace-pre-wrap"
               >
                 {leadingSpaces}
-                <span className="text-emerald-400 font-extrabold">
+                <span className="text-(--qa-passed-strong) font-extrabold">
                   {prefix}
                 </span>
                 <span className="text-slate-300">{highlightQuotes(rest)}</span>
@@ -694,7 +694,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
   return (
     <div className="p-6 md:p-10 max-w-[1600px] mx-auto h-[calc(100vh-96px)] lg:h-[calc(100vh-48px)] flex flex-col gap-6 overflow-hidden font-sans text-slate-900">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
@@ -725,7 +725,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               }`}
             >
               <span>Option B : Gemini intégré</span>
-              <span className="text-[9px] leading-tight bg-amber-500/10 text-amber-600 border border-amber-500/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
+              <span className="text-[9px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
                 Under Test
               </span>
             </button>
@@ -738,7 +738,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               }`}
             >
               <span>Option C : Assistant hors-ligne</span>
-              <span className="text-[9px] leading-tight bg-amber-500/10 text-amber-600 border border-amber-500/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
+              <span className="text-[9px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
                 Under Test
               </span>
             </button>
@@ -783,7 +783,7 @@ await page.goto('/');
 await page.getByRole('button', { name: 'Se connecter' }).click();
 await expect(page).toHaveURL(/\\/compte/);
 await expect(page).toHaveScreenshot('compte.png');`}
-                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-sky-400 focus:outline-none focus:border-(--qa-primary) transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
+                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-(--qa-primary-strong) focus:outline-none focus:border-(--qa-primary) transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
                 />
               </div>
 
@@ -850,7 +850,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-500" /> Copié
+                      <Check className="w-4 h-4 text-(--qa-passed-strong)" /> Copié
                     </>
                   ) : (
                     <>
@@ -878,7 +878,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
               {/* API Key validation warning if missing */}
               {!apiKey.trim() && (
-                <div className="p-4 bg-rose-50 border border-rose-100 rounded-2xl text-xs text-rose-600 font-bold flex items-center gap-2 flex-shrink-0">
+                <div className="p-4 bg-(--qa-failed-soft) border border-(--qa-failed-soft) rounded-2xl text-xs text-(--qa-failed-strong) font-bold flex items-center gap-2 flex-shrink-0">
                   <Lock size={16} />
                   Clé API Google Gemini manquante. Configurez-la ci-dessous.
                 </div>
@@ -1005,7 +1005,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                     {apiKey && (
                       <button
                         onClick={handleClearApiKey}
-                        className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/50 rounded-lg text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+                        className="px-3 py-1.5 bg-(--qa-failed-soft) hover:bg-(--qa-failed-soft) text-(--qa-failed-strong) border border-(--qa-failed-border)/50 rounded-lg text-[10px] font-bold uppercase tracking-wider cursor-pointer"
                       >
                         Effacer la clé
                       </button>
@@ -1079,7 +1079,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-500" /> Copié
+                      <Check className="w-4 h-4 text-(--qa-passed-strong)" /> Copié
                     </>
                   ) : (
                     <>

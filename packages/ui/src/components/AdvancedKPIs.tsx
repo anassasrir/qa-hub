@@ -36,7 +36,7 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
   return (
     <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[350px] flex flex-col">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
+        <div className="w-10 h-10 bg-(--qa-passed-soft) text-(--qa-passed-strong) rounded-xl flex items-center justify-center">
           <Activity size={20} />
         </div>
         <div>
@@ -48,7 +48,7 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ left: -20 }}>
             <XAxis type="number" hide domain={[0, 100]} />
-            <YAxis dataKey="name" type="category" width={80} tick={{ fontSize: 9, fontWeight: 700, fill: "#64748b" }} axisLine={false} tickLine={false} />
+            <YAxis dataKey="name" type="category" width={80} tick={{ fontSize: 9, fontWeight: 700, fill: "var(--color-slate-500)" }} axisLine={false} tickLine={false} />
             <Tooltip
               cursor={{ fill: "transparent" }}
               content={({ active, payload }) => {
@@ -57,7 +57,7 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
                   return (
                     <div className="bg-white p-3 border border-slate-100 shadow-xl rounded-xl text-[10px]">
                       <p className="font-bold text-slate-900">{d.name}</p>
-                      <p className="font-black text-emerald-600 uppercase">{d.score}% de succès</p>
+                      <p className="font-black text-(--qa-passed-strong) uppercase">{d.score}% de succès</p>
                     </div>
                   );
                 }
@@ -66,7 +66,7 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
             />
             <Bar dataKey="score" radius={[0, 4, 4, 0]} barSize={12}>
               {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.score > 90 ? "#10b981" : entry.score > 70 ? "#f59e0b" : "#ef4444"} />
+                <Cell key={`cell-${index}`} fill={entry.score > 90 ? "var(--qa-passed)" : entry.score > 70 ? "var(--qa-flaky)" : "var(--qa-failed)"} />
               ))}
             </Bar>
           </BarChart>
@@ -95,9 +95,9 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
   });
 
   const data = [
-    { name: "Timeouts", value: failureMotifs.timeout, color: "#933F4D" },
-    { name: "Assertions", value: failureMotifs.assertion, color: "#E6B35F" },
-    { name: "Autres", value: failureMotifs.other, color: "#A3A3A3" },
+    { name: "Timeouts", value: failureMotifs.timeout, color: "var(--qa-failed)" },
+    { name: "Assertions", value: failureMotifs.assertion, color: "var(--qa-flaky)" },
+    { name: "Autres", value: failureMotifs.other, color: "var(--qa-skipped)" },
   ].filter((d) => d.value > 0);
 
   const hasData = data.length > 0;
@@ -105,7 +105,7 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
   return (
     <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[350px] flex flex-col">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center">
+        <div className="w-10 h-10 bg-(--qa-failed-soft) text-(--qa-failed-strong) rounded-xl flex items-center justify-center">
           <Zap size={20} />
         </div>
         <div>
