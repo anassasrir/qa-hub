@@ -23,6 +23,9 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Lu par le .npmrc écrit plus bas (install et publication).
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,8 +61,13 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: "@anassasrir"
+
+      # pnpm 11 ne lit pas le .npmrc temporaire de setup-node : le jeton va dans celui du projet.
+      - name: Accès à GitHub Packages
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          echo "@anassasrir:registry=https://npm.pkg.github.com" >> .npmrc
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> .npmrc
 
       - name: Install
         if: steps.version.outputs.publish == 'true'
@@ -74,8 +82,6 @@ jobs:
       - name: Publication sur GitHub Packages
         if: steps.version.outputs.publish == 'true'
         run: pnpm -r publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Tag et release
         if: steps.version.outputs.publish == 'true'
