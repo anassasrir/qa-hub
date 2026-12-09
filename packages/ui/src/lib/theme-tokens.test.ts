@@ -41,3 +41,10 @@ describe("variables du thème", () => {
     expect(css).toContain("color-scheme:light;");
   });
 });
+
+describe("éléments propres à un mode", () => {
+  it("affiche les variantes claires en clair et les variantes sombres en sombre", () => {
+    expect(themeVars(THEMES.classic)).toMatchObject({ "--qa-light-only": "inline-block", "--qa-dark-only": "none" });
+    expect(themeVars(THEMES.dark)).toMatchObject({ "--qa-light-only": "none", "--qa-dark-only": "inline-block" });
+  });
+});
