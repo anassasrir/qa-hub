@@ -113,7 +113,7 @@ describe("CompareClient", () => {
     render(<CompareClient history={mockHistory} />);
 
     // Check headings
-    expect(screen.getByText("Comparaison des Runs")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Comparaison des runs" })).toBeInTheDocument();
     expect(screen.getByText("TESTS EN RÉGRESSION (1)")).toBeInTheDocument();
     expect(screen.getByText("TESTS REPASSÉS AU VERT (1)")).toBeInTheDocument();
     expect(screen.getByText("TESTS EN PLUS (1)")).toBeInTheDocument();

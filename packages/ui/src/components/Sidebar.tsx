@@ -25,7 +25,7 @@ type Feature = keyof PublicConfig["features"];
 export const NAVIGATION: { name: string; href: string; icon: typeof LayoutDashboard; feature: Feature }[] = [
   { name: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard, feature: "dashboard" },
   { name: "Historique", href: "/history", icon: History, feature: "history" },
-  { name: "Comparaison des Runs", href: "/compare", icon: GitCompare, feature: "compare" },
+  { name: "Comparaison des runs", href: "/compare", icon: GitCompare, feature: "compare" },
   { name: "Tests Visuels", href: "/visual", icon: Eye, feature: "visual" },
   { name: "Dernier run", href: "/details", icon: FileText, feature: "details" },
   { name: "Plan de test", href: "/testplan", icon: BookOpen, feature: "testplan" },

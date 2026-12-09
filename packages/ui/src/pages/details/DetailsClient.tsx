@@ -45,8 +45,8 @@ import {
   TestCategory,
   inferFeatureName,
 } from "../../lib/utils";
-import ProjectSelector from "../../components/ProjectSelector";
 import { useProjectLabel } from "../../client/QaHubProvider";
+import { PageLayout, PageHeader, HeaderPill } from "../../components/ui";
 import { AndroidLogo, AppleLogo, ChromeLogo, FirefoxLogo, SafariLogo } from "../../components/PlatformLogos";
 
 const getTestData = (filePath: string, title?: string, suite?: string) => {
@@ -688,37 +688,21 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
   if (!currentRun) return null;
 
   return (
-    <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto relative font-sans text-slate-900">
-      {/* Header Section */}
-      <div
+    <PageLayout className="relative">
+      <PageHeader
         ref={tableHeaderRef}
-        className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4"
-      >
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="md:w-[380px] shrink-0">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <Beaker className="text-(--qa-primary) w-6 h-6" />
-              Rapport de Test
-            </h1>
-          </div>
-          <div className="hidden md:block h-8 w-px bg-slate-200"></div>
-          <ProjectSelector
-            selectedProject={projectFilter}
-            onProjectChange={handleProjectChange}
-          />
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold font-mono">
-            {filteredTests.length} scénarios &bull;{" "}
-            {formatDuration(
-              filteredTests.reduce((acc, t) => acc + t.duration, 0),
-            )}
-          </span>
-        </div>
-      </div>
+        icon={Beaker}
+        title="Rapport de test"
+        project={{ selected: projectFilter, onChange: handleProjectChange }}
+        actions={
+          <HeaderPill>
+            {filteredTests.length} scénarios &bull; {formatDuration(filteredTests.reduce((acc, t) => acc + t.duration, 0))}
+          </HeaderPill>
+        }
+      />
 
-      {/* Filters Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm">
+      {/* Barre de filtres */}
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex flex-col lg:flex-row items-center gap-3">
           <div className="relative flex-1 w-full min-w-[240px]">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
@@ -1394,6 +1378,6 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
           )}
         </div>
       </div>
-    </div>
+    </PageLayout>
   );
 }

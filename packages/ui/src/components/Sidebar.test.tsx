@@ -15,7 +15,7 @@ describe("Sidebar", () => {
     expect(screen.getByText("QA Engineering Hub")).toBeInTheDocument();
     expect(screen.queryByText("Accueil")).not.toBeInTheDocument();
     expect(screen.getByText("Tableau de bord")).toBeInTheDocument();
-    expect(screen.getByText("Comparaison des Runs")).toBeInTheDocument();
+    expect(screen.getByText("Comparaison des runs")).toBeInTheDocument();
 
     // Check brand logo links to dashboard cleanly without ?project=all
     const brandLogo = screen.getByText("QA Engineering Hub").closest("a");

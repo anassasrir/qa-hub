@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { PageLayout, PageHeader } from "../../components/ui";
 import {
   Sparkles,
   Wand2,
@@ -692,19 +693,11 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
   };
 
   return (
-    <div className="p-6 md:p-10 max-w-[1600px] mx-auto h-[calc(100vh-96px)] lg:h-[calc(100vh-48px)] flex flex-col gap-6 overflow-hidden font-sans text-slate-900">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="md:w-[380px] shrink-0">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <Sparkles className="text-(--qa-primary) w-6 h-6 animate-pulse" />
-              Gherkin
-            </h1>
-          </div>
-          <div className="hidden md:block h-8 w-px bg-slate-200"></div>
-
-          {/* Option Selector */}
+    <PageLayout className="h-[calc(100vh-96px)] lg:h-[calc(100vh-48px)] flex flex-col gap-6 space-y-0 overflow-hidden">
+      <PageHeader
+        icon={Sparkles}
+        title="Générateur Gherkin"
+        selector={
           <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
             <button
               onClick={() => handleOptionChange("gemini-gem")}
@@ -743,8 +736,8 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               </span>
             </button>
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* RENDER SELECTED OPTION PANEL */}
       {option === "offline" && (
@@ -1179,6 +1172,6 @@ await expect(page).toHaveScreenshot('compte.png');`}
           </div>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 }
