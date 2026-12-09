@@ -38,4 +38,4 @@ pnpm scaffold acme-crm
 | **Tests Smoke** | `packages/playwright-tests/tests/<id>/smoke.spec.ts` | Test de validation de connectivité |
 | **Fixtures** | `packages/playwright-tests/fixtures/<id>/` | Dossier des jeux de données de simulation |
 | **Documentation** | `docs/projects/<id>.md` | Fiche récapitulative du projet et commandes |
-| **Dashboard** | `apps/qa-dashboard/src/config/projects-registry.json` | Enregistrement dans le catalogue multi-projets |
+| **Dashboard** | `apps/qa-dashboard/lib/projects-registry.json` | Enregistrement dans le catalogue multi-projets |

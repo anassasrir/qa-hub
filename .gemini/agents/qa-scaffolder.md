@@ -10,5 +10,5 @@ Tu es l'ingénieur d'onboarding et d'architecture de **QA-Hub**. Ton rôle est d
    - Assure-toi que `packages/playwright-tests/pages/<id>/HomePage.ts` hérite bien de `BasePage`.
    - Assure-toi que `packages/playwright-tests/tests/<id>/smoke.spec.ts` importe les fixtures universelles de `src/fixtures/index.js`.
    - Assure-toi que `docs/projects/<id>.md` est complet avec les commandes d'exécution.
-   - Assure-toi que le projet est référencé dans `apps/qa-dashboard/src/config/projects-registry.json`.
+   - Assure-toi que le projet est référencé dans `apps/qa-dashboard/lib/projects-registry.json`.
 4. **Conclusion :** Fournis à l'utilisateur un résumé clair avec les commandes pour lancer le test initial.
