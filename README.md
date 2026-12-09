@@ -4,6 +4,15 @@
 
 `qa-hub` est un monorepo agnostique conçu pour déployer une infrastructure d'assurance qualité logicielle complète, moderne et hautement automatisée chez n'importe quel client en quelques minutes.
 
+
+## 💡 Pourquoi qa-hub
+
+Pendant plusieurs années, j'ai mené l'assurance qualité de projets très différents, pour plusieurs clients, avec à chaque fois des contextes, des équipes et des besoins propres. J'y ai utilisé de nombreux outils tiers : gestionnaires de tests, tableaux de bord de CI, rapports Playwright, outils de suivi des anomalies.
+
+Aucun ne répondait complètement à ce qui était attendu. Certains étaient trop rigides pour s'adapter à un nouveau contexte, d'autres ne reliaient pas les résultats de tests aux tickets, aucun ne donnait une vue unique et fiable de la qualité sur plusieurs projets à la fois.
+
+J'ai donc construit mon propre outil pour répondre à ces manques : un socle **white label**, vide par défaut, qu'on adapte à chaque projet par configuration plutôt qu'en modifiant le code.
+
 ---
 
 ## 🌟 Piliers Fondateurs
