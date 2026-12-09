@@ -217,6 +217,27 @@ describe("runRepository.get / resultDetails / history / flaky", () => {
     expect((await runs.attempts([])).size).toBe(0);
   });
 
+  it("liste les cas de test récents d'un projet avec leur dernier résultat", async () => {
+    await runs.save(run({ externalRunId: "old", startedAt: new Date("2026-11-01T00:00:00Z") }));
+    await runs.save(
+      run({
+        externalRunId: "new",
+        startedAt: new Date("2026-12-02T00:00:00Z"),
+        results: [
+          { file: "e2e/login.spec.ts", title: "Connexion", status: "passed", browserProject: "chromium", tags: ["@auth"] },
+          { file: "e2e/login.spec.ts", title: "Déconnexion", status: "skipped", browserProject: "chromium" },
+        ],
+      }),
+    );
+    const cases = await runs.testCases("shop", new Date("2026-11-15T00:00:00Z"));
+    // Le panier n'a pas été vu depuis le 15 novembre : il sort du plan.
+    expect(cases.map((c) => [c.title, c.lastStatus, c.tags])).toEqual([
+      ["Connexion", "passed", ["@auth"]],
+      ["Déconnexion", "skipped", []],
+    ]);
+    expect(await runs.testCases("autre", new Date(0))).toEqual([]);
+  });
+
   it("donne l'historique d'un test, du plus récent au plus ancien", async () => {
     await runs.save(run({ externalRunId: "a", startedAt: new Date("2026-12-01T00:00:00Z") }));
     const { testCaseIds } = await runs.save(
