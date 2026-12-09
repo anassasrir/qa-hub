@@ -1,5 +1,5 @@
 {
-  "name": "@qa-hub/qa-dashboard",
+  "name": "@qa-hub/playground",
   "version": "1.0.0",
   "description": "Instance qa-hub de démonstration : coquille Next qui monte les pages de @anassasrir/qa-hub-ui",
   "private": true,

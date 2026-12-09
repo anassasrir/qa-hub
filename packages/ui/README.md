@@ -45,4 +45,4 @@ La feuille globale importe Tailwind v4 puis les styles du package :
 
 Les migrations se lancent hors de Next, depuis `@anassasrir/qa-hub-core/migrations`.
 
-Exemple complet : `apps/qa-dashboard`.
+Exemple complet : `apps/playground`.

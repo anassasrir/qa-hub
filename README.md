@@ -19,7 +19,7 @@ J'ai donc construit mon propre outil pour répondre à ces manques : un socle **
 
 1. **Isolation Multi-Projets par Fichiers JSON (`projects/*.json`)** :  
    Ajoutez un nouveau client ou projet sans modifier le code source du framework. Définissez son issue tracker (Jira, Linear, Azure), ses scopes Git, ses environnements cibles et son fournisseur CI.
-2. **Dashboard Marque Blanche (`apps/qa-dashboard`)** :  
+2. **Dashboard Marque Blanche (`apps/playground`)** :  
    Centre de pilotage visuel (Next.js) intégrant le branding client dynamique (couleurs, logos), radar d'instabilité (flakiness), plan de test vivant, et ingestion de rapports multi-CI (GitHub Actions, GitLab CI, Azure Pipelines, Local).
 3. **Moteur d'Automatisation Playwright (`packages/playwright-tests`)** :  
    Architecture industrielle POM/COM (Page & Component Object Model), gestion multi-environnements, fixtures avancées et moteur de tests visuels.
@@ -35,7 +35,7 @@ J'ai donc construit mon propre outil pour répondre à ces manques : un socle **
 ```
 qa-hub/
 ├── apps/
-│   └── qa-dashboard/             # Dashboard d'analyse qualité (Next.js) - Marque blanche
+│   └── playground/               # Instance de démonstration (Next.js) : config exemple, données fictives, E2E
 ├── packages/
 │   └── playwright-tests/         # Suite universelle de tests Playwright E2E
 ├── projects/                     # Configurations isolées par client / projet
@@ -72,10 +72,10 @@ pnpm test
 
 ### Lancer le Dashboard QA
 ```bash
-pnpm dashboard:dev
+pnpm playground:dev
 ```
 
-Accédez à `http://localhost:3000` : l'instance de démonstration (`apps/qa-dashboard`) monte les pages
+Accédez à `http://localhost:3000` : l'instance de démonstration (`apps/playground`) monte les pages
 de `@anassasrir/qa-hub-ui` sur une base PGlite locale. Pour la remplir, envoyez-lui un run avec le
 reporter :
 
