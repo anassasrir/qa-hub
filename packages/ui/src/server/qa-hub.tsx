@@ -13,6 +13,7 @@ import DetailsClient from "../pages/details/DetailsClient";
 import GeneratorClient from "../pages/generator/GeneratorClient";
 import HistoryClient from "../pages/history/HistoryClient";
 import QualityClient from "../pages/quality/QualityClient";
+import TestPlanClient from "../pages/testplan/TestPlanClient";
 import { brandingCss, toPublicConfig, type PublicConfig } from "../public-config";
 import { createDataLoaders } from "./data";
 import { generateGherkin } from "./generate-gherkin";
@@ -171,6 +172,19 @@ export function createQaHub(options: QaHubOptions) {
     );
   }
 
+  async function TestPlan({ searchParams }: PageProps) {
+    ensureFeature("testplan");
+    const sp = await searchParams;
+    const data = await loaders();
+    const project = first(sp.project);
+    const [suites, runs] = await Promise.all([data.testPlan({ project }), data.recentRuns({ project, limit: 1 })]);
+    return (
+      <Suspense fallback={<Loading label="Chargement du plan de test…" />}>
+        <TestPlanClient initialTestPlan={suites} allRuns={runs} />
+      </Suspense>
+    );
+  }
+
   async function Generator() {
     ensureFeature("generator");
     return (
@@ -219,7 +233,7 @@ export function createQaHub(options: QaHubOptions) {
     publicConfig,
     metadata,
     Layout,
-    pages: { Home, Dashboard, History, Compare, Details, Quality, Generator },
+    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Generator },
     routes: {
       ingestRuns: async (request: Request) => (await ingestHandlers()).runs(request),
       ingestQuality: async (request: Request) => (await ingestHandlers()).quality(request),

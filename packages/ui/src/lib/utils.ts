@@ -366,6 +366,8 @@ export interface TestSuite {
   title: string;
   testCases: TestCase[];
   file: string;
+  /** Projet (slug) auquel appartient la suite. */
+  project?: string;
   automatedCount?: number;
 }
 
@@ -472,16 +474,19 @@ export function consolidateTestSuites(
       result.push(suite);
       continue;
     }
-    const target = merged.get(match.prefix) ?? {
-      id: `${match.rule.id}:${match.prefix}`,
+    // Un groupe ne fusionne que les suites d'un même projet.
+    const key = `${suite.project ?? ""}\u0000${match.prefix}`;
+    const target = merged.get(key) ?? {
+      id: suite.project ? `${suite.project}:${match.rule.id}:${match.prefix}` : `${match.rule.id}:${match.prefix}`,
       title: match.rule.title,
       file: match.prefix,
       testCases: [],
       automatedCount: 0,
+      ...(suite.project ? { project: suite.project } : {}),
     };
     target.testCases.push(...suite.testCases);
     target.automatedCount = (target.automatedCount || 0) + (suite.automatedCount || 0);
-    merged.set(match.prefix, target);
+    merged.set(key, target);
   }
 
   result.push(...merged.values());

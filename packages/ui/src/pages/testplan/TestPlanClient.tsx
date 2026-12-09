@@ -34,9 +34,7 @@ import {
 } from "../../lib/utils";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { ReadonlyURLSearchParams } from "next/navigation";
-import ProjectSelector, {
-  PROJECTS_CONFIG,
-} from "../../components/ProjectSelector";
+import ProjectSelector from "../../components/ProjectSelector";
 
 export const getAutomationColor = (percentage: number) => {
   if (percentage === 0) return THEME.colors.failed;
@@ -110,18 +108,8 @@ function TestPlanInternal({
     const filePath = searchParams.get("file");
 
     if (testTitle) {
-      const config =
-        currentProject !== "all"
-          ? PROJECTS_CONFIG.find((p) => p.id === currentProject)
-          : null;
-
       for (const suite of consolidatedTestPlan) {
-        if (
-          config?.keywords &&
-          !config.keywords.some((kw) => suite.file.toLowerCase().includes(kw))
-        ) {
-          continue;
-        }
+        if (currentProject !== "all" && suite.project !== currentProject) continue;
 
         const matchesFile =
           !filePath ||
@@ -178,18 +166,7 @@ function TestPlanInternal({
   const latestRun = useMemo(() => {
     if (!allRuns || allRuns.length === 0) return null;
     if (currentProject === "all") return allRuns[0];
-
-    const config = PROJECTS_CONFIG.find((p) => p.id === currentProject);
-    const targetKeywords = config?.keywords || [currentProject];
-
-    const runWithData = allRuns.find((run) =>
-      run.tests.some((t) => {
-        const fileLower = (t.file || "").toLowerCase();
-        return targetKeywords.some((kw) => fileLower.includes(kw));
-      }),
-    );
-
-    return runWithData || allRuns[0];
+    return allRuns.find((run) => run.project === currentProject) ?? null;
   }, [allRuns, currentProject]);
 
   // Carte titre de test -> statut dans le dernier run
@@ -211,16 +188,7 @@ function TestPlanInternal({
   const latestRunStats = useMemo(() => {
     if (!latestRun) return null;
 
-    const config = PROJECTS_CONFIG.find((p) => p.id === currentProject);
-    const targetKeywords = config?.keywords || [];
-
-    const tests =
-      currentProject === "all" || targetKeywords.length === 0
-        ? latestRun.tests
-        : latestRun.tests.filter((t) => {
-            const fileLower = (t.file || "").toLowerCase();
-            return targetKeywords.some((kw) => fileLower.includes(kw));
-          });
+    const tests = latestRun.tests;
 
     const passed = tests.filter(
       (t) => t.status === "passed" || t.status === "expected",
@@ -285,12 +253,7 @@ function TestPlanInternal({
   const filteredSuites = useMemo(() => {
     let suites = consolidatedTestPlan;
     if (currentProject !== "all") {
-      const config = PROJECTS_CONFIG.find((p) => p.id === currentProject);
-      if (config && config.keywords) {
-        suites = consolidatedTestPlan.filter((suite) =>
-          config.keywords!.some((kw) => suite.file.toLowerCase().includes(kw)),
-        );
-      }
+      suites = consolidatedTestPlan.filter((suite) => suite.project === currentProject);
     }
 
     if (searchTerm) {

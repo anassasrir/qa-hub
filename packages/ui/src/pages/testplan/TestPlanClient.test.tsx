@@ -4,8 +4,7 @@ import TestPlanClient from "./TestPlanClient";
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectSelectorProps } from "../../components/ProjectSelector";
-import { TestSuite } from "../../lib/parseTests";
-import { THEME } from "../../lib/utils";
+import { THEME, TestSuite } from "../../lib/utils";
 
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({
@@ -28,13 +27,14 @@ vi.mock("../../components/ProjectSelector", () => ({
       <option value="crm">CRM</option>
     </select>
   ),
-  PROJECTS_CONFIG: [
-    { id: "all", label: "All Projects" },
-    { id: "demo", label: "Demo Store", keywords: ["demo", "demo-store"] },
-    { id: "shop", label: "SHOP", keywords: ["shop", "shop"] },
-    { id: "crm", label: "CRM", keywords: ["crm", "crm"] },
-  ],
 }));
+
+/** Projet d'une suite : « tests/demo/… » → demo, « shop/… » → shop. */
+const withProject = (suites: TestSuite[]): TestSuite[] =>
+  suites.map((s) => {
+    const parts = s.file.split("/");
+    return { ...s, project: parts[0] === "tests" ? parts[1] : parts[0] };
+  });
 
 const mockTestPlan: TestSuite[] = [
   {
@@ -89,7 +89,7 @@ const mockTestPlan: TestSuite[] = [
 
 describe("TestPlanClient", () => {
   it("should render the explore message initially when project is all", () => {
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
     expect(screen.getByText("Explorez nos plans de test")).toBeInTheDocument();
   });
 
@@ -99,7 +99,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
     expect(screen.getAllByText("Auth Tests")[0]).toBeInTheDocument();
   });
 
@@ -109,7 +109,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     const searchInput = screen.getByPlaceholderText(
       "Rechercher une fonction ou un test...",
@@ -129,7 +129,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     fireEvent.click(screen.getAllByText("Auth Tests")[0]);
     fireEvent.click(screen.getByText("Login test"));
@@ -144,7 +144,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     fireEvent.click(screen.getAllByText("Auth Tests")[0]);
     
@@ -172,7 +172,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     fireEvent.click(screen.getAllByText("Auth Tests")[0]);
     fireEvent.click(screen.getByText("Logout test"));
@@ -192,7 +192,7 @@ describe("TestPlanClient", () => {
       replace: vi.fn(),
       prefetch: vi.fn(),
     } as unknown as ReturnType<typeof useRouter>);
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     const selector = screen.getByTestId("project-selector");
     fireEvent.change(selector, { target: { value: "demo" } });
@@ -208,7 +208,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     const searchInput = screen.getByPlaceholderText(
       "Rechercher une fonction ou un test...",
@@ -228,7 +228,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     // Initially closed
     expect(screen.queryByText("Login test")).not.toBeInTheDocument();
@@ -303,7 +303,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={plansWithVariedPct} />);
+    render(<TestPlanClient initialTestPlan={withProject(plansWithVariedPct)} />);
 
     const zeroPctBadge = screen.getByText("0%");
     expect(zeroPctBadge).toHaveStyle({ color: THEME.colors.failed });
@@ -330,7 +330,7 @@ describe("TestPlanClient", () => {
         typeof useSearchParams
       >,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     // Open suite and select test case
     fireEvent.click(screen.getAllByText("Auth Tests")[0]);
@@ -363,7 +363,7 @@ describe("TestPlanClient", () => {
         "project=demo&test=Login test&file=tests/demo/auth.spec.ts",
       ) as unknown as ReturnType<typeof useSearchParams>,
     );
-    render(<TestPlanClient initialTestPlan={mockTestPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(mockTestPlan)} />);
 
     // Verify test was selected via URL
     expect(screen.getByText("Open page")).toBeInTheDocument();
@@ -446,7 +446,7 @@ describe("TestPlanClient", () => {
       >,
     );
 
-    render(<TestPlanClient initialTestPlan={shopMockPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(shopMockPlan)} />);
 
     // Components and visual suites are consolidated; other suites keep their title
     expect(screen.getByText("Composants")).toBeInTheDocument();
@@ -501,7 +501,7 @@ describe("TestPlanClient", () => {
       >,
     );
 
-    render(<TestPlanClient initialTestPlan={crmMockPlan} />);
+    render(<TestPlanClient initialTestPlan={withProject(crmMockPlan)} />);
 
     expect(screen.getByText("Commande - Choix des produits")).toBeInTheDocument();
     expect(screen.getByText("Commande - Navigation")).toBeInTheDocument();

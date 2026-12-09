@@ -1,8 +1,11 @@
 import type { QaHubConfig } from "@anassasrir/qa-hub-core/config";
 import type { QaHubRepositories, RunRow } from "@anassasrir/qa-hub-core/db";
 import { QUALITY_TYPES, type QualityPoint, type QualityView } from "../lib/quality";
-import type { RunData } from "../lib/utils";
+import type { RunData, TestSuite } from "../lib/utils";
 import { toRunData } from "./view-models";
+
+/** Un cas de test absent de la CI depuis plus longtemps sort du plan de test. */
+export const TEST_PLAN_WINDOW_DAYS = 90;
 
 export interface DataLoaderOptions {
   repos: QaHubRepositories;
@@ -57,6 +60,40 @@ export function createDataLoaders({ repos, config, basePath = "" }: DataLoaderOp
   const labelOf = (slug: string) => config.projects.find((p) => p.slug === slug)?.label ?? slug;
 
   return {
+    /**
+     * Plan de test : cas vus par la CI depuis `TEST_PLAN_WINDOW_DAYS`, regroupés par fichier, avec
+     * leurs tags et le statut de leur dernière exécution.
+     */
+    async testPlan(query: { project?: string | null } = {}): Promise<TestSuite[]> {
+      const since = new Date(Date.now() - TEST_PLAN_WINDOW_DAYS * 86_400_000);
+      const perProject = await Promise.all(
+        projectsFor(query.project).map(async (slug) => ({ slug, cases: await repos.runs.testCases(slug, since) })),
+      );
+      const suites: TestSuite[] = [];
+      for (const { slug, cases } of perProject) {
+        const byFile = new Map<string, TestSuite>();
+        for (const c of cases) {
+          let suite = byFile.get(c.file);
+          if (!suite) {
+            suite = { id: `${slug}:${c.file}`, title: c.suite || c.file, file: c.file, project: slug, testCases: [], automatedCount: 0 };
+            byFile.set(c.file, suite);
+          }
+          suite.testCases.push({
+            id: String(c.id),
+            title: c.title,
+            steps: [],
+            file: c.file,
+            automated: true,
+            status: c.lastStatus === "skipped" ? "skip" : "run",
+            tags: c.tags ?? [],
+          });
+          suite.automatedCount = (suite.automatedCount ?? 0) + 1;
+        }
+        suites.push(...byFile.values());
+      }
+      return suites;
+    },
+
     /**
      * Mesures de qualité de chaque projet (ou d'un seul), de la plus récente à la plus ancienne,
      * limitées à `thresholds.trendRuns` par type.
