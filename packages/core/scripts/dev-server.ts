@@ -2,14 +2,18 @@
  * Serveur local pour essayer l'ingestion sans instance Next : `pnpm --filter @anassasrir/qa-hub-core dev`.
  *
  * - Base PGlite persistée dans `.pglite-dev/` (supprimer le dossier pour repartir de zéro).
- * - Config de démonstration : projet `demo`, secret `dev-secret`, tracker GitHub `acme/demo`.
+ * - Config de démonstration : projet `demo`, secret `dev-secret`.
+ * - Tracker GitHub sur `QA_HUB_DEMO_REPO` (par défaut `acme/demo`, qui n'existe pas) ; `GITHUB_TOKEN`
+ *   facultatif en lecture d'un dépôt public. `QA_HUB_DEMO_AUTO_ISSUES=1` active la création d'issues
+ *   sur échec (jeton requis : elle crée de vraies issues).
  * - Pièces jointes écrites dans `.attachments-dev/`.
  *
  * Routes :
  *   POST /api/ingest/runs       POST /api/ingest/quality
  *   GET  /api/runs?project=demo GET  /api/runs/:id
  *   GET  /api/quality?project=demo&type=coverage
- *   GET  /api/issues?project=demo
+ *   GET  /api/issues?project=demo     GET  /api/bugs?project=demo
+ *   GET  /api/cron/trackers            (Authorization: Bearer dev-cron)
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -21,6 +25,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { defineConfig } from "../src/config";
 import { createRepositories, MIGRATIONS_FOLDER, schema, type QaHubDb, type QualityReportType } from "../src/db";
 import { createIngestHandlers, type AttachmentStore } from "../src/ingest";
+import { createTracker, createTrackerSyncHandler } from "../src/trackers";
 
 const PORT = Number(process.env.PORT ?? 4100);
 const root = process.cwd();
@@ -31,7 +36,11 @@ const config = defineConfig({
     { id: "local", label: "Local" },
     { id: "staging", label: "Recette" },
   ],
-  tracker: { type: "github", repo: "acme/demo" },
+  tracker: {
+    type: "github",
+    repo: process.env.QA_HUB_DEMO_REPO ?? "acme/demo",
+    autoCreateOnFailure: { enabled: process.env.QA_HUB_DEMO_AUTO_ISSUES === "1" },
+  },
   featureGroups: [{ id: "visual", title: "Visuel", pathSegments: ["visual"] }],
   projects: [{ slug: "demo", label: "Démo", repo: "acme/demo", defaultEnvironment: "local" }],
 });
@@ -49,12 +58,13 @@ const fileStore: AttachmentStore = {
   },
 };
 
-const handlers = createIngestHandlers({
-  db,
-  config,
-  env: { ...process.env, QA_HUB_INGEST_SECRET_DEMO: process.env.QA_HUB_INGEST_SECRET_DEMO ?? "dev-secret" },
-  attachments: fileStore,
-});
+const env = {
+  ...process.env,
+  QA_HUB_INGEST_SECRET_DEMO: process.env.QA_HUB_INGEST_SECRET_DEMO ?? "dev-secret",
+  CRON_SECRET: process.env.CRON_SECRET ?? "dev-cron",
+};
+const handlers = createIngestHandlers({ db, config, env, attachments: fileStore });
+const syncTrackersRoute = createTrackerSyncHandler({ db, config, env });
 const repos = createRepositories(db);
 
 function toRequest(req: IncomingMessage): Request {
@@ -82,6 +92,7 @@ async function route(req: IncomingMessage): Promise<Response> {
   const project = url.searchParams.get("project") ?? "demo";
   if (url.pathname === "/api/ingest/runs") return handlers.runs(toRequest(req));
   if (url.pathname === "/api/ingest/quality") return handlers.quality(toRequest(req));
+  if (url.pathname === "/api/cron/trackers") return syncTrackersRoute(toRequest(req));
   if (req.method !== "GET") return json(405, { error: "Méthode non autorisée" });
   if (url.pathname === "/api/runs") {
     return json(200, await repos.runs.list({ projectSlug: project, cursor: url.searchParams.get("cursor"), limit: 20 }));
@@ -100,6 +111,16 @@ async function route(req: IncomingMessage): Promise<Response> {
     return json(200, await repos.quality.trend(project, type));
   }
   if (url.pathname === "/api/issues") return json(200, await repos.issues.list({ projectSlug: project }));
+  if (url.pathname === "/api/bugs") {
+    const p = config.projects.find((x) => x.slug === project);
+    if (!p) return json(404, { error: "Projet inconnu" });
+    const since = new Date(Date.now() - config.thresholds.flakinessWindowDays * 86_400_000);
+    return json(200, {
+      capabilities: createTracker(config, p, { env }).capabilities,
+      metrics: await repos.issues.bugMetrics(project, since),
+      open: await repos.issues.list({ projectSlug: project, bugsOnly: true, statusCategory: "todo" }),
+    });
+  }
   return json(404, { error: "Route inconnue" });
 }
 
@@ -111,5 +132,6 @@ createServer((req, res) => {
       void send(res, json(500, { error: String(error) }));
     });
 }).listen(PORT, () => {
-  console.info(`qa-hub core (local) sur http://localhost:${PORT} — projet « demo », secret « dev-secret »`);
+  console.info(`qa-hub core (local) sur http://localhost:${PORT} — projet « demo », secret « dev-secret », cron « dev-cron »`);
+  console.info(`Tracker GitHub : ${config.tracker.type === "github" ? config.tracker.repo : "aucun"}`);
 });
