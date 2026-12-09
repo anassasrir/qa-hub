@@ -1,0 +1,44 @@
+{
+  "project": "demo",
+  "provider": "local",
+  "externalRunId": "essai-1",
+  "branch": "main",
+  "commitSha": "abc1234",
+  "startedAt": "2026-12-09T08:00:00Z",
+  "durationMs": 42000,
+  "results": [
+    {
+      "file": "e2e/panier.spec.ts",
+      "title": "Panier › ajoute un article",
+      "browserProject": "Desktop Chrome",
+      "status": "unexpected",
+      "retries": 1,
+      "tags": ["@smoke", "@bug:12"],
+      "attempts": [
+        {
+          "attempt": 0,
+          "status": "failed",
+          "durationMs": 3100,
+          "errorMessage": "\u001b[31mExpected: 1\u001b[39m\nReceived: 0",
+          "steps": [{ "title": "ouvrir la page" }, { "title": "cliquer sur Ajouter", "depth": 1 }],
+          "attachments": [{ "name": "capture.png", "contentType": "image/png", "body": "Y2FwdHVyZS1kZS1kZW1v" }]
+        },
+        { "attempt": 1, "status": "timedOut", "durationMs": 30000, "errorMessage": "Test timeout of 30000ms exceeded." }
+      ]
+    },
+    {
+      "file": "e2e/connexion.spec.ts",
+      "title": "Connexion › réussit avec un compte valide",
+      "browserProject": "chromium",
+      "status": "flaky",
+      "tags": ["@issue:34"],
+      "attempts": [
+        { "attempt": 0, "status": "failed", "errorMessage": "Timeout" },
+        { "attempt": 1, "status": "passed" }
+      ]
+    },
+    { "file": "e2e/visual/accueil.spec.ts", "title": "Accueil", "browserProject": "chromium", "status": "expected" },
+    { "file": "src/lib/prix.test.ts", "title": "prix › arrondit au centime", "status": "pass" },
+    { "file": "src/lib/prix.test.ts", "title": "prix › gère la TVA", "status": "todo" }
+  ]
+}

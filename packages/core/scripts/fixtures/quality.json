@@ -1,0 +1,12 @@
+{
+  "project": "demo",
+  "measuredAt": "2026-12-09T08:05:00Z",
+  "branch": "main",
+  "commitSha": "abc1234",
+  "reports": [
+    { "reportType": "coverage", "coveragePct": "81,5 %" },
+    { "reportType": "lint", "errors": 0, "warnings": 3 },
+    { "reportType": "audit", "vulnHigh": 1, "vulnModerate": 2 },
+    { "reportType": "typecheck", "errors": 0 }
+  ]
+}
