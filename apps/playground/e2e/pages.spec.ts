@@ -128,3 +128,30 @@ test.describe("ingestion", () => {
     await expect(page.getByText("Nouveau › test envoyé par l'E2E")).toBeVisible();
   });
 });
+
+test.describe("design system", () => {
+  test("la page /design présente le thème de l'instance puis les autres thèmes", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/design");
+    await expect(page.getByRole("heading", { name: "Design system" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    // Hors menu : page interne.
+    await expect(page.getByRole("navigation").getByRole("link", { name: /design/i })).toHaveCount(0);
+
+    const preview = page.getByTestId("design-preview");
+    await expect(preview).toHaveAttribute("data-theme", "classic");
+    await page.getByRole("radio", { name: "Sombre" }).click();
+    await expect(preview).toHaveAttribute("data-theme", "dark");
+    // Les classes neutres existantes suivent le thème : une carte devient sombre.
+    const card = preview.getByRole("heading", { name: "Badges de statut" }).locator("..");
+    await expect(card).toHaveCSS("background-color", "rgb(15, 23, 42)");
+    expect(errors).toEqual([]);
+  });
+
+  test("le tableau de bord utilise la palette du thème classique", async ({ page }) => {
+    await page.goto("/dashboard?project=demo");
+    await expect(page.getByRole("heading", { name: "Tableau de Bord" })).toBeVisible();
+    const passed = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--qa-passed").trim());
+    expect(passed).toBe("#76b09a");
+  });
+});
