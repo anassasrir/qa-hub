@@ -1,0 +1,236 @@
+"use client";
+
+/**
+ * Composants d'interface partagés (règle UI-04 : un seul style par composant). Toutes les pages les
+ * utilisent et la page /design les présente : un changement ici s'applique partout.
+ */
+import React from "react";
+import type { LucideIcon } from "lucide-react";
+import ProjectSelector from "./ProjectSelector";
+
+/** Conteneur de page : même largeur et mêmes marges partout. */
+export function PageLayout({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto text-slate-900 ${className}`}>{children}</div>;
+}
+
+interface PageHeaderProps {
+  icon: LucideIcon;
+  title: string;
+  /** Sélecteur de projet, au même endroit sur toutes les pages. */
+  project?: { selected: string; onChange: (slug: string) => void };
+  /** À la place du sélecteur de projet, pour une page sans projet (ex. choix d'option). */
+  selector?: React.ReactNode;
+  /** Éléments alignés à droite (environnements, compteurs, options). */
+  actions?: React.ReactNode;
+  ref?: React.Ref<HTMLDivElement>;
+}
+
+/**
+ * En-tête de page, collant : titre dans une colonne de largeur fixe, sélecteur de projet, actions à
+ * droite. La hauteur est fixe : changer de page ne déplace ni le titre, ni les filtres, ni le contenu.
+ */
+export function PageHeader({ icon: Icon, title, project, selector, actions, ref }: PageHeaderProps) {
+  return (
+    <div
+      ref={ref}
+      data-testid="page-header"
+      className="sticky top-0 z-40 -mx-2 px-2 pb-6 border-b border-slate-200 bg-(--qa-bg)/80 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4 md:h-[76px] md:pt-0"
+    >
+      <div className="flex flex-col md:flex-row md:items-center gap-6 min-w-0">
+        <div className="md:w-[380px] shrink-0">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-3 whitespace-nowrap">
+            <Icon className="text-(--qa-primary) w-6 h-6 shrink-0" />
+            {title}
+          </h1>
+        </div>
+        {(project || selector) && (
+          <>
+            <div className="hidden md:block h-8 w-px bg-slate-200" />
+            {project ? (
+              <ProjectSelector selectedProject={project.selected} onProjectChange={project.onChange} />
+            ) : (
+              selector
+            )}
+          </>
+        )}
+      </div>
+      {actions && <div className="flex items-center gap-3 shrink-0">{actions}</div>}
+    </div>
+  );
+}
+
+/** Carte : surface, bordure, arrondi et ombre uniques. */
+export function Card({
+  children,
+  className = "",
+  padded = true,
+  ...rest
+}: { children: React.ReactNode; className?: string; padded?: boolean } & React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div {...rest} className={`bg-white border border-slate-200 rounded-2xl shadow-sm ${padded ? "p-5" : ""} ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** Titre de carte : icône facultative dans une pastille, titre, sous-titre. */
+export function CardHeader({
+  icon: Icon,
+  tone = "primary",
+  title,
+  subtitle,
+  action,
+  className = "",
+}: {
+  icon?: LucideIcon;
+  tone?: "primary" | "passed" | "failed" | "flaky" | "skipped";
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  action?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`flex items-start justify-between gap-3 mb-4 ${className}`}>
+      <div className="flex items-center gap-3 min-w-0">
+        {Icon && (
+          <span
+            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
+            style={{
+              backgroundColor: `var(--qa-${tone}-soft)`,
+              borderColor: `var(--qa-${tone}-border)`,
+              color: `var(--qa-${tone}-strong)`,
+            }}
+          >
+            <Icon size={16} />
+          </span>
+        )}
+        <div className="min-w-0">
+          <h3 className={CARD_TITLE}>{title}</h3>
+          {subtitle && <p className="text-xs text-slate-500 truncate">{subtitle}</p>}
+        </div>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+/** Style des titres de carte, pour les rares cartes qui composent leur propre en-tête. */
+export const CARD_TITLE = "text-sm font-bold text-slate-900 leading-tight truncate";
+
+/** Libellé de section (au-dessus d'un groupe de cartes ou d'un champ). */
+export const SECTION_LABEL = "text-[10px] font-bold uppercase tracking-wider text-slate-500";
+
+export type Tone = "passed" | "failed" | "flaky" | "skipped" | "primary";
+
+/** Badge de statut : fond teinté, texte lisible (AA), bordure ; `solid` pour la couleur pleine. */
+export function StatusBadge({
+  tone,
+  children,
+  icon,
+  solid = false,
+}: {
+  tone: Tone;
+  children: React.ReactNode;
+  icon?: React.ReactNode;
+  solid?: boolean;
+}) {
+  return (
+    <span
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
+      style={
+        solid
+          ? { backgroundColor: `var(--qa-${tone})`, color: `var(--qa-on-${tone})`, borderColor: "transparent" }
+          : {
+              backgroundColor: `var(--qa-${tone}-soft)`,
+              color: `var(--qa-${tone}-strong)`,
+              borderColor: `var(--qa-${tone}-border)`,
+            }
+      }
+    >
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+const BUTTON_VARIANTS = {
+  primary: "bg-(--qa-primary) text-(--qa-on-primary) border-(--qa-primary) hover:brightness-110 shadow-sm",
+  secondary: "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-(--qa-primary-border)",
+  ghost: "bg-transparent text-slate-600 border-transparent hover:bg-slate-100 hover:text-slate-900",
+} as const;
+
+/** Bouton : trois variantes, un seul gabarit. */
+export function Button({
+  variant = "secondary",
+  className = "",
+  ...rest
+}: { variant?: keyof typeof BUTTON_VARIANTS } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 ${BUTTON_VARIANTS[variant]} ${className}`}
+    />
+  );
+}
+
+/** Commutateur à segments (environnements, vues) : même style que le sélecteur de projet. */
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { id: T; label: string }[];
+  value: T;
+  onChange: (id: T) => void;
+  label: string;
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex gap-1.5 p-1 bg-slate-100 rounded-xl">
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          role="radio"
+          aria-checked={value === o.id}
+          onClick={() => onChange(o.id)}
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            value === o.id ? "bg-white text-(--qa-primary-strong) shadow-sm" : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
+          }`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Compteur discret dans l'en-tête (ex. « 16 scénarios • 35s »). */
+export function HeaderPill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold font-mono whitespace-nowrap">
+      {children}
+    </span>
+  );
+}
+
+/** Barre de filtres, juste sous l'en-tête. */
+export function FilterBar({ children }: { children: React.ReactNode }) {
+  return (
+    <Card padded={false} className="p-4 sm:p-5">
+      {children}
+    </Card>
+  );
+}
+
+/** État vide : icône, message, explication. */
+export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: React.ReactNode }) {
+  return (
+    <div className="bg-slate-50/50 p-16 rounded-2xl border border-slate-200 border-dashed flex flex-col items-center justify-center text-center min-h-[300px]">
+      <Icon size={40} className="text-slate-300 mb-4" />
+      <p className="text-sm font-bold text-slate-600">{title}</p>
+      {children && <div className="text-xs text-slate-500 mt-2 max-w-md">{children}</div>}
+    </div>
+  );
+}
