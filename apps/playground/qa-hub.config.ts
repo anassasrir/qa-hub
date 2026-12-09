@@ -5,7 +5,7 @@ import { defineConfig } from "@anassasrir/qa-hub-core/config";
  * ce fichier par le sien : c'est la seule adaptation nécessaire.
  */
 export default defineConfig({
-  branding: { name: "QA Hub Playground", colors: { primary: "#4f46e5" } },
+  branding: { name: "QA Hub Playground", theme: "classic" },
   environments: [
     { id: "staging", label: "Recette" },
     { id: "production", label: "Production" },
