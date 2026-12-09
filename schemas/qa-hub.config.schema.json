@@ -2753,7 +2753,7 @@
           "type": "boolean"
         },
         "visual": {
-          "default": true,
+          "default": false,
           "type": "boolean"
         },
         "testplan": {

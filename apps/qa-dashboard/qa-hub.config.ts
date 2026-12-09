@@ -12,5 +12,5 @@ export default defineConfig({
   ],
   projects: [{ slug: "demo", label: "Démo", repo: "acme/demo", defaultEnvironment: "local" }],
   tracker: { type: "github", repo: process.env.QA_HUB_DEMO_REPO ?? "acme/demo" },
-  features: { generator: true, visual: false },
+  features: { generator: true },
 });
