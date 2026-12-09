@@ -33,8 +33,8 @@ import {
   consolidateTestSuites,
 } from "../../lib/utils";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { PageLayout, PageHeader, HeaderPill } from "../../components/ui";
 import { ReadonlyURLSearchParams } from "next/navigation";
-import ProjectSelector from "../../components/ProjectSelector";
 
 export const getAutomationColor = (percentage: number) => {
   if (percentage === 0) return THEME.colors.failed;
@@ -289,29 +289,17 @@ function TestPlanInternal({
   }, [filteredSuites]);
 
   return (
-    <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto font-sans text-slate-900">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="md:w-[380px] shrink-0">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <BookOpen className="text-(--qa-primary) w-6 h-6" />
-              Plan de Test
-            </h1>
-          </div>
-          <div className="hidden md:block h-8 w-px bg-slate-200"></div>
-          <ProjectSelector
-            selectedProject={currentProject}
-            onProjectChange={handleProjectChange}
-          />
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold font-mono">
-            {filteredSuites.length} fonctionnalité
-            {filteredSuites.length > 1 ? "s" : ""} &bull; {totalTests} tests
-          </span>
-        </div>
-      </div>
+    <PageLayout>
+      <PageHeader
+        icon={BookOpen}
+        title="Plan de test"
+        project={{ selected: currentProject, onChange: handleProjectChange }}
+        actions={
+          <HeaderPill>
+            {filteredSuites.length} fonctionnalité{filteredSuites.length > 1 ? "s" : ""} &bull; {totalTests} tests
+          </HeaderPill>
+        }
+      />
 
       {/* Barre de résultat du dernier run (Inspiré Xray / Jira) */}
       {latestRunStats && (
@@ -896,6 +884,6 @@ function TestPlanInternal({
           )}
         </div>
       </div>
-    </div>
+    </PageLayout>
   );
 }

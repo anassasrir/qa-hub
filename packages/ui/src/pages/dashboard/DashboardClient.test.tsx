@@ -104,7 +104,7 @@ describe("DashboardClient", () => {
 
   it("should render the dashboard title", () => {
     render(<DashboardClient history={mockHistory} />);
-    expect(screen.getByText("Tableau de Bord")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tableau de bord" })).toBeInTheDocument();
   });
 
   it('should render the global board when project is "all"', () => {

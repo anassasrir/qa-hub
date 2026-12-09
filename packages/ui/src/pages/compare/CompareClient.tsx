@@ -18,7 +18,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { RunData, THEME, alpha, setStoredProject } from "../../lib/utils";
-import ProjectSelector from "../../components/ProjectSelector";
+import { PageLayout, PageHeader, HeaderPill } from "../../components/ui";
 
 interface CompareClientProps {
   history: RunData[];
@@ -441,33 +441,16 @@ export default function CompareClient({ history }: CompareClientProps) {
   };
 
   return (
-    <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto min-h-screen">
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="md:w-[380px] shrink-0">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3 whitespace-nowrap">
-              <GitCompare className="text-(--qa-primary) w-6 h-6" />
-              Comparaison des Runs
-            </h1>
-          </div>
-          <div className="hidden md:block h-8 w-px bg-slate-200"></div>
-          <ProjectSelector
-            selectedProject={selectedProject}
-            onProjectChange={handleProjectChange}
-          />
-        </div>
-        {runA && runB && (
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold font-mono">
-              2 exécutions comparées
-            </span>
-          </div>
-        )}
-      </div>
+    <PageLayout className="min-h-screen">
+      <PageHeader
+        icon={GitCompare}
+        title="Comparaison des runs"
+        project={{ selected: selectedProject, onChange: handleProjectChange }}
+        actions={runA && runB ? <HeaderPill>2 exécutions comparées</HeaderPill> : undefined}
+      />
 
-      {/* Selecteurs de Runs - Style Harmonisé avec la barre de recherche /history */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100 shadow-sm space-y-3.5">
+      {/* Sélecteurs de runs : barre de filtres, à la même place que sur les autres pages */}
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3.5">
         <div className="flex flex-col md:flex-row items-center gap-3">
           <div className="flex-1 w-full">
             <RunSelector
@@ -934,6 +917,6 @@ export default function CompareClient({ history }: CompareClientProps) {
           </p>
         </div>
       )}
-    </div>
+    </PageLayout>
   );
 }

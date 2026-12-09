@@ -3,8 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { Bug, CircleSlash, ExternalLink, Link2, Timer } from "lucide-react";
-import ProjectSelector from "../../components/ProjectSelector";
 import type { BugIssue, BugsView } from "../../lib/bugs";
+import { PageLayout, PageHeader, EmptyState } from "../../components/ui";
 import { setStoredProject } from "../../lib/utils";
 
 const STATUS: Record<BugIssue["statusCategory"], { label: string; color: string }> = {
@@ -99,29 +99,28 @@ export default function BugsClient({ views }: { views: BugsView[] }) {
   const visible = views.filter((v) => v.issues.length > 0 || v.metrics);
 
   return (
-    <div className="space-y-8 p-6 md:p-10 max-w-[1600px] mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-gray-100 pb-6">
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3 md:w-[380px] shrink-0">
-            <Bug className="text-(--qa-primary) w-6 h-6" />
-            Bugs
-          </h1>
-          <ProjectSelector selectedProject={selectedProject} onProjectChange={handleProjectChange} />
-        </div>
-        <label className="flex items-center gap-2 text-xs font-bold text-slate-500">
-          <input type="checkbox" checked={showResolved} onChange={(e) => setShowResolved(e.target.checked)} />
-          Afficher les tickets résolus
-        </label>
-      </div>
+    <PageLayout>
+      <PageHeader
+        icon={Bug}
+        title="Bugs"
+        project={{ selected: selectedProject, onChange: handleProjectChange }}
+        actions={
+          <label className="flex items-center gap-2 text-xs font-bold text-slate-600">
+            <input
+              type="checkbox"
+              className="accent-(--qa-primary)"
+              checked={showResolved}
+              onChange={(e) => setShowResolved(e.target.checked)}
+            />
+            Afficher les tickets résolus
+          </label>
+        }
+      />
 
       {visible.length === 0 ? (
-        <div className="bg-slate-50/50 p-20 rounded-[40px] border border-slate-200 border-dashed flex flex-col items-center justify-center text-center min-h-[300px]">
-          <CircleSlash size={48} className="text-slate-200 mb-4" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Aucun ticket</p>
-          <p className="text-xs text-slate-400 mt-2 max-w-md">
-            Les tickets apparaissent quand un test porte un tag comme @bug:123, ou quand le tracker est synchronisé.
-          </p>
-        </div>
+        <EmptyState icon={CircleSlash} title="Aucun ticket">
+          Les tickets apparaissent quand un test porte un tag comme @bug:123, ou quand le tracker est synchronisé.
+        </EmptyState>
       ) : (
         visible.map((view) => {
           const issues = showResolved ? view.issues : view.issues.filter((i) => i.statusCategory !== "done");
@@ -153,6 +152,6 @@ export default function BugsClient({ views }: { views: BugsView[] }) {
           );
         })
       )}
-    </div>
+    </PageLayout>
   );
 }

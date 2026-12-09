@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
 describe("GeneratorClient", () => {
   it("should render the generator client header and options", () => {
     render(<GeneratorClient />);
-    expect(screen.getByText("Gherkin")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Générateur Gherkin" })).toBeInTheDocument();
     expect(screen.getByText("Option A : Google Gem")).toBeInTheDocument();
     expect(screen.getByText(/Option B : Gemini intégré/i)).toBeInTheDocument();
     expect(screen.getByText(/Option C : Assistant hors-ligne/i)).toBeInTheDocument();

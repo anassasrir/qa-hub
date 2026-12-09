@@ -5,7 +5,6 @@ import { useCallback } from "react";
 import { Bug, CircleSlash, FileCode, Percent, ShieldCheck, ShieldAlert, TrendingDown, TrendingUp } from "lucide-react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import { useQaHubConfig } from "../../client/QaHubProvider";
-import ProjectSelector from "../../components/ProjectSelector";
 import {
   QUALITY_TYPES,
   qualityStatus,
@@ -16,6 +15,7 @@ import {
   type QualityView,
 } from "../../lib/quality";
 import { setStoredProject } from "../../lib/utils";
+import { PageLayout, PageHeader, EmptyState } from "../../components/ui";
 
 const LABELS: Record<QualityType, { title: string; icon: typeof Percent; unit: string; higherIsBetter: boolean }> = {
   coverage: { title: "Couverture", icon: Percent, unit: "%", higherIsBetter: true },
@@ -198,23 +198,17 @@ export default function QualityClient({ views }: { views: QualityView[] }) {
   const withData = views.filter((v) => QUALITY_TYPES.some((t) => v.reports[t].length > 0));
 
   return (
-    <div className="space-y-8 p-6 md:p-10 max-w-[1600px] mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center gap-6 border-b border-gray-100 pb-6">
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3 md:w-[380px] shrink-0">
-          <ShieldCheck className="text-(--qa-primary) w-6 h-6" />
-          Qualité du code
-        </h1>
-        <ProjectSelector selectedProject={selectedProject} onProjectChange={handleProjectChange} />
-      </div>
+    <PageLayout>
+      <PageHeader
+        icon={ShieldCheck}
+        title="Qualité du code"
+        project={{ selected: selectedProject, onChange: handleProjectChange }}
+      />
 
       {withData.length === 0 ? (
-        <div className="bg-slate-50/50 p-20 rounded-[40px] border border-slate-200 border-dashed flex flex-col items-center justify-center text-center min-h-[300px]">
-          <CircleSlash size={48} className="text-slate-200 mb-4" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Aucune mesure de qualité</p>
-          <p className="text-xs text-slate-400 mt-2 max-w-md">
-            Couverture, lint, typage et audit apparaissent ici dès que le reporter les envoie depuis la CI.
-          </p>
-        </div>
+        <EmptyState icon={CircleSlash} title="Aucune mesure de qualité">
+          Couverture, lint, typage et audit apparaissent ici dès que le reporter les envoie depuis la CI.
+        </EmptyState>
       ) : (
         withData.map((view) => (
           <section key={view.project.slug} className="space-y-4">
@@ -227,6 +221,6 @@ export default function QualityClient({ views }: { views: QualityView[] }) {
           </section>
         ))
       )}
-    </div>
+    </PageLayout>
   );
 }

@@ -19,8 +19,8 @@ import {
   getStoredProject,
   setStoredProject,
 } from "../../lib/utils";
-import ProjectSelector from "../../components/ProjectSelector";
 import { useQaHubConfig } from "../../client/QaHubProvider";
+import { EmptyState, PageLayout, PageHeader, SegmentedControl } from "../../components/ui";
 
 // Hook utilitaire pour remplacer le isMounted sans déclencher le linter
 function useIsClient() {
@@ -181,39 +181,20 @@ export default function DashboardClient({ history }: DashboardClientProps) {
   if (!isClient) return null;
 
   return (
-    <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
-        <div className="flex flex-col md:flex-row md:items-center gap-6">
-          <div className="md:w-[380px] shrink-0">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <LayoutDashboard className="text-(--qa-primary) w-6 h-6" />
-              Tableau de Bord
-            </h1>
-          </div>
-          <div className="hidden md:block h-8 w-px bg-slate-200"></div>
-          <ProjectSelector
-            selectedProject={selectedProject}
-            onProjectChange={handleProjectChange}
+    <PageLayout>
+      <PageHeader
+        icon={LayoutDashboard}
+        title="Tableau de bord"
+        project={{ selected: selectedProject, onChange: handleProjectChange }}
+        actions={
+          <SegmentedControl
+            label="Environnement"
+            options={[{ id: "all", label: "Tous" }, ...environments]}
+            value={selectedEnvironment}
+            onChange={handleEnvironmentChange}
           />
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="flex gap-1.5 p-1 bg-slate-100 rounded-xl">
-            {[{ id: "all", label: "Tous" }, ...environments].map((env) => (
-              <button
-                key={env.id}
-                onClick={() => handleEnvironmentChange(env.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  selectedEnvironment === env.id
-                    ? "bg-white text-(--qa-primary) shadow-sm"
-                    : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
-                }`}
-              >
-                {env.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+        }
+      />
 
       {filteredData.latestRun &&
       (selectedProject === "all" || filteredData.latestRun.stats.total > 0) ? (
@@ -254,13 +235,8 @@ export default function DashboardClient({ history }: DashboardClientProps) {
           )}
         </div>
       ) : (
-        <div className="bg-slate-50/50 p-20 rounded-[40px] border border-slate-200 border-dashed flex flex-col items-center justify-center text-center min-h-[300px]">
-          <CircleSlash size={48} className="text-slate-200 mb-4" />
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">
-            Aucune donnée disponible
-          </p>
-        </div>
+        <EmptyState icon={CircleSlash} title="Aucune donnée disponible" />
       )}
-    </div>
+    </PageLayout>
   );
 }
