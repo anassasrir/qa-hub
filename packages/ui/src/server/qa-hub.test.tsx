@@ -10,6 +10,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import type React from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { QualityView } from "../lib/quality";
 import type { RunData } from "../lib/utils";
 import { createQaHub } from "./qa-hub";
 
@@ -106,6 +107,36 @@ describe("createQaHub", () => {
 
     const missing = await clientProps<{ allRuns: RunData[] }>(qaHub.pages.Details(page({ id: "999" })));
     expect(missing.allRuns).toEqual([]);
+  });
+
+  it("affiche les mesures de qualité ingérées, la plus récente d'abord", async () => {
+    const { qaHub } = setup();
+    const quality = JSON.parse(
+      readFileSync(path.resolve(import.meta.dirname, "../../../core/scripts/fixtures/quality.json"), "utf8"),
+    ) as Record<string, unknown>;
+    const send = (measuredAt: string, coveragePct: number) =>
+      qaHub.routes.ingestQuality(
+        new Request("http://localhost/api/ingest/quality", {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: "Bearer s3cret" },
+          body: JSON.stringify({
+            ...quality,
+            schemaVersion: 1,
+            measuredAt,
+            reports: [{ reportType: "coverage", coveragePct }],
+          }),
+        }),
+      );
+    expect((await send("2026-12-08T08:00:00Z", 70)).status).toBe(201);
+    expect((await send("2026-12-09T08:00:00Z", 72.5)).status).toBe(201);
+
+    const { views } = await clientProps<{ views: QualityView[] }>(qaHub.pages.Quality(page({ project: "demo" })));
+    expect(views.map((v) => v.project)).toEqual([{ slug: "demo", label: "Démo" }]);
+    expect(views[0]!.reports.coverage.map((p) => [p.coveragePct, p.deltaCoveragePct])).toEqual([
+      [72.5, 2.5],
+      [70, null],
+    ]);
+    expect(views[0]!.reports.lint).toEqual([]);
   });
 
   it("refuse l'ingestion avec un mauvais secret", async () => {

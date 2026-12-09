@@ -12,6 +12,7 @@ import DashboardClient from "../pages/dashboard/DashboardClient";
 import DetailsClient from "../pages/details/DetailsClient";
 import GeneratorClient from "../pages/generator/GeneratorClient";
 import HistoryClient from "../pages/history/HistoryClient";
+import QualityClient from "../pages/quality/QualityClient";
 import { brandingCss, toPublicConfig, type PublicConfig } from "../public-config";
 import { createDataLoaders } from "./data";
 import { generateGherkin } from "./generate-gherkin";
@@ -159,6 +160,17 @@ export function createQaHub(options: QaHubOptions) {
     );
   }
 
+  async function Quality({ searchParams }: PageProps) {
+    ensureFeature("quality");
+    const sp = await searchParams;
+    const views = await (await loaders()).quality({ project: first(sp.project) });
+    return (
+      <Suspense fallback={<Loading label="Chargement de la qualité…" />}>
+        <QualityClient views={views} />
+      </Suspense>
+    );
+  }
+
   async function Generator() {
     ensureFeature("generator");
     return (
@@ -207,7 +219,7 @@ export function createQaHub(options: QaHubOptions) {
     publicConfig,
     metadata,
     Layout,
-    pages: { Home, Dashboard, History, Compare, Details, Generator },
+    pages: { Home, Dashboard, History, Compare, Details, Quality, Generator },
     routes: {
       ingestRuns: async (request: Request) => (await ingestHandlers()).runs(request),
       ingestQuality: async (request: Request) => (await ingestHandlers()).quality(request),

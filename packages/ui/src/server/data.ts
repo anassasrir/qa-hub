@@ -1,5 +1,6 @@
 import type { QaHubConfig } from "@anassasrir/qa-hub-core/config";
 import type { QaHubRepositories, RunRow } from "@anassasrir/qa-hub-core/db";
+import { QUALITY_TYPES, type QualityPoint, type QualityView } from "../lib/quality";
 import type { RunData } from "../lib/utils";
 import { toRunData } from "./view-models";
 
@@ -53,7 +54,47 @@ export function createDataLoaders({ repos, config, basePath = "" }: DataLoaderOp
     return runs.map((run) => toRunData(run, byRun.get(run.id) ?? [], undefined, basePath));
   }
 
+  const labelOf = (slug: string) => config.projects.find((p) => p.slug === slug)?.label ?? slug;
+
   return {
+    /**
+     * Mesures de qualité de chaque projet (ou d'un seul), de la plus récente à la plus ancienne,
+     * limitées à `thresholds.trendRuns` par type.
+     */
+    async quality(query: { project?: string | null } = {}): Promise<QualityView[]> {
+      const limit = config.thresholds.trendRuns;
+      return Promise.all(
+        projectsFor(query.project).map(async (slug) => {
+          const series = await Promise.all(QUALITY_TYPES.map((type) => repos.quality.trend(slug, type, limit)));
+          const reports = Object.fromEntries(
+            QUALITY_TYPES.map((type, i) => [
+              type,
+              series[i]!.map(
+                (p): QualityPoint => ({
+                  measuredAt: p.measuredAt.toISOString(),
+                  branch: p.branch,
+                  commitSha: p.commitSha,
+                  errors: p.errors,
+                  warnings: p.warnings,
+                  coveragePct: p.coveragePct,
+                  vulnCritical: p.vulnCritical,
+                  vulnHigh: p.vulnHigh,
+                  vulnModerate: p.vulnModerate,
+                  vulnLow: p.vulnLow,
+                  details: p.details,
+                  deltaErrors: p.deltaErrors,
+                  deltaWarnings: p.deltaWarnings,
+                  deltaCoveragePct: p.deltaCoveragePct,
+                  deltaVulnHigh: p.deltaVulnHigh,
+                }),
+              ),
+            ]),
+          ) as QualityView["reports"];
+          return { project: { slug, label: labelOf(slug) }, reports };
+        }),
+      );
+    },
+
     /**
      * Derniers runs de chaque projet (ou d'un seul), avec leurs résultats mais sans tentatives,
      * du plus récent au plus ancien.
