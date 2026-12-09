@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Activity, Bug, Check, CircleSlash, Info, Palette, RefreshCw, TriangleAlert, X } from "lucide-react";
 import { NEUTRAL_STEPS, type Theme } from "@anassasrir/qa-hub-core/themes";
 import ActivityTrendChart from "../../components/ActivityTrendChart";
@@ -138,11 +138,24 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
   const [environment, setEnvironment] = useState("all");
   const [search, setSearch] = useState("");
 
+  // Le thème prévisualisé s'applique à toute la page (fond pointillé compris), puis est retiré en
+  // quittant /design.
+  useEffect(() => {
+    const root = document.documentElement;
+    const vars = themeVars(theme);
+    for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+    root.style.colorScheme = theme.mode;
+    return () => {
+      for (const name of Object.keys(vars)) root.style.removeProperty(name);
+      root.style.colorScheme = "";
+    };
+  }, [theme]);
+
   return (
     <div
       data-testid="design-preview"
       data-theme={theme.id}
-      className="min-h-full bg-(--qa-bg) text-slate-900"
+      className="text-slate-900"
       style={{ ...(themeVars(theme) as React.CSSProperties), colorScheme: theme.mode }}
     >
       {/* Page interne : pas d'indexation. React place la balise dans <head>. */}

@@ -30,6 +30,17 @@ describe("DesignClient", () => {
     expect(screen.getByRole("radio", { name: "Sombre" })).toHaveAttribute("aria-checked", "true");
   });
 
+  it("applique le thème prévisualisé à toute la page, puis le retire en quittant /design", () => {
+    const { unmount } = render(<DesignClient instanceTheme={THEMES.classic} themes={themes} />);
+    fireEvent.click(screen.getByRole("radio", { name: "Sombre" }));
+    const root = document.documentElement;
+    expect(root.style.getPropertyValue("--qa-bg")).toBe(THEMES.dark.background);
+    expect(root.style.colorScheme).toBe("dark");
+    unmount();
+    expect(root.style.getPropertyValue("--qa-bg")).toBe("");
+    expect(root.style.colorScheme).toBe("");
+  });
+
   it("présente les couleurs, les composants et les graphiques", () => {
     render(<DesignClient instanceTheme={THEMES.classic} themes={themes} />);
     for (const title of ["Couleurs de marque et de statut", "Neutres et surfaces", "Typographie", "Composants et états"]) {
