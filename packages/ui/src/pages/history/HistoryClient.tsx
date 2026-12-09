@@ -241,7 +241,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <HistoryIcon className="text-blue-600 w-6 h-6" />
+              <HistoryIcon className="text-(--qa-primary) w-6 h-6" />
               Historique
             </h1>
           </div>
@@ -266,7 +266,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
             <input
               type="text"
               placeholder="Rechercher par ID de run..."
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-blue-200 outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary)/20 outline-none transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -281,14 +281,14 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                 onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
                 className={`flex items-center gap-1.5 px-3 py-2 border rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   startDate || endDate
-                    ? "bg-blue-50/80 text-blue-700 border-blue-200"
-                    : "bg-slate-50 text-slate-600 border-slate-100 hover:bg-white hover:border-blue-200"
+                    ? "bg-(--qa-primary)/5 text-(--qa-primary) border-(--qa-primary)/20"
+                    : "bg-slate-50 text-slate-600 border-slate-100 hover:bg-white hover:border-(--qa-primary)/20"
                 }`}
               >
                 <Calendar
                   size={13}
                   className={
-                    startDate || endDate ? "text-blue-600" : "text-slate-400"
+                    startDate || endDate ? "text-(--qa-primary)" : "text-slate-400"
                   }
                 />
                 <span>{getDateButtonLabel()}</span>
@@ -301,7 +301,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                       setStartDate("");
                       setEndDate("");
                     }}
-                    className="p-0.5 hover:bg-blue-100 rounded text-blue-600 transition-colors"
+                    className="p-0.5 hover:bg-(--qa-primary)/10 rounded text-(--qa-primary) transition-colors"
                     title="Effacer le filtre date"
                   >
                     <X size={12} />
@@ -408,9 +408,9 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                             onClick={() => handleDateClick(dateStr)}
                             className={`h-7 w-7 sm:h-8 sm:w-8 text-xs font-semibold flex items-center justify-center transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-blue-600 text-white font-bold rounded-lg shadow-sm"
+                                ? "bg-(--qa-primary) text-white font-bold rounded-lg shadow-sm"
                                 : isInRange
-                                  ? "bg-blue-50 text-blue-700 font-bold rounded-none"
+                                  ? "bg-(--qa-primary)/5 text-(--qa-primary) font-bold rounded-none"
                                   : "text-slate-700 hover:bg-slate-100 rounded-lg"
                             } ${isRangeStart ? "rounded-r-none rounded-l-lg" : ""} ${
                               isRangeEnd ? "rounded-l-none rounded-r-lg" : ""
@@ -433,7 +433,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           setViewDate(new Date());
                           setIsDatePickerOpen(false);
                         }}
-                        className="text-slate-500 hover:text-blue-600 px-1 py-0.5 rounded transition-colors text-[11px]"
+                        className="text-slate-500 hover:text-(--qa-primary) px-1 py-0.5 rounded transition-colors text-[11px]"
                       >
                         Aujourd&apos;hui
                       </button>
@@ -449,7 +449,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           setViewDate(d);
                           setIsDatePickerOpen(false);
                         }}
-                        className="text-slate-500 hover:text-blue-600 px-1 py-0.5 rounded transition-colors text-[11px]"
+                        className="text-slate-500 hover:text-(--qa-primary) px-1 py-0.5 rounded transition-colors text-[11px]"
                       >
                         7 jours
                       </button>
@@ -465,7 +465,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           setViewDate(d);
                           setIsDatePickerOpen(false);
                         }}
-                        className="text-slate-500 hover:text-blue-600 px-1 py-0.5 rounded transition-colors text-[11px]"
+                        className="text-slate-500 hover:text-(--qa-primary) px-1 py-0.5 rounded transition-colors text-[11px]"
                       >
                         30 jours
                       </button>
@@ -490,7 +490,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-blue-200 cursor-pointer transition-all min-w-[150px]"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all min-w-[150px]"
             >
               <option value="all">Tous les Statuts</option>
               <option value="success">Succès uniquement</option>
@@ -500,7 +500,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-blue-200 cursor-pointer transition-all min-w-[130px]"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all min-w-[130px]"
             >
               <option value="date-desc">Plus récents</option>
               <option value="date-asc">Plus anciens</option>
@@ -510,12 +510,12 @@ export default function HistoryClient({ history }: HistoryClientProps) {
 
             <label
               htmlFor="flaky-filter-checkbox"
-              className="flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl cursor-pointer group select-none hover:bg-white hover:border-blue-200 transition-all"
+              className="flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl cursor-pointer group select-none hover:bg-white hover:border-(--qa-primary)/20 transition-all"
             >
               <input
                 id="flaky-filter-checkbox"
                 type="checkbox"
-                className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                className="w-3.5 h-3.5 rounded border-slate-300 text-(--qa-primary) focus:ring-(--qa-primary) cursor-pointer"
                 checked={isFlakyFilter}
                 onChange={(e) => setIsFlakyFilter(e.target.checked)}
               />
@@ -530,7 +530,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
               title="Réinitialiser les filtres"
               className={`p-2 rounded-xl border transition-all ${
                 isFiltered
-                  ? "bg-white text-blue-600 border-slate-200 shadow-sm hover:border-blue-300 active:scale-95 cursor-pointer"
+                  ? "bg-white text-(--qa-primary) border-slate-200 shadow-sm hover:border-(--qa-primary)/30 active:scale-95 cursor-pointer"
                   : "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
               }`}
             >
@@ -598,7 +598,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                     <td className="px-5 py-3.5 text-center">
                       <input
                         type="checkbox"
-                        className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="w-3.5 h-3.5 rounded border-slate-300 text-(--qa-primary) focus:ring-(--qa-primary) cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                         checked={selectedRuns.includes(run.id)}
                         disabled={
                           !selectedRuns.includes(run.id) &&
@@ -612,7 +612,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm ${
                             isCI
-                              ? "bg-blue-50 text-blue-600"
+                              ? "bg-(--qa-primary)/5 text-(--qa-primary)"
                               : "bg-slate-100 text-slate-600"
                           }`}
                         >
@@ -622,7 +622,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           <div className="flex items-center gap-2 flex-wrap">
                             <Link
                               href={runLink}
-                              className="font-mono text-xs sm:text-sm font-bold text-slate-800 hover:text-blue-600 transition-colors"
+                              className="font-mono text-xs sm:text-sm font-bold text-slate-800 hover:text-(--qa-primary) transition-colors"
                             >
                               {run.id}
                             </Link>
@@ -742,7 +742,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                     <td className="px-5 py-3.5 text-right">
                       <Link
                         href={runLink}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50/80 hover:bg-blue-50 text-slate-600 hover:text-blue-600 border border-slate-200/80 hover:border-blue-200 rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50/80 hover:bg-(--qa-primary)/5 text-slate-600 hover:text-(--qa-primary) border border-slate-200/80 hover:border-(--qa-primary)/20 rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95"
                       >
                         <span>{isVisualRun ? "Visuel" : "Détails"}</span>
                         <ChevronRight size={12} />
@@ -793,7 +793,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
             <button
               onClick={handleCompare}
               disabled={selectedRuns.length !== 2}
-              className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-xs font-bold transition-all shadow-sm"
+              className="px-3.5 py-1.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-xs font-bold transition-all shadow-sm"
             >
               Comparer ({selectedRuns.length}/2)
             </button>

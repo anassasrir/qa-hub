@@ -604,7 +604,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
         onClick={() => handleTestClick(test)}
         className={`w-full px-2.5 py-2 rounded-xl transition-all flex items-start justify-between cursor-pointer gap-2 group/tc ${
           isSelected
-            ? "bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-200"
+            ? "bg-(--qa-primary)/5 text-(--qa-primary) shadow-sm ring-1 ring-(--qa-primary)/20"
             : "hover:bg-slate-50 text-slate-700"
         }`}
       >
@@ -639,8 +639,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               <p
                 className={`text-xs font-semibold leading-snug break-words [overflow-wrap:anywhere] transition-colors ${
                   isSelected
-                    ? "text-blue-700 font-bold"
-                    : "text-slate-700 group-hover/tc:text-blue-600"
+                    ? "text-(--qa-primary) font-bold"
+                    : "text-slate-700 group-hover/tc:text-(--qa-primary)"
                 }`}
               >
                 {test.title.replace(/@[\w-]+/g, "").trim()}
@@ -650,7 +650,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                   e.stopPropagation();
                   handleCopyTestTitle(test.title);
                 }}
-                className="opacity-0 group-hover/title:opacity-100 transition-opacity p-0.5 hover:bg-slate-200/60 rounded text-slate-400 hover:text-blue-600 cursor-pointer shrink-0"
+                className="opacity-0 group-hover/title:opacity-100 transition-opacity p-0.5 hover:bg-slate-200/60 rounded text-slate-400 hover:text-(--qa-primary) cursor-pointer shrink-0"
                 title="Copier le nom du test"
               >
                 {copiedTestTitle === test.title ? (
@@ -678,7 +678,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 {runProjectLabel}
               </span>
               {test.project && (
-                <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200">
+                <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.2 rounded border border-(--qa-primary)/20">
                   {test.project.toLowerCase().includes("android") ? (
                     <>
                       <Smartphone size={9} className="text-emerald-600" />
@@ -696,12 +696,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                     </>
                   ) : test.project.toLowerCase().includes("safari") ? (
                     <>
-                      <Monitor size={9} className="text-blue-500" />
+                      <Monitor size={9} className="text-(--qa-primary)" />
                       <span>Safari</span>
                     </>
                   ) : (
                     <>
-                      <Monitor size={9} className="text-blue-600" />
+                      <Monitor size={9} className="text-(--qa-primary)" />
                       <span>Chrome</span>
                     </>
                   )}
@@ -727,7 +727,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 return null;
               })()}
               {isPromoted && (
-                <span className="text-[8px] font-bold uppercase text-white bg-blue-600 px-1.5 py-0.2 rounded flex items-center gap-0.5 shadow-sm">
+                <span className="text-[8px] font-bold uppercase text-white bg-(--qa-primary) px-1.5 py-0.2 rounded flex items-center gap-0.5 shadow-sm">
                   <Focus size={8} /> Actif
                 </span>
               )}
@@ -742,7 +742,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
           <ChevronRight
             size={12}
             className={`transition-transform duration-200 ${
-              isSelected ? "text-blue-600 rotate-90" : "text-slate-300 group-hover/tc:translate-x-0.5"
+              isSelected ? "text-(--qa-primary) rotate-90" : "text-slate-300 group-hover/tc:translate-x-0.5"
             }`}
           />
         </div>
@@ -762,7 +762,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <Beaker className="text-blue-600 w-6 h-6" />
+              <Beaker className="text-(--qa-primary) w-6 h-6" />
               Rapport de Test
             </h1>
           </div>
@@ -790,7 +790,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             <input
               type="text"
               placeholder="Rechercher un scénario..."
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-blue-200 outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary)/20 outline-none transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -871,7 +871,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             <select
               value={tagFilter}
               onChange={(e) => setTagFilter(e.target.value)}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-blue-200 cursor-pointer transition-all min-w-[120px]"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all min-w-[120px]"
             >
               <option value="all">Tous les Tags</option>
               {tags.map((t) => (
@@ -887,7 +887,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-blue-200 cursor-pointer transition-all"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all"
             >
               <option value="all">Toutes Catégories</option>
               <option value="functional">Fonctionnel</option>
@@ -902,7 +902,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               title="Réinitialiser les filtres"
               className={`p-2 rounded-xl border transition-all ${
                 isFiltered
-                  ? "bg-white text-blue-600 border-slate-200 shadow-sm hover:border-blue-300 active:scale-95 cursor-pointer"
+                  ? "bg-white text-(--qa-primary) border-slate-200 shadow-sm hover:border-(--qa-primary)/30 active:scale-95 cursor-pointer"
                   : "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
               }`}
             >
@@ -921,7 +921,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 <button
                   onClick={() => setCollapsedFeatures(new Set())}
                   title="Tout déplier"
-                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-blue-600 hover:bg-blue-50 transition-all border border-slate-200 shadow-sm cursor-pointer"
+                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-(--qa-primary) hover:bg-(--qa-primary)/5 transition-all border border-slate-200 shadow-sm cursor-pointer"
                 >
                   <Plus size={13} />
                 </button>
@@ -936,7 +936,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 </button>
               </div>
               <div className="flex items-center gap-2 min-w-0">
-                <Layers size={14} className="text-blue-600 shrink-0" />
+                <Layers size={14} className="text-(--qa-primary) shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-tight truncate">
                   Arborescence des Scénarios
                 </h3>
@@ -972,15 +972,15 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           toggleFeature(feature);
                         }}
                         title={isCollapsed ? "Déplier la suite" : "Replier la suite"}
-                        className="text-slate-400 group-hover:text-blue-600 hover:bg-slate-200/60 rounded p-0.5 transition-colors shrink-0 cursor-pointer"
+                        className="text-slate-400 group-hover:text-(--qa-primary) hover:bg-slate-200/60 rounded p-0.5 transition-colors shrink-0 cursor-pointer"
                       >
                         {isCollapsed ? (
                           <ChevronRight size={13} />
                         ) : (
-                          <ChevronDown size={13} className="text-blue-600" />
+                          <ChevronDown size={13} className="text-(--qa-primary)" />
                         )}
                       </span>
-                      <div className="text-blue-600 shrink-0">
+                      <div className="text-(--qa-primary) shrink-0">
                         {isCollapsed ? (
                           <Folder size={14} />
                         ) : (
@@ -988,7 +988,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         )}
                       </div>
                       <span
-                        className="text-xs font-bold text-slate-800 group-hover:text-blue-600 transition-colors truncate"
+                        className="text-xs font-bold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
                         title={feature}
                       >
                         {feature}
@@ -1061,7 +1061,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         <button
                           type="button"
                           onClick={() => handleCopyTestTitle(selectedTest.title)}
-                          className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-blue-600 transition-colors shrink-0 cursor-pointer"
+                          className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-(--qa-primary) transition-colors shrink-0 cursor-pointer"
                           title="Copier le nom du test"
                         >
                           {copiedTestTitle === selectedTest.title ? (
@@ -1076,7 +1076,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           {runProjectLabel}
                         </span>
                         {selectedTest.project && (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
                             {selectedTest.project.toLowerCase().includes("android") ? (
                               <>
                                 <Smartphone size={10} className="text-emerald-600" />
@@ -1094,12 +1094,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                               </>
                             ) : selectedTest.project.toLowerCase().includes("safari") ? (
                               <>
-                                <Monitor size={10} className="text-blue-500" />
+                                <Monitor size={10} className="text-(--qa-primary)" />
                                 <span>Safari</span>
                               </>
                             ) : (
                               <>
-                                <Monitor size={10} className="text-blue-600" />
+                                <Monitor size={10} className="text-(--qa-primary)" />
                                 <span>Chrome</span>
                               </>
                             )}
@@ -1128,7 +1128,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             );
                           }
                           return (
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
                               Fonctionnel
                             </span>
                           );
@@ -1159,7 +1159,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                       <div className="flex flex-wrap items-center gap-1.5 mt-3">
                         <Link
                           href={`/testplan?test=${encodeURIComponent(selectedTest.title.replace(/@[\w-]+/g, "").trim())}&file=${encodeURIComponent(selectedTest.file.replace("tests/", "").replace(".spec.ts", ".feature"))}`}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all border border-blue-100 text-xs font-bold shrink-0"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-primary)/5 text-(--qa-primary) hover:bg-(--qa-primary) hover:text-white transition-all border border-(--qa-primary)/10 text-xs font-bold shrink-0"
                         >
                           <BookOpen size={12} />
                           <span>Plan de Test</span>
@@ -1245,7 +1245,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                               onClick={() => setSelectedRetryIndex(idx)}
                               className={`flex-1 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 isSelected
-                                  ? "bg-white text-blue-600 shadow-sm"
+                                  ? "bg-white text-(--qa-primary) shadow-sm"
                                   : "text-slate-500 hover:text-slate-900"
                               }`}
                             >
@@ -1363,12 +1363,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                                     href={att.path}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="text-[10px] font-bold text-blue-600 hover:underline flex items-center gap-1 uppercase"
+                                    className="text-[10px] font-bold text-(--qa-primary) hover:underline flex items-center gap-1 uppercase"
                                   >
                                     Ouvrir <ExternalLink size={10} />
                                   </a>
                                 </div>
-                                <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 group-hover:border-blue-200 transition-colors">
+                                <div className="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 group-hover:border-(--qa-primary)/20 transition-colors">
                                   {isImage ? (
                                     <Image
                                       src={att.path}
@@ -1447,7 +1447,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-3xl border border-slate-100 text-center space-y-3 shadow-sm">
-              <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
+              <div className="w-14 h-14 bg-(--qa-primary)/5 text-(--qa-primary) rounded-2xl flex items-center justify-center">
                 <Beaker size={28} />
               </div>
               <div className="space-y-1 px-6">
