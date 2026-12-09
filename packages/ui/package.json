@@ -3,7 +3,18 @@
   "version": "0.1.0",
   "description": "Interface de qa-hub : pages, composants et route handlers prêts à monter dans une app Next",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anassasrir/qa-hub.git",
+    "directory": "packages/ui"
+  },
   "type": "module",
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/test"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./client": "./src/client.ts",
@@ -45,5 +56,8 @@
     "react-dom": "19.3.1",
     "typescript": "^5.6.0",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
