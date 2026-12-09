@@ -1,23 +1,11 @@
 "use client";
 
 import React, { createContext, useContext } from "react";
-import { THEME } from "../lib/utils";
 import type { PublicConfig } from "../public-config";
 
 const QaHubContext = createContext<PublicConfig | null>(null);
 
-/** Aligne les couleurs de statut des graphiques sur celles de la configuration. */
-function applyThemeColors(config: PublicConfig) {
-  const { colors } = config.branding;
-  THEME.colors.passed = colors.passed;
-  THEME.colors.failed = colors.failed;
-  THEME.colors.flaky = colors.flaky;
-  THEME.colors.skipped = colors.skipped;
-  THEME.colors.blue = colors.primary;
-}
-
 export function QaHubProvider({ config, children }: { config: PublicConfig; children: React.ReactNode }) {
-  applyThemeColors(config);
   return <QaHubContext.Provider value={config}>{children}</QaHubContext.Provider>;
 }
 

@@ -11,8 +11,8 @@ interface Props {
 export default function TestSummaryChart({ passed, failed, total }: Props) {
   // On calcule les "skipped" ou autres si nécessaire, ici on reste sur Passed/Failed
   const data = [
-    { name: "Succès", value: passed, color: "#10b981" }, // Emerald 500
-    { name: "Échecs", value: failed, color: "#ef4444" }, // Red 500
+    { name: "Succès", value: passed, color: "var(--qa-passed)" },
+    { name: "Échecs", value: failed, color: "var(--qa-failed)" },
   ];
 
   return (

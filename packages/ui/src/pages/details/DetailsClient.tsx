@@ -39,7 +39,7 @@ import {
   RunData,
   TestData,
   TestResult,
-  THEME,
+  THEME, alpha,
   TestStep,
   inferTestCategory,
   TestCategory,
@@ -231,14 +231,14 @@ function ReproductionSteps({
                 className="text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-lg flex-shrink-0 border"
                 style={{
                   backgroundColor: isFailed
-                    ? `${THEME.colors.failed}10`
+                    ? `${alpha(THEME.colors.failed, 0x10)}`
                     : containsFailure
-                      ? `${THEME.colors.flaky}10`
+                      ? `${alpha(THEME.colors.flaky, 0x10)}`
                       : "transparent",
                   borderColor: isFailed
-                    ? `${THEME.colors.failed}30`
+                    ? `${alpha(THEME.colors.failed, 0x30)}`
                     : containsFailure
-                      ? `${THEME.colors.flaky}30`
+                      ? `${alpha(THEME.colors.flaky, 0x30)}`
                       : THEME.colors.slate[100],
                   color: isFailed
                     ? THEME.colors.failed
@@ -663,7 +663,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 title="Copier le nom du test"
               >
                 {copiedTestTitle === test.title ? (
-                  <Check className="w-3 h-3 text-emerald-500 animate-in zoom-in-50 duration-150" />
+                  <Check className="w-3 h-3 text-(--qa-passed-strong) animate-in zoom-in-50 duration-150" />
                 ) : (
                   <Copy className="w-3 h-3" />
                 )}
@@ -676,8 +676,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                   className="inline-flex items-center gap-1 text-[8px] font-bold uppercase px-1.5 py-0.2 rounded border"
                   style={{
                     color: THEME.colors.flaky,
-                    backgroundColor: `${THEME.colors.flaky}15`,
-                    borderColor: `${THEME.colors.flaky}30`,
+                    backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
+                    borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
                   }}
                 >
                   {test.results.length} tentatives
@@ -690,7 +690,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.2 rounded border border-(--qa-primary)/20">
                   {test.project.toLowerCase().includes("android") ? (
                     <>
-                      <Smartphone size={9} className="text-emerald-600" />
+                      <Smartphone size={9} className="text-(--qa-passed-strong)" />
                       <span>Android</span>
                     </>
                   ) : test.project.toLowerCase().includes("iphone") ? (
@@ -700,7 +700,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                     </>
                   ) : test.project.toLowerCase().includes("firefox") ? (
                     <>
-                      <Monitor size={9} className="text-orange-600" />
+                      <Monitor size={9} className="text-(--qa-flaky-strong)" />
                       <span>Firefox</span>
                     </>
                   ) : test.project.toLowerCase().includes("safari") ? (
@@ -728,7 +728,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 }
                 if (cat === "visual") {
                   return (
-                    <span className="text-[8px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
+                    <span className="text-[8px] font-bold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1 py-0.2 rounded border border-(--qa-passed-border)">
                       Visuel
                     </span>
                   );
@@ -766,7 +766,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
       {/* Header Section */}
       <div
         ref={tableHeaderRef}
-        className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4"
+        className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4"
       >
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
@@ -1009,8 +1009,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         <span
                           style={{
                             color: THEME.colors.failed,
-                            backgroundColor: `${THEME.colors.failed}15`,
-                            borderColor: `${THEME.colors.failed}30`,
+                            backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
+                            borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                           }}
                           className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded border"
                         >
@@ -1021,8 +1021,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         <span
                           style={{
                             color: THEME.colors.flaky,
-                            backgroundColor: `${THEME.colors.flaky}15`,
-                            borderColor: `${THEME.colors.flaky}30`,
+                            backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
+                            borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
                           }}
                           className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded border"
                         >
@@ -1074,7 +1074,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           title="Copier le nom du test"
                         >
                           {copiedTestTitle === selectedTest.title ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-500 animate-in zoom-in-50 duration-150" />
+                            <Check className="w-3.5 h-3.5 text-(--qa-passed-strong) animate-in zoom-in-50 duration-150" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -1088,7 +1088,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
                             {selectedTest.project.toLowerCase().includes("android") ? (
                               <>
-                                <Smartphone size={10} className="text-emerald-600" />
+                                <Smartphone size={10} className="text-(--qa-passed-strong)" />
                                 <span>Android</span>
                               </>
                             ) : selectedTest.project.toLowerCase().includes("iphone") ? (
@@ -1098,7 +1098,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                               </>
                             ) : selectedTest.project.toLowerCase().includes("firefox") ? (
                               <>
-                                <Monitor size={10} className="text-orange-600" />
+                                <Monitor size={10} className="text-(--qa-flaky-strong)" />
                                 <span>Firefox</span>
                               </>
                             ) : selectedTest.project.toLowerCase().includes("safari") ? (
@@ -1131,7 +1131,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           }
                           if (cat === "visual") {
                             return (
-                              <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1.5 py-0.5 rounded border border-(--qa-passed-border)">
                                 Visuel
                               </span>
                             );
@@ -1224,7 +1224,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           return (
                             <Link
                               href={`/visual?id=${(runId || "").replace("CI Run - ", "").replace("CI-", "").trim()}`}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white transition-all border border-amber-200 text-xs font-bold shrink-0"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-flaky-soft) text-(--qa-flaky-strong) hover:bg-(--qa-flaky) hover:text-white transition-all border border-(--qa-flaky-border) text-xs font-bold shrink-0"
                             >
                               <Eye size={12} />
                               <span>Comparateur Visuel</span>
@@ -1235,7 +1235,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                     </div>
                     <button
                       onClick={() => setSelectedTest(null)}
-                      className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:text-red-500 transition-all flex-shrink-0 cursor-pointer"
+                      className="w-8 h-8 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:text-(--qa-failed-strong) transition-all flex-shrink-0 cursor-pointer"
                     >
                       <X size={16} />
                     </button>
@@ -1285,8 +1285,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                     <div
                       className="p-3.5 rounded-2xl flex items-start gap-2.5 border"
                       style={{
-                        backgroundColor: `${THEME.colors.flaky}10`,
-                        borderColor: `${THEME.colors.flaky}30`,
+                        backgroundColor: `${alpha(THEME.colors.flaky, 0x10)}`,
+                        borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
                       }}
                     >
                       <AlertCircle
@@ -1321,11 +1321,11 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             ? THEME.colors.passed
                             : THEME.colors.failed,
                           backgroundColor: isSuccessStatus
-                            ? `${THEME.colors.passed}10`
-                            : `${THEME.colors.failed}10`,
+                            ? `${alpha(THEME.colors.passed, 0x10)}`
+                            : `${alpha(THEME.colors.failed, 0x10)}`,
                           borderColor: isSuccessStatus
-                            ? `${THEME.colors.passed}30`
-                            : `${THEME.colors.failed}30`,
+                            ? `${alpha(THEME.colors.passed, 0x30)}`
+                            : `${alpha(THEME.colors.failed, 0x30)}`,
                         }}
                       >
                         <ListTree size={13} />
@@ -1432,8 +1432,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         className="flex items-center gap-2 px-2.5 py-1 rounded-lg border w-fit"
                         style={{
                           color: THEME.colors.failed,
-                          backgroundColor: `${THEME.colors.failed}10`,
-                          borderColor: `${THEME.colors.failed}30`,
+                          backgroundColor: `${alpha(THEME.colors.failed, 0x10)}`,
+                          borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                         }}
                       >
                         <FileCode size={13} />

@@ -306,13 +306,13 @@ describe("TestPlanClient", () => {
     render(<TestPlanClient initialTestPlan={withProject(plansWithVariedPct)} />);
 
     const zeroPctBadge = screen.getByText("0%");
-    expect(zeroPctBadge).toHaveStyle({ color: THEME.colors.failed });
+    expect(zeroPctBadge.style.color).toBe(THEME.colors.failed);
 
     const fullPctBadge = screen.getByText("100%");
-    expect(fullPctBadge).toHaveStyle({ color: THEME.colors.passed });
+    expect(fullPctBadge.style.color).toBe(THEME.colors.passed);
 
     const partialPctBadge = screen.getByText("50%");
-    expect(partialPctBadge).toHaveStyle({ color: THEME.colors.flaky });
+    expect(partialPctBadge.style.color).toBe(THEME.colors.flaky);
   });
 
   it("should reset the right details panel when switching project", () => {

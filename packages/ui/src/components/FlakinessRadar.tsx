@@ -11,7 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { THEME, TestResult } from "../lib/utils";
+import { THEME, alpha, TestResult } from "../lib/utils";
 
 interface TestCase {
   title: string;
@@ -63,11 +63,11 @@ export default function FlakinessRadar({ tests, runId }: Props) {
   const headerIconStyle =
     totalFlaky === 0
       ? {
-          backgroundColor: `${THEME.colors.passed}15`,
+          backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
           color: THEME.colors.passed,
         }
       : {
-          backgroundColor: `${THEME.colors.flaky}15`,
+          backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
           color: THEME.colors.flaky,
         };
 
@@ -133,8 +133,8 @@ export default function FlakinessRadar({ tests, runId }: Props) {
               }}
               className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition-all hover:brightness-95 cursor-pointer"
               style={{
-                backgroundColor: `${THEME.colors.flaky}12`,
-                borderColor: `${THEME.colors.flaky}30`,
+                backgroundColor: `${alpha(THEME.colors.flaky, 0x12)}`,
+                borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
                 color: THEME.colors.flaky,
               }}
             >
@@ -161,7 +161,7 @@ export default function FlakinessRadar({ tests, runId }: Props) {
           <div
             className="w-10 h-10 rounded-full flex items-center justify-center mb-2.5"
             style={{
-              backgroundColor: `${THEME.colors.failed}15`,
+              backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
               color: THEME.colors.failed,
             }}
           >
@@ -179,7 +179,7 @@ export default function FlakinessRadar({ tests, runId }: Props) {
           <div
             className="w-10 h-10 rounded-full flex items-center justify-center mb-2.5"
             style={{
-              backgroundColor: `${THEME.colors.passed}15`,
+              backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
               color: THEME.colors.passed,
             }}
           >

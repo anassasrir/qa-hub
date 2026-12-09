@@ -1,4 +1,6 @@
 import type { QaHubConfig } from "@anassasrir/qa-hub-core/config";
+import { resolveTheme, type Theme } from "@anassasrir/qa-hub-core/themes";
+import { themeCss } from "./lib/theme-tokens";
 
 /**
  * Partie de la configuration envoyée au navigateur. Elle ne contient ni secret ni nom de
@@ -10,7 +12,8 @@ export interface PublicConfig {
     logoUrl?: string;
     locale: "fr" | "en";
     dateFormat: string;
-    colors: Record<"primary" | "accent" | "passed" | "failed" | "flaky" | "skipped", string>;
+    /** Thème choisi, surcharges de couleurs comprises. */
+    theme: Theme;
   };
   environments: { id: string; label: string }[];
   projects: {
@@ -31,7 +34,7 @@ export interface PublicConfig {
   };
 }
 
-/** `#abc` → `#aabbcc` : les composants ajoutent un canal alpha en suffixe (`${couleur}15`). */
+/** `#abc` → `#aabbcc`. */
 export function expandHex(color: string): string {
   const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(color);
   return (short ? `#${short[1]}${short[1]}${short[2]}${short[2]}${short[3]}${short[3]}` : color).toLowerCase();
@@ -39,16 +42,16 @@ export function expandHex(color: string): string {
 
 export function toPublicConfig(config: QaHubConfig): PublicConfig {
   const { branding } = config;
-  const colors = Object.fromEntries(
-    Object.entries(branding.colors).map(([k, v]) => [k, expandHex(v)]),
-  ) as PublicConfig["branding"]["colors"];
+  const overrides = Object.fromEntries(
+    Object.entries(branding.colors).flatMap(([k, v]) => (v ? [[k, expandHex(v)]] : [])),
+  );
   return {
     branding: {
       name: branding.name,
       ...(branding.logoUrl ? { logoUrl: branding.logoUrl } : {}),
       locale: branding.locale,
       dateFormat: branding.dateFormat,
-      colors,
+      theme: resolveTheme(branding.theme, overrides),
     },
     environments: config.environments.map(({ id, label }) => ({ id, label })),
     projects: config.projects
@@ -74,8 +77,5 @@ export function toPublicConfig(config: QaHubConfig): PublicConfig {
 
 /** Variables CSS du thème, injectées par la mise en page. */
 export function brandingCss(config: PublicConfig): string {
-  const vars = Object.entries(config.branding.colors)
-    .map(([k, v]) => `--qa-${k}:${v};`)
-    .join("");
-  return `:root{${vars}}`;
+  return themeCss(config.branding.theme);
 }

@@ -17,7 +17,7 @@ import {
   ExternalLink,
   RotateCcw,
 } from "lucide-react";
-import { RunData, THEME, setStoredProject } from "../../lib/utils";
+import { RunData, THEME, alpha, setStoredProject } from "../../lib/utils";
 import ProjectSelector from "../../components/ProjectSelector";
 
 interface CompareClientProps {
@@ -405,26 +405,26 @@ export default function CompareClient({ history }: CompareClientProps) {
     let style = {};
     if (type === "success") {
       style = {
-        backgroundColor: `${THEME.colors.passed}15`,
-        borderColor: `${THEME.colors.passed}30`,
+        backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+        borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
         color: THEME.colors.passed,
       };
     } else if (type === "danger") {
       style = {
-        backgroundColor: `${THEME.colors.failed}15`,
-        borderColor: `${THEME.colors.failed}30`,
+        backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
+        borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
         color: THEME.colors.failed,
       };
     } else if (type === "flaky") {
       style = {
-        backgroundColor: `${THEME.colors.flaky}15`,
-        borderColor: `${THEME.colors.flaky}30`,
+        backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
+        borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
         color: THEME.colors.flaky,
       };
     } else {
       style = {
-        backgroundColor: `${THEME.colors.skipped}15`,
-        borderColor: `${THEME.colors.skipped}30`,
+        backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
+        borderColor: `${alpha(THEME.colors.skipped, 0x30)}`,
         color: THEME.colors.skipped,
       };
     }
@@ -443,7 +443,7 @@ export default function CompareClient({ history }: CompareClientProps) {
   return (
     <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto min-h-screen">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3 whitespace-nowrap">
@@ -659,7 +659,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               {/* Régressions */}
               <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
-                  style={{ backgroundColor: `${THEME.colors.failed}08` }}
+                  style={{ backgroundColor: `${alpha(THEME.colors.failed, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
@@ -673,8 +673,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                   </div>
                   <span
                     style={{
-                      backgroundColor: `${THEME.colors.failed}15`,
-                      borderColor: `${THEME.colors.failed}30`,
+                      backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
+                      borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                       color: THEME.colors.failed,
                     }}
                     className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border"
@@ -689,10 +689,10 @@ export default function CompareClient({ history }: CompareClientProps) {
                         <div
                           key={index}
                           style={{
-                            backgroundColor: `${THEME.colors.failed}04`,
-                            borderColor: `${THEME.colors.failed}15`,
+                            backgroundColor: `${alpha(THEME.colors.failed, 0x04)}`,
+                            borderColor: `${alpha(THEME.colors.failed, 0x15)}`,
                           }}
-                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-rose-300 transition-colors"
+                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-failed-border) transition-colors"
                         >
                           <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
                             {reg.suite}
@@ -712,7 +712,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                     <div className="flex flex-col items-center justify-center text-center h-full py-10 gap-2.5">
                       <div
                         style={{
-                          backgroundColor: `${THEME.colors.passed}15`,
+                          backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
                           color: THEME.colors.passed,
                         }}
                         className="w-10 h-10 rounded-full flex items-center justify-center"
@@ -730,7 +730,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               {/* Améliorations */}
               <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
-                  style={{ backgroundColor: `${THEME.colors.passed}08` }}
+                  style={{ backgroundColor: `${alpha(THEME.colors.passed, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
@@ -744,8 +744,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                   </div>
                   <span
                     style={{
-                      backgroundColor: `${THEME.colors.passed}15`,
-                      borderColor: `${THEME.colors.passed}30`,
+                      backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+                      borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
                       color: THEME.colors.passed,
                     }}
                     className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border"
@@ -760,10 +760,10 @@ export default function CompareClient({ history }: CompareClientProps) {
                         <div
                           key={index}
                           style={{
-                            backgroundColor: `${THEME.colors.passed}04`,
-                            borderColor: `${THEME.colors.passed}15`,
+                            backgroundColor: `${alpha(THEME.colors.passed, 0x04)}`,
+                            borderColor: `${alpha(THEME.colors.passed, 0x15)}`,
                           }}
-                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-emerald-300 transition-colors"
+                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-passed-border) transition-colors"
                         >
                           <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
                             {imp.suite}
@@ -788,7 +788,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               {/* Nouveaux Tests */}
               <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
-                  style={{ backgroundColor: `${THEME.colors.blue}08` }}
+                  style={{ backgroundColor: `${alpha(THEME.colors.blue, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
@@ -808,8 +808,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                         <div
                           key={index}
                           style={{
-                            backgroundColor: `${THEME.colors.blue}04`,
-                            borderColor: `${THEME.colors.blue}15`,
+                            backgroundColor: `${alpha(THEME.colors.blue, 0x04)}`,
+                            borderColor: `${alpha(THEME.colors.blue, 0x15)}`,
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-primary)/30 transition-colors"
                         >
@@ -823,16 +823,16 @@ export default function CompareClient({ history }: CompareClientProps) {
                             style={{
                               backgroundColor:
                                 add.status === "passed"
-                                  ? `${THEME.colors.passed}15`
-                                  : `${THEME.colors.failed}15`,
+                                  ? `${alpha(THEME.colors.passed, 0x15)}`
+                                  : `${alpha(THEME.colors.failed, 0x15)}`,
                               color:
                                 add.status === "passed"
                                   ? THEME.colors.passed
                                   : THEME.colors.failed,
                               borderColor:
                                 add.status === "passed"
-                                  ? `${THEME.colors.passed}30`
-                                  : `${THEME.colors.failed}30`,
+                                  ? `${alpha(THEME.colors.passed, 0x30)}`
+                                  : `${alpha(THEME.colors.failed, 0x30)}`,
                             }}
                             className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
                           >
@@ -855,7 +855,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               {/* Tests Retirés */}
               <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col min-h-[300px]">
                 <div
-                  style={{ backgroundColor: `${THEME.colors.skipped}08` }}
+                  style={{ backgroundColor: `${alpha(THEME.colors.skipped, 0x08)}` }}
                   className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
@@ -875,8 +875,8 @@ export default function CompareClient({ history }: CompareClientProps) {
                         <div
                           key={index}
                           style={{
-                            backgroundColor: `${THEME.colors.skipped}04`,
-                            borderColor: `${THEME.colors.skipped}15`,
+                            backgroundColor: `${alpha(THEME.colors.skipped, 0x04)}`,
+                            borderColor: `${alpha(THEME.colors.skipped, 0x15)}`,
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-slate-300 transition-colors"
                         >
@@ -890,16 +890,16 @@ export default function CompareClient({ history }: CompareClientProps) {
                             style={{
                               backgroundColor:
                                 rem.status === "passed"
-                                  ? `${THEME.colors.passed}15`
-                                  : `${THEME.colors.failed}15`,
+                                  ? `${alpha(THEME.colors.passed, 0x15)}`
+                                  : `${alpha(THEME.colors.failed, 0x15)}`,
                               color:
                                 rem.status === "passed"
                                   ? THEME.colors.passed
                                   : THEME.colors.failed,
                               borderColor:
                                 rem.status === "passed"
-                                  ? `${THEME.colors.passed}30`
-                                  : `${THEME.colors.failed}30`,
+                                  ? `${alpha(THEME.colors.passed, 0x30)}`
+                                  : `${alpha(THEME.colors.failed, 0x30)}`,
                             }}
                             className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
                           >

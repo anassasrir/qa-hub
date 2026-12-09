@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
-import { THEME } from "../lib/utils";
+import { THEME, alpha } from "../lib/utils";
 
 interface Stats {
   total: number;
@@ -116,11 +116,11 @@ export default function TestResultPieChart({
   const headerIconStyle =
     stats.unexpected === 0
       ? {
-          backgroundColor: `${COLORS.passed}15`,
+          backgroundColor: alpha(COLORS.passed, 0x15),
           color: COLORS.passed,
         }
       : {
-          backgroundColor: `${COLORS.failed}15`,
+          backgroundColor: alpha(COLORS.failed, 0x15),
           color: COLORS.failed,
         };
 

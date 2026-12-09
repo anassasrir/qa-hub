@@ -28,7 +28,7 @@ import {
 import {
   TestSuite,
   TestCase,
-  THEME,
+  THEME, alpha,
   RunData,
   consolidateTestSuites,
 } from "../../lib/utils";
@@ -291,7 +291,7 @@ function TestPlanInternal({
   return (
     <div className="space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto font-sans text-slate-900">
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-[#f6f8fa]/80 backdrop-blur-md z-40 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-6 sticky top-0 bg-(--qa-bg)/80 backdrop-blur-md z-40 gap-4">
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
@@ -593,8 +593,8 @@ function TestPlanInternal({
                                   <div
                                     style={{
                                       color: THEME.colors.passed,
-                                      backgroundColor: `${THEME.colors.passed}15`,
-                                      borderColor: `${THEME.colors.passed}35`,
+                                      backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+                                      borderColor: `${alpha(THEME.colors.passed, 0x35)}`,
                                     }}
                                     className="w-3.5 h-3.5 rounded flex items-center justify-center border shadow-2xs"
                                   >
@@ -604,8 +604,8 @@ function TestPlanInternal({
                                   <div
                                     style={{
                                       color: THEME.colors.skipped,
-                                      backgroundColor: `${THEME.colors.skipped}15`,
-                                      borderColor: `${THEME.colors.skipped}30`,
+                                      backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
+                                      borderColor: `${alpha(THEME.colors.skipped, 0x30)}`,
                                     }}
                                     className="w-3.5 h-3.5 rounded flex items-center justify-center border"
                                   >
@@ -704,8 +704,8 @@ function TestPlanInternal({
                       <div
                         style={{
                           color: THEME.colors.passed,
-                          backgroundColor: `${THEME.colors.passed}15`,
-                          borderColor: `${THEME.colors.passed}35`,
+                          backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+                          borderColor: `${alpha(THEME.colors.passed, 0x35)}`,
                         }}
                         className="w-5 h-5 rounded-md flex items-center justify-center shadow-sm border shrink-0"
                       >
@@ -715,8 +715,8 @@ function TestPlanInternal({
                       <div
                         style={{
                           color: THEME.colors.skipped,
-                          backgroundColor: `${THEME.colors.skipped}15`,
-                          borderColor: `${THEME.colors.skipped}30`,
+                          backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
+                          borderColor: `${alpha(THEME.colors.skipped, 0x30)}`,
                         }}
                         className="w-5 h-5 rounded-md flex items-center justify-center border shrink-0"
                       >
@@ -780,8 +780,8 @@ function TestPlanInternal({
                       <span
                         style={{
                           color: THEME.colors.passed,
-                          backgroundColor: `${THEME.colors.passed}15`,
-                          borderColor: `${THEME.colors.passed}35`,
+                          backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
+                          borderColor: `${alpha(THEME.colors.passed, 0x35)}`,
                         }}
                         className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border"
                       >
@@ -791,8 +791,8 @@ function TestPlanInternal({
                       <span
                         style={{
                           color: THEME.colors.skipped,
-                          backgroundColor: `${THEME.colors.skipped}15`,
-                          borderColor: `${THEME.colors.skipped}35`,
+                          backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
+                          borderColor: `${alpha(THEME.colors.skipped, 0x35)}`,
                         }}
                         className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border"
                       >
@@ -819,7 +819,7 @@ function TestPlanInternal({
 
                 <button
                   onClick={() => setSelectedTestCase(null)}
-                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-50 text-slate-400 hover:text-red-500 transition-all cursor-pointer shrink-0"
+                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-50 text-slate-400 hover:text-(--qa-failed-strong) transition-all cursor-pointer shrink-0"
                 >
                   <X size={14} />
                 </button>
