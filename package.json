@@ -11,6 +11,7 @@
     "test:install": "pnpm --filter @qa-hub/playwright-tests exec playwright install chromium firefox webkit",
     "test:install:all": "pnpm --filter @qa-hub/playwright-tests exec playwright install --with-deps",
     "test:dashboard": "pnpm --filter @qa-hub/qa-dashboard test",
+    "test:core": "pnpm --filter @anassasrir/qa-hub-core test",
     "dashboard:dev": "pnpm --filter @qa-hub/qa-dashboard dev",
     "dashboard:build": "pnpm --filter @qa-hub/qa-dashboard build",
     "dashboard:start": "pnpm --filter @qa-hub/qa-dashboard start",
