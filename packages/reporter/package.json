@@ -1,6 +1,6 @@
 {
   "name": "@anassasrir/qa-hub-reporter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Envoie les résultats de test et de qualité d'une CI vers une instance qa-hub, sans jamais faire échouer le pipeline",
   "license": "MIT",
   "repository": {
