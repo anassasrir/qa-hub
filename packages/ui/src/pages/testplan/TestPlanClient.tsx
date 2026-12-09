@@ -874,7 +874,7 @@ function TestPlanInternal({
                     ? "Explorez nos plans de test"
                     : "Sélectionnez un test"}
                 </h3>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-slate-500 max-w-md mx-auto text-xs leading-relaxed">
                   {currentProject === "all"
                     ? "Choisissez un projet dans le menu ci-dessus pour visualiser l'ensemble des fonctionnalités couvertes."
                     : "Cliquez sur un test dans l'arborescence à gauche pour afficher le détail de ses étapes d'exécution."}

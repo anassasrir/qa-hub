@@ -1360,7 +1360,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 <h3 className="text-sm font-bold text-slate-900 leading-tight">
                   Sélectionnez un scénario
                 </h3>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-slate-500 max-w-md mx-auto text-xs leading-relaxed">
                   Cliquez sur un test dans l&apos;arborescence à gauche pour afficher le détail de son exécution, ses étapes et ses traces.
                 </p>
               </div>

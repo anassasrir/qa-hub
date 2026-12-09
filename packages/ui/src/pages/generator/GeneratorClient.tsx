@@ -1126,7 +1126,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 <h3 className="text-sm font-bold text-slate-900 leading-tight">
                   Lancer la session Google Gem
                 </h3>
-                <p className="text-xs text-slate-500 truncate">
+                <p className="text-xs text-slate-500 font-medium leading-relaxed">
                   Par mesure de sécurité, Google interdit l&apos;incrustation
                   directe de son application `gemini.google.com` (blocage des
                   navigateurs via l&apos;en-tête `X-Frame-Options`).
