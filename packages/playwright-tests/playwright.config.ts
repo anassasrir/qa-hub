@@ -49,7 +49,8 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: `${baseArtifactDir}/playwright-report`, open: 'never' }],
     ['json', { outputFile: `${baseArtifactDir}/test-results/results.json` }],
-    ['json', { outputFile: '../../apps/qa-dashboard/data/latest-results.json' }],
+    // Rapport lu par @anassasrir/qa-hub-reporter (chemin par défaut).
+    ['json', { outputFile: 'test-results/playwright.json' }],
   ],
   use: {
     baseURL: targetEnv.baseUrl,

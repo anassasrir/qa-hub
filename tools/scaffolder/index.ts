@@ -201,15 +201,8 @@ PROJECT_ID=${id} TARGET_ENV=dev pnpm test
     console.log(`  ✅ Créé : ${path.relative(ROOT_DIR, docPath)}`);
   }
 
-  // 6. Update Registry in qa-dashboard
-  const syncPath = path.join(ROOT_DIR, 'tools/sync-projects.ts');
-  if (fs.existsSync(syncPath)) {
-    try {
-      import('../sync-projects.js').then((m) => m.syncProjects?.());
-    } catch {
-      // Fallback
-    }
-  }
+  // 6. Le projet s'affiche dans qa-hub une fois déclaré dans `qa-hub.config.ts` de l'instance.
+  console.log(`  ℹ️  Déclarez '${id}' dans projects[] du qa-hub.config.ts de votre instance.`);
 
   console.log(`\n🎉 Projet '${id}' initialisé avec succès en mode Playwright BDD !`);
 }
