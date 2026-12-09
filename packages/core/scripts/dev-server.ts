@@ -5,7 +5,9 @@
  * - Config de démonstration : projet `demo`, secret `dev-secret`.
  * - Tracker GitHub sur `QA_HUB_DEMO_REPO` (par défaut `acme/demo`, qui n'existe pas) ; `GITHUB_TOKEN`
  *   facultatif en lecture d'un dépôt public. `QA_HUB_DEMO_AUTO_ISSUES=1` active la création d'issues
- *   sur échec (jeton requis : elle crée de vraies issues).
+ *   sur échec (jeton requis : elle crée de vraies issues) ; essayer avec
+ *   `scripts/fixtures/run-echec.json`, dont le test en échec n'a pas de tag `@bug:` (un test déjà
+ *   lié à un bug ouvert ne reçoit pas de nouvelle issue).
  * - Pièces jointes écrites dans `.attachments-dev/`.
  *
  * Routes :
