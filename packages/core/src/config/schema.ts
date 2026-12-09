@@ -121,7 +121,8 @@ export const featuresSchema = z.object({
   details: z.boolean().default(true),
   compare: z.boolean().default(true),
   quality: z.boolean().default(true),
-  visual: z.boolean().default(true),
+  /** Régression visuelle : pas encore de source de données (phase 2), désactivée par défaut. */
+  visual: z.boolean().default(false),
   testplan: z.boolean().default(true),
   bugs: z.boolean().default(true),
   /** Générateur Gherkin assisté par IA : nécessite une clé d'API. */
