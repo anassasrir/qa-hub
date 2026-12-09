@@ -11,7 +11,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "schema:generate": "tsx scripts/generate-json-schema.ts"
+    "schema:generate": "tsx scripts/generate-json-schema.ts",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
