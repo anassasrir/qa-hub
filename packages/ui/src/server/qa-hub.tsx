@@ -7,6 +7,7 @@ import { createIngestHandlers, type AttachmentStore } from "@anassasrir/qa-hub-c
 import { createTrackerSyncHandler } from "@anassasrir/qa-hub-core/trackers";
 import { QaHubProvider } from "../client/QaHubProvider";
 import Sidebar from "../components/Sidebar";
+import BugsClient from "../pages/bugs/BugsClient";
 import CompareClient from "../pages/compare/CompareClient";
 import DashboardClient from "../pages/dashboard/DashboardClient";
 import DetailsClient from "../pages/details/DetailsClient";
@@ -74,7 +75,7 @@ export function createQaHub(options: QaHubOptions) {
 
   async function loaders() {
     const { repos } = await context();
-    return createDataLoaders({ repos, config, basePath });
+    return createDataLoaders({ repos, config, basePath, env });
   }
 
   const ensureFeature = (feature: keyof QaHubConfig["features"]) => {
@@ -185,6 +186,17 @@ export function createQaHub(options: QaHubOptions) {
     );
   }
 
+  async function Bugs({ searchParams }: PageProps) {
+    ensureFeature("bugs");
+    const sp = await searchParams;
+    const views = await (await loaders()).bugs({ project: first(sp.project) });
+    return (
+      <Suspense fallback={<Loading label="Chargement des bugs…" />}>
+        <BugsClient views={views} />
+      </Suspense>
+    );
+  }
+
   async function Generator() {
     ensureFeature("generator");
     return (
@@ -233,7 +245,7 @@ export function createQaHub(options: QaHubOptions) {
     publicConfig,
     metadata,
     Layout,
-    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Generator },
+    pages: { Home, Dashboard, History, Compare, Details, Quality, TestPlan, Bugs, Generator },
     routes: {
       ingestRuns: async (request: Request) => (await ingestHandlers()).runs(request),
       ingestQuality: async (request: Request) => (await ingestHandlers()).quality(request),
