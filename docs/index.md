@@ -10,7 +10,7 @@ Dans les organisations et cabinets de conseil, l'automatisation de tests souffre
 - Une **isolation stricte par projet JSON**.
 - Un **dashboard d'observabilité qualité multi-tenant / marque blanche**.
 - Une **couche Playwright basée sur les standards d'architecture POM/COM**.
-- Un **workflow assisté par IA avec 9 agents spécialisés**.
+- Des **agents QA** partagés, maintenus dans un dépôt dédié.
 
 ---
 
@@ -34,14 +34,6 @@ Dans les organisations et cabinets de conseil, l'automatisation de tests souffre
 |    ├── Core (BasePage, BaseComponent, Logger, Assertions enrichies)      |
 |    ├── Multi-Environment Loader (local, dev, staging, prod)              |
 |    └── Tests & Page Objects segmentés par projet                         |
-+--------------------------------------------------------------------------+
-|  .agents/ (Système Agentique IA)                                         |
-|    ├── @qa-scaffolder (Initialisation instantanée de nouveaux projets)   |
-|    ├── @qa-devops     (Génération des pipelines CI multi-plateformes)    |
-|    ├── @qa-tester     (Génération des tests selon les specs)             |
-|    ├── @qa-healer     (Auto-réparation des erreurs TypeScript et DOM)    |
-|    ├── @qa-validator  (Gatekeeper technique et respect des règles)       |
-|    └── @qa-publisher  (Commit conventionnel atomique et PR templates)    |
 +--------------------------------------------------------------------------+
 ```
 

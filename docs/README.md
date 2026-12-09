@@ -25,11 +25,8 @@ Bienvenue dans la documentation officielle du framework **QA-Hub**.
 * [10 - Fixtures et Mocks Réseau](./playwright-architecture/fixtures-and-mocking.md)
 * [17 - BDD Gherkin vs Playwright Natif : Analyse & Recommandations](./playwright-architecture/bdd-vs-native.md)
 
-### 5. Écosystème Multi-Agents IA
-* [11 - Master Workflow d'Orchestration](./agents-and-skills/master-workflow.md)
-* [12 - Agent @qa-scaffolder (Génération d'Infrastructure)](./agents-and-skills/qa-scaffolder.md)
-* [13 - Agent @qa-devops (CI/CD Multi-Plateforme)](./agents-and-skills/qa-devops.md)
-* [14 - Agents de Développement (@qa-tester, @qa-validator, @qa-healer)](./agents-and-skills/development-agents.md)
+### 5. Agents QA
+Les agents et leur documentation sont maintenus dans un dépôt dédié, partagé entre les projets.
 
 ### 6. DevOps & Gouvernance
 * [15 - Intégration CI/CD (Templates universels)](./devops-ci-cd/index.md)
