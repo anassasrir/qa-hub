@@ -1,0 +1,135 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { defineConfig, type QaHubConfigInput } from "@anassasrir/qa-hub-core/config";
+import { schema, type QaHubDb } from "@anassasrir/qa-hub-core/db";
+import { MIGRATIONS_FOLDER } from "@anassasrir/qa-hub-core/migrations";
+import { createMemoryAttachmentStore } from "@anassasrir/qa-hub-core/ingest";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import type React from "react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { RunData } from "../lib/utils";
+import { createQaHub } from "./qa-hub";
+
+const fixture = JSON.parse(
+  readFileSync(path.resolve(import.meta.dirname, "../../../core/scripts/fixtures/run.json"), "utf8"),
+) as Record<string, unknown>;
+
+const baseConfig: QaHubConfigInput = {
+  branding: { name: "Recette Acme", colors: { primary: "#0a0" } },
+  environments: [{ id: "local", label: "Local" }],
+  projects: [
+    { slug: "demo", label: "Démo", defaultEnvironment: "local" },
+    { slug: "autre", label: "Autre" },
+  ],
+};
+
+let client: PGlite;
+let db: QaHubDb;
+
+beforeEach(async () => {
+  client = new PGlite();
+  const pg = drizzle({ client, schema });
+  await migrate(pg, { migrationsFolder: MIGRATIONS_FOLDER });
+  db = pg as unknown as QaHubDb;
+});
+afterEach(() => client.close());
+
+function setup(overrides: QaHubConfigInput = {}) {
+  const attachments = createMemoryAttachmentStore();
+  const qaHub = createQaHub({
+    config: defineConfig({ ...baseConfig, ...overrides }),
+    db: () => db,
+    attachments,
+    env: { QA_HUB_INGEST_SECRET_DEMO: "s3cret" },
+  });
+  return { qaHub, attachments };
+}
+
+const post = (body: unknown, token = "s3cret") =>
+  new Request("http://localhost/api/ingest/runs", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+
+const page = (params: Record<string, string> = {}) => ({ searchParams: Promise.resolve(params) });
+
+/** Props passées au composant client rendu par une page serveur (sous son `<Suspense>`). */
+async function clientProps<T>(element: Promise<React.ReactElement>): Promise<T> {
+  const suspense = (await element) as React.ReactElement<{ children: React.ReactElement<T> }>;
+  return suspense.props.children.props;
+}
+
+describe("createQaHub", () => {
+  it("ingère un run puis l'affiche dans les pages, tentatives et pièces jointes comprises", async () => {
+    const { qaHub } = setup();
+    const res = await qaHub.routes.ingestRuns(post({ ...fixture, schemaVersion: 1 }));
+    expect(res.status).toBe(201);
+
+    const { history } = await clientProps<{ history: RunData[] }>(qaHub.pages.Dashboard(page()));
+    expect(history).toHaveLength(1);
+    const [run] = history;
+    expect(run).toMatchObject({ project: "demo", branch: "main", commitSha: "abc1234" });
+    expect(run!.stats.total).toBe(run!.tests.length);
+    // Sans détail demandé, les tentatives ne sont pas chargées.
+    expect(run!.tests.every((t) => t.results.length === 0)).toBe(true);
+
+    const { allRuns } = await clientProps<{ allRuns: RunData[] }>(qaHub.pages.Details(page({ project: "demo" })));
+    const failing = allRuns[0]!.tests.find((t) => t.title === "Panier › ajoute un article")!;
+    expect(failing.status).toBe("failed");
+    expect(failing.results.map((r) => r.status)).toEqual(["failed", "failed"]);
+    expect(failing.results[0]!.error?.message).toBe("Expected: 1\nReceived: 0");
+    expect(failing.results[0]!.steps?.map((s) => s.title)).toEqual(["ouvrir la page", "cliquer sur Ajouter"]);
+
+    const attachment = failing.results[0]!.attachments[0]!;
+    expect(attachment.path).toMatch(/^\/api\/attachments\/demo\//);
+    const key = attachment.path.replace("/api/attachments/", "").split("/");
+    const file = await qaHub.routes.getAttachment(new Request("http://localhost"), {
+      params: Promise.resolve({ key }),
+    });
+    expect(file.status).toBe(200);
+    expect(file.headers.get("content-type")).toBe("image/png");
+    expect(file.headers.get("content-security-policy")).toBe("sandbox");
+    expect(await file.text()).toBe("capture-de-demo");
+  });
+
+  it("filtre par projet et ignore un projet inconnu", async () => {
+    const { qaHub } = setup();
+    await qaHub.routes.ingestRuns(post({ ...fixture, schemaVersion: 1 }));
+    const demo = await clientProps<{ history: RunData[] }>(qaHub.pages.History(page({ project: "demo" })));
+    const other = await clientProps<{ history: RunData[] }>(qaHub.pages.History(page({ project: "autre" })));
+    const unknown = await clientProps<{ history: RunData[] }>(qaHub.pages.Compare(page({ project: "inconnu" })));
+    expect([demo.history.length, other.history.length, unknown.history.length]).toEqual([1, 0, 0]);
+
+    const missing = await clientProps<{ allRuns: RunData[] }>(qaHub.pages.Details(page({ id: "999" })));
+    expect(missing.allRuns).toEqual([]);
+  });
+
+  it("refuse l'ingestion avec un mauvais secret", async () => {
+    const { qaHub } = setup();
+    expect((await qaHub.routes.ingestRuns(post({ ...fixture, schemaVersion: 1 }, "faux"))).status).toBe(401);
+  });
+
+  it("répond 404 pour une page désactivée ou une pièce jointe inconnue", async () => {
+    const { qaHub } = setup({ features: { compare: false } });
+    await expect(qaHub.pages.Compare(page())).rejects.toThrow();
+    const res = await qaHub.routes.getAttachment(new Request("http://localhost"), {
+      params: Promise.resolve({ key: ["demo", "absente"] }),
+    });
+    expect(res.status).toBe(404);
+  });
+
+  it("expose une configuration publique sans secret et le thème de la marque", () => {
+    const { qaHub } = setup({
+      tracker: { type: "github", repo: "acme/demo", tokenEnv: "GH_TOKEN" },
+    });
+    expect(qaHub.metadata.title).toBe("Recette Acme");
+    expect(qaHub.publicConfig.branding.colors.primary).toBe("#00aa00");
+    expect(qaHub.publicConfig.projects.map((p) => p.slug)).toEqual(["demo", "autre"]);
+    const serialized = JSON.stringify(qaHub.publicConfig);
+    expect(serialized).not.toMatch(/GH_TOKEN|tracker|ingest|secret/i);
+  });
+});

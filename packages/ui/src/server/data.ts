@@ -1,0 +1,84 @@
+import type { QaHubConfig } from "@anassasrir/qa-hub-core/config";
+import type { QaHubRepositories, RunRow } from "@anassasrir/qa-hub-core/db";
+import type { RunData } from "../lib/utils";
+import { toRunData } from "./view-models";
+
+export interface DataLoaderOptions {
+  repos: QaHubRepositories;
+  config: QaHubConfig;
+  /** Préfixe des URL de l'instance (pièces jointes), sans « / » final. */
+  basePath?: string;
+}
+
+export interface RecentRunsQuery {
+  /** Slug d'un projet ; absent : tous les projets actifs de la configuration. */
+  project?: string | null;
+  environment?: string | null;
+  /** Runs par projet ; par défaut `thresholds.trendRuns`. */
+  limit?: number;
+}
+
+/** Lecture des données des pages, à partir des repositories. */
+export function createDataLoaders({ repos, config, basePath = "" }: DataLoaderOptions) {
+  const activeSlugs = () => config.projects.filter((p) => !p.archived).map((p) => p.slug);
+
+  /** Ne garde que les projets connus de la configuration. */
+  const projectsFor = (project?: string | null) => {
+    const slugs = activeSlugs();
+    if (!project || project === "all") return slugs;
+    return slugs.includes(project) ? [project] : [];
+  };
+
+  async function latestRuns(query: RecentRunsQuery): Promise<RunRow[]> {
+    const limit = query.limit ?? config.thresholds.trendRuns;
+    const pages = await Promise.all(
+      projectsFor(query.project).map((projectSlug) =>
+        repos.runs.list({ projectSlug, limit, ...(query.environment ? { environment: query.environment } : {}) }),
+      ),
+    );
+    return pages
+      .flatMap((p) => p.items)
+      .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime() || b.id - a.id);
+  }
+
+  async function withResults(runs: readonly RunRow[]): Promise<RunData[]> {
+    if (!runs.length) return [];
+    const results = await repos.runs.results(runs.map((r) => r.id));
+    const byRun = new Map<number, typeof results>();
+    for (const r of results) {
+      const list = byRun.get(r.runId);
+      if (list) list.push(r);
+      else byRun.set(r.runId, [r]);
+    }
+    return runs.map((run) => toRunData(run, byRun.get(run.id) ?? [], undefined, basePath));
+  }
+
+  return {
+    /**
+     * Derniers runs de chaque projet (ou d'un seul), avec leurs résultats mais sans tentatives,
+     * du plus récent au plus ancien.
+     */
+    async recentRuns(query: RecentRunsQuery = {}): Promise<RunData[]> {
+      return withResults(await latestRuns(query));
+    },
+
+    /**
+     * Un run complet, tentatives, étapes et pièces jointes comprises. Sans identifiant : le
+     * dernier run du projet. `null` si le run n'existe pas ou n'appartient pas à un projet actif.
+     */
+    async runDetails(query: { runId?: string | null; project?: string | null }): Promise<RunData | null> {
+      let runId = query.runId && /^\d+$/.test(query.runId) ? Number(query.runId) : null;
+      if (runId === null) {
+        const [latest] = await latestRuns({ project: query.project ?? null, limit: 1 });
+        if (!latest) return null;
+        runId = latest.id;
+      }
+      const found = await repos.runs.get(runId);
+      if (!found || !activeSlugs().includes(found.run.projectSlug)) return null;
+      const attempts = await repos.runs.attempts(found.results.map((r) => r.id));
+      return toRunData(found.run, found.results, attempts, basePath);
+    },
+  };
+}
+
+export type DataLoaders = ReturnType<typeof createDataLoaders>;
