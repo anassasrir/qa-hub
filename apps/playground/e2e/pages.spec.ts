@@ -29,7 +29,7 @@ test.describe("tableau de bord", () => {
   test("montre l'état de chaque projet puis le détail d'un projet", async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto("/dashboard?env=all");
-    await expect(page.getByRole("heading", { name: "Tableau de Bord" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
     await expect(page.getByText("Site vitrine").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Boutique", exact: true }).click();
@@ -45,7 +45,7 @@ test.describe("détail d'un run", () => {
   test("affiche l'erreur, les étapes et la capture d'un test en échec", async ({ page, request }) => {
     const errors = trackErrors(page);
     await page.goto("/details?project=demo");
-    await expect(page.getByText("Rapport de Test")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Rapport de test" })).toBeVisible();
     await page.getByText("Panier › applique un code promo").first().click();
     await expect(page.getByText(/Expected: "45,00 €"/).first()).toBeVisible();
     await expect(page.getByText("remplir le formulaire").first()).toBeVisible();
@@ -67,7 +67,7 @@ test.describe("historique et comparaison", () => {
     await expect(page.getByText("21 exécutions enregistrées")).toBeVisible();
 
     await page.goto("/compare?project=demo");
-    await expect(page.getByRole("heading", { name: "Comparaison des Runs" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Comparaison des runs" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 });
@@ -76,7 +76,7 @@ test.describe("plan de test, bugs et qualité", () => {
   test("le plan de test liste les cas exécutés par la CI", async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto("/testplan?project=demo");
-    await expect(page.getByText("Plan de Test").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Plan de test" })).toBeVisible();
     await page.getByRole("button", { name: "Tout déplier" }).click();
     await expect(page.getByText("Paiement › carte acceptée").first()).toBeVisible();
     expect(errors).toEqual([]);
@@ -150,7 +150,7 @@ test.describe("design system", () => {
 
   test("le tableau de bord utilise la palette du thème classique", async ({ page }) => {
     await page.goto("/dashboard?project=demo");
-    await expect(page.getByRole("heading", { name: "Tableau de Bord" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
     const passed = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--qa-passed").trim());
     expect(passed).toBe("#76b09a");
   });
