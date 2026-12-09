@@ -53,6 +53,21 @@ describe("issueRepository", () => {
     expect(row?.issue).toMatchObject({ statusCategory: "done", rawStatus: "closed", title: "Bug 12" });
   });
 
+  it("ensure crée les tickets manquants sans toucher aux existants", async () => {
+    const synced = await issues.upsert([bug("12", { statusCategory: "done", title: "Synchronisé" })]);
+    const ref = (id: string) => ({ trackerType: "github" as const, externalId: id, projectSlug: "shop", url: `u/${id}` });
+    const ids = await issues.ensure([ref("12"), ref("99"), ref("99")]);
+
+    expect(ids.get(issueKey("github", "12"))).toBe(synced.get(issueKey("github", "12")));
+    const rows = await issues.list();
+    expect(rows.map((r) => [r.issue.externalId, r.issue.statusCategory, r.issue.title])).toEqual(
+      expect.arrayContaining([
+        ["12", "done", "Synchronisé"],
+        ["99", "todo", null],
+      ]),
+    );
+  });
+
   it("garde les tickets de trackers différents séparés", async () => {
     const ids = await issues.upsert([bug("12"), bug("12", { trackerType: "jira", url: "https://jira.example.com/browse/12" })]);
     expect(ids.size).toBe(2);

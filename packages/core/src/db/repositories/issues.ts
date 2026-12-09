@@ -82,6 +82,34 @@ export function issueRepository(db: QaHubDb) {
       return ids;
     },
 
+    /**
+     * Garantit l'existence de tickets connus seulement par une référence (tag d'un test) :
+     * crée ceux qui manquent, sans toucher aux tickets existants (statut, titre restent ceux de
+     * la dernière synchronisation du tracker). Renvoie leur id par clé (`issueKey`).
+     */
+    async ensure(refs: readonly Pick<IssueInput, "trackerType" | "externalId" | "projectSlug" | "url">[]) {
+      const ids = new Map<string, number>();
+      // Postgres refuse qu'un même INSERT … ON CONFLICT touche deux fois la même ligne.
+      const unique = [...new Map(refs.map((r) => [issueKey(r.trackerType, r.externalId), r])).values()];
+      for (const part of chunk(unique)) {
+        const rows = await db
+          .insert(issues)
+          .values(
+            part.map((r) => ({
+              trackerType: r.trackerType,
+              externalId: r.externalId,
+              projectSlug: r.projectSlug ?? null,
+              url: r.url,
+            })),
+          )
+          // Mise à jour neutre : seule façon d'obtenir l'id d'une ligne existante via RETURNING.
+          .onConflictDoUpdate({ target: [issues.trackerType, issues.externalId], set: { externalId: sql`${issues.externalId}` } })
+          .returning({ id: issues.id, trackerType: issues.trackerType, externalId: issues.externalId });
+        for (const r of rows) ids.set(issueKey(r.trackerType, r.externalId), r.id);
+      }
+      return ids;
+    },
+
     /** Lie des tests à des tickets ; un lien existant est conservé tel quel. */
     async link(links: readonly IssueLinkInput[]) {
       for (const part of chunk(links)) {
