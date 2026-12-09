@@ -75,16 +75,24 @@ pnpm test
 pnpm dashboard:dev
 ```
 
-Accédez à `http://localhost:3000` pour visualiser le dashboard aux couleurs du projet démo.
+Accédez à `http://localhost:3000` : l'instance de démonstration (`apps/qa-dashboard`) monte les pages
+de `@anassasrir/qa-hub-ui` sur une base PGlite locale. Pour la remplir, envoyez-lui un run avec le
+reporter :
+
+```bash
+QA_HUB_URL=http://localhost:3000 pnpm --filter @anassasrir/qa-hub-reporter demo
+```
 
 ### Vérifier le code
 ```bash
 pnpm typecheck        # types de tous les paquets
-pnpm lint             # ESLint (dashboard)
-pnpm test:dashboard   # tests unitaires du dashboard (Vitest)
+pnpm lint             # ESLint
+pnpm test:ui          # tests de l'interface (Vitest)
+pnpm test:core        # tests du moteur (Vitest, PGlite)
+pnpm test:reporter    # tests du reporter
 ```
 
-Ces trois commandes tournent dans la CI à chaque pull request.
+Ces commandes tournent dans la CI à chaque pull request.
 
 ---
 
