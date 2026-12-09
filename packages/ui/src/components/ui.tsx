@@ -5,7 +5,7 @@
  * utilisent et la page /design les présente : un changement ici s'applique partout.
  */
 import React from "react";
-import type { LucideIcon } from "lucide-react";
+import { Search, type LucideIcon } from "lucide-react";
 import ProjectSelector from "./ProjectSelector";
 
 /** Conteneur de page : même largeur et mêmes marges partout. */
@@ -214,6 +214,39 @@ export function HeaderPill({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+
+/** Champ de recherche des barres de filtres. */
+export function SearchField({
+  value,
+  onChange,
+  placeholder,
+  className = "",
+  disabled,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  className?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <div className={`relative flex-1 w-full min-w-[240px] ${className}`}>
+      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+      <input
+        type="search"
+        aria-label={placeholder}
+        placeholder={placeholder}
+        disabled={disabled}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary) focus:ring-2 focus:ring-(--qa-primary-soft) outline-none transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+      />
+    </div>
+  );
+}
+
+/** Titre de section dans une page (au-dessus d'un groupe de cartes). */
+export const SECTION_TITLE = "text-base font-bold text-slate-900";
 
 /** Barre de filtres, juste sous l'en-tête. */
 export function FilterBar({ children }: { children: React.ReactNode }) {

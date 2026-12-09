@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { RunData, formatDuration, THEME, alpha } from "../../lib/utils";
-import { PageLayout, PageHeader, HeaderPill } from "../../components/ui";
+import { PageLayout, PageHeader, HeaderPill, SearchField } from "../../components/ui";
 
 interface HistoryClientProps {
   history: RunData[];
@@ -246,16 +246,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
       {/* Barre de filtres */}
       <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex flex-col lg:flex-row items-center gap-3">
-          <div className="relative flex-1 w-full min-w-[240px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-            <input
-              type="text"
-              placeholder="Rechercher par ID de run..."
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary)/20 outline-none transition-all"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+          <SearchField placeholder="Rechercher par ID de run..." value={searchTerm} onChange={setSearchTerm} />
 
           <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto shrink-0 justify-between lg:justify-start">
             {/* Date Picker Filter with Interactive Calendar */}
