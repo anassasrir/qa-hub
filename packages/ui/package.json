@@ -1,0 +1,47 @@
+{
+  "name": "@anassasrir/qa-hub-ui",
+  "version": "0.1.0",
+  "description": "Interface de qa-hub : pages, composants et route handlers prêts à monter dans une app Next",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./server": "./src/server/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@anassasrir/qa-hub-core": "workspace:*",
+    "lucide-react": "1.88.0",
+    "recharts": "2.15.4"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "drizzle-orm": "0.45.4",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.0",
+    "jsdom": "^31.0.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}
