@@ -24,7 +24,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { defineConfig } from "../src/config";
-import { createRepositories, MIGRATIONS_FOLDER, schema, type QaHubDb, type QualityReportType } from "../src/db";
+import { MIGRATIONS_FOLDER } from "../src/db/migrations";
+import { createRepositories, schema, type QaHubDb, type QualityReportType } from "../src/db";
 import { createFileAttachmentStore, createIngestHandlers } from "../src/ingest";
 import { createTracker, createTrackerSyncHandler } from "../src/trackers";
 

@@ -1,7 +1,8 @@
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
-import { MIGRATIONS_FOLDER, type QaHubDb } from "./client";
+import type { QaHubDb } from "./client";
+import { MIGRATIONS_FOLDER } from "./migrations";
 import * as schema from "./schema";
 
 /** Base Postgres en mémoire (PGlite), migrée, pour les tests de contrat. */

@@ -8,6 +8,7 @@
     ".": "./src/index.ts",
     "./config": "./src/config/index.ts",
     "./db": "./src/db/index.ts",
+    "./migrations": "./src/db/migrations.ts",
     "./ingest": "./src/ingest/index.ts",
     "./trackers": "./src/trackers/index.ts"
   },
