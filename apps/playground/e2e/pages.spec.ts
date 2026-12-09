@@ -143,7 +143,7 @@ test.describe("design system", () => {
     await page.getByRole("radio", { name: "Sombre" }).click();
     await expect(preview).toHaveAttribute("data-theme", "dark");
     // Les classes neutres existantes suivent le thème : une carte devient sombre.
-    const card = preview.getByRole("heading", { name: "Badges de statut" }).locator("..");
+    const card = preview.getByRole("heading", { name: "Badges de statut" }).locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]");
     await expect(card).toHaveCSS("background-color", "rgb(15, 23, 42)");
     expect(errors).toEqual([]);
   });
@@ -153,5 +153,30 @@ test.describe("design system", () => {
     await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
     const passed = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--qa-passed").trim());
     expect(passed).toBe("#76b09a");
+  });
+});
+
+test.describe("mise en page", () => {
+  test("le titre, le sélecteur de projet et le contenu restent à la même place sur toutes les pages", async ({ page }) => {
+    await page.setViewportSize({ width: 1400, height: 900 });
+    const pages = ["/dashboard", "/history", "/compare", "/details", "/testplan", "/bugs", "/quality"];
+    const positions: Record<string, string> = {};
+    for (const path of pages) {
+      await page.goto(`${path}?project=demo`);
+      const header = page.getByTestId("page-header");
+      await expect(header).toBeVisible();
+      const title = await header.getByRole("heading", { level: 1 }).boundingBox();
+      const selector = await header.getByRole("button", { name: "Tous les projets" }).boundingBox();
+      const box = await header.boundingBox();
+      positions[path] = JSON.stringify({
+        titleX: Math.round(title!.x),
+        titleY: Math.round(title!.y),
+        selectorX: Math.round(selector!.x),
+        selectorY: Math.round(selector!.y),
+        headerBottom: Math.round(box!.y + box!.height),
+      });
+    }
+    const reference = positions["/dashboard"];
+    for (const path of pages) expect(positions[path], path).toBe(reference);
   });
 });
