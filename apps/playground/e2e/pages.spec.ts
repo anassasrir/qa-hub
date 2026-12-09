@@ -157,26 +157,35 @@ test.describe("design system", () => {
 });
 
 test.describe("mise en page", () => {
-  test("le titre, le sélecteur de projet et le contenu restent à la même place sur toutes les pages", async ({ page }) => {
+  /** Position du titre, du bas de l'en-tête et du début du contenu : identiques sur toutes les pages. */
+  async function measure(page: Page) {
+    const header = page.getByTestId("page-header").first();
+    await expect(header).toBeVisible();
+    const title = await header.getByRole("heading", { level: 1 }).boundingBox();
+    const box = await header.boundingBox();
+    const content = await header.evaluate((el) => el.nextElementSibling!.getBoundingClientRect().y);
+    return {
+      titleX: Math.round(title!.x),
+      titleY: Math.round(title!.y),
+      headerBottom: Math.round(box!.y + box!.height),
+      contentY: Math.round(content),
+    };
+  }
+
+  test("le titre, l'en-tête et le début du contenu restent à la même place sur toutes les pages", async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
-    const pages = ["/dashboard", "/history", "/compare", "/details", "/testplan", "/bugs", "/quality"];
+    const withProject = ["/dashboard", "/history", "/compare", "/details", "/testplan", "/bugs", "/quality"];
     const positions: Record<string, string> = {};
-    for (const path of pages) {
-      await page.goto(`${path}?project=demo`);
-      const header = page.getByTestId("page-header");
-      await expect(header).toBeVisible();
-      const title = await header.getByRole("heading", { level: 1 }).boundingBox();
-      const selector = await header.getByRole("button", { name: "Tous les projets" }).boundingBox();
-      const box = await header.boundingBox();
-      positions[path] = JSON.stringify({
-        titleX: Math.round(title!.x),
-        titleY: Math.round(title!.y),
-        selectorX: Math.round(selector!.x),
-        selectorY: Math.round(selector!.y),
-        headerBottom: Math.round(box!.y + box!.height),
-      });
+    const selectors: Record<string, string> = {};
+    for (const path of [...withProject, "/generator", "/design"]) {
+      await page.goto(withProject.includes(path) ? `${path}?project=demo` : path);
+      positions[path] = JSON.stringify(await measure(page));
+      if (withProject.includes(path)) {
+        const selector = await page.getByTestId("page-header").first().getByRole("button", { name: "Tous les projets" }).boundingBox();
+        selectors[path] = `${Math.round(selector!.x)},${Math.round(selector!.y)}`;
+      }
     }
-    const reference = positions["/dashboard"];
-    for (const path of pages) expect(positions[path], path).toBe(reference);
+    for (const path of Object.keys(positions)) expect(positions[path], path).toBe(positions["/history"]);
+    for (const path of withProject) expect(selectors[path], path).toBe(selectors["/history"]);
   });
 });
