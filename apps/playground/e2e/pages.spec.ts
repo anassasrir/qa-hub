@@ -1,0 +1,130 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Erreurs JavaScript de la page, pour vérifier qu'aucune page ne casse côté navigateur. */
+function trackErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  return errors;
+}
+
+test.describe("navigation", () => {
+  test("la racine mène au tableau de bord, à la marque de la configuration", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveTitle("QA Hub Playground");
+    await expect(page.getByRole("link", { name: "QA Hub Playground" })).toBeVisible();
+    // La page visuelle est désactivée par défaut : absente du menu.
+    await expect(page.getByRole("link", { name: "Tests Visuels" })).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("une page désactivée répond 404", async ({ page }) => {
+    const response = await page.goto("/visual");
+    expect(response?.status()).toBe(404);
+  });
+});
+
+test.describe("tableau de bord", () => {
+  test("montre l'état de chaque projet puis le détail d'un projet", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/dashboard?env=all");
+    await expect(page.getByRole("heading", { name: "Tableau de Bord" })).toBeVisible();
+    await expect(page.getByText("Site vitrine").first()).toBeVisible();
+
+    await page.getByRole("button", { name: "Boutique", exact: true }).click();
+    await expect(page).toHaveURL(/project=demo/);
+    await expect(page.getByText("Radar d'instabilité")).toBeVisible();
+    await expect(page.getByText("Scénarios en échec")).toBeVisible();
+    await expect(page.getByText("Panier › applique un code promo").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("détail d'un run", () => {
+  test("affiche l'erreur, les étapes et la capture d'un test en échec", async ({ page, request }) => {
+    const errors = trackErrors(page);
+    await page.goto("/details?project=demo");
+    await expect(page.getByText("Rapport de Test")).toBeVisible();
+    await page.getByText("Panier › applique un code promo").first().click();
+    await expect(page.getByText(/Expected: "45,00 €"/).first()).toBeVisible();
+    await expect(page.getByText("remplir le formulaire").first()).toBeVisible();
+
+    const capture = page.locator('img[src*="/api/attachments/"]').first();
+    await expect(capture).toBeVisible();
+    const src = await capture.getAttribute("src");
+    const file = await request.get(src!);
+    expect(file.status()).toBe(200);
+    expect(file.headers()["content-type"]).toBe("image/png");
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("historique et comparaison", () => {
+  test("liste les runs du projet et compare deux runs", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/history?project=demo");
+    await expect(page.getByText("21 exécutions enregistrées")).toBeVisible();
+
+    await page.goto("/compare?project=demo");
+    await expect(page.getByRole("heading", { name: "Comparaison des Runs" })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("plan de test, bugs et qualité", () => {
+  test("le plan de test liste les cas exécutés par la CI", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/testplan?project=demo");
+    await expect(page.getByText("Plan de Test").first()).toBeVisible();
+    await page.getByRole("button", { name: "Tout déplier" }).click();
+    await expect(page.getByText("Paiement › carte acceptée").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("la page bugs montre les indicateurs et le test lié au bug ouvert", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/bugs?project=demo");
+    await expect(page.getByText("Bugs ouverts")).toBeVisible();
+    const bug = page.getByRole("listitem").filter({ hasText: "Le code promo n'est plus appliqué au total" });
+    await expect(bug).toBeVisible();
+    await expect(bug.getByText("En cours")).toBeVisible();
+    await expect(bug.getByText("Panier › applique un code promo")).toBeVisible();
+    await expect(bug.getByRole("link")).toHaveAttribute("href", "https://github.com/acme/demo/issues/101");
+    // Les bugs résolus servent au MTTR mais sont masqués par défaut.
+    await expect(page.getByText("Le panier se vide après connexion")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("la page qualité montre les quatre mesures de chaque projet", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/quality?project=demo");
+    for (const type of ["coverage", "lint", "typecheck", "audit"]) {
+      await expect(page.getByTestId(`quality-${type}`)).toBeVisible();
+    }
+    await expect(page.getByTestId("quality-coverage").getByText("76.6%", { exact: true })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("ingestion", () => {
+  test("refuse un mauvais secret puis affiche un run envoyé", async ({ page, request }) => {
+    const payload = {
+      schemaVersion: 1,
+      project: "demo",
+      provider: "e2e",
+      externalRunId: `e2e-${Date.now()}`,
+      branch: "feat/e2e",
+      startedAt: new Date().toISOString(),
+      results: [{ file: "e2e/neuf.spec.ts", title: "Nouveau › test envoyé par l'E2E", status: "passed", browserProject: "chromium" }],
+    };
+    const refused = await request.post("/api/ingest/runs", { data: payload, headers: { authorization: "Bearer faux" } });
+    expect(refused.status()).toBe(401);
+
+    const accepted = await request.post("/api/ingest/runs", { data: payload, headers: { authorization: "Bearer e2e-secret" } });
+    expect(accepted.status()).toBe(201);
+
+    await page.goto("/details?project=demo");
+    await expect(page.getByText("Nouveau › test envoyé par l'E2E")).toBeVisible();
+  });
+});
