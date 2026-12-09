@@ -43,9 +43,17 @@ export function themeVars(theme: Theme): Record<string, string> {
 }
 
 /** Feuille appliquant le thème à toute la page. */
-export function themeCss(theme: Theme): string {
+export function themeCss(theme: Theme, selector = ":root"): string {
   const body = Object.entries(themeVars(theme))
     .map(([k, v]) => `${k}:${v};`)
     .join("");
-  return `:root{${body}color-scheme:${theme.mode};}`;
+  return `${selector}{${body}color-scheme:${theme.mode};}`;
+}
+
+/**
+ * Thèmes au choix du visiteur : chacun s'applique quand `<html data-qa-theme="id">` est posé. Le
+ * sélecteur d'attribut l'emporte sur `:root`, donc sur le thème de l'instance.
+ */
+export function themeChoiceCss(themes: readonly Theme[]): string {
+  return themes.map((t) => themeCss(t, `html[data-qa-theme="${t.id}"]`)).join("");
 }

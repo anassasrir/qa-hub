@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THEME_IDS, THEMES } from "@anassasrir/qa-hub-core/themes";
 import { contrast } from "./color";
-import { TONED_KEYS, themeCss, themeVars, tones } from "./theme-tokens";
+import { TONED_KEYS, themeChoiceCss, themeCss, themeVars, tones } from "./theme-tokens";
 
 describe.each(THEME_IDS)("thème %s : contrastes AA (UI-02)", (id) => {
   const theme = THEMES[id];
@@ -39,6 +39,13 @@ describe("variables du thème", () => {
     expect(css).toMatch(/^:root\{/);
     expect(css).toContain("--qa-passed:#76b09a;");
     expect(css).toContain("color-scheme:light;");
+  });
+
+  it("produit une règle par thème au choix, activée par l'attribut data-qa-theme", () => {
+    const css = themeChoiceCss([THEMES.classic, THEMES.dark]);
+    expect(css).toContain(`html[data-qa-theme="dark"]{--qa-bg:${THEMES.dark.background};`);
+    expect(css).toContain("color-scheme:dark;");
+    expect(css).toContain(`html[data-qa-theme="classic"]{`);
   });
 });
 
