@@ -13,16 +13,16 @@
     "test:ui": "pnpm --filter @anassasrir/qa-hub-ui test",
     "test:core": "pnpm --filter @anassasrir/qa-hub-core test",
     "test:reporter": "pnpm --filter @anassasrir/qa-hub-reporter test",
-    "dashboard:dev": "pnpm --filter @qa-hub/qa-dashboard dev",
-    "dashboard:build": "pnpm --filter @qa-hub/qa-dashboard build",
-    "dashboard:start": "pnpm --filter @qa-hub/qa-dashboard start",
+    "playground:dev": "pnpm --filter @qa-hub/playground dev",
+    "playground:build": "pnpm --filter @qa-hub/playground build",
+    "playground:start": "pnpm --filter @qa-hub/playground start",
     "scaffold": "node tools/scaffolder/index.ts",
     "scan:quality": "node tools/quality/scan-local.ts",
     "secrets:run": "node tools/secrets/run-with-secrets.ts",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit",
-    "clean:cache": "rm -rf apps/qa-dashboard/.next apps/qa-dashboard/.turbo",
-    "clean:reports": "rm -rf artifact test-results playwright-report apps/qa-dashboard/public/reports"
+    "clean:cache": "rm -rf apps/playground/.next",
+    "clean:reports": "rm -rf artifact test-results playwright-report"
   },
   "keywords": [
     "qa",
