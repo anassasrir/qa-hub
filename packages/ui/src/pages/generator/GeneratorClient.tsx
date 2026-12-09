@@ -698,7 +698,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <Sparkles className="text-blue-600 w-6 h-6 animate-pulse" />
+              <Sparkles className="text-(--qa-primary) w-6 h-6 animate-pulse" />
               Gherkin
             </h1>
           </div>
@@ -720,7 +720,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               onClick={() => handleOptionChange("ai")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 option === "ai"
-                  ? "bg-white text-blue-600 shadow-sm"
+                  ? "bg-white text-(--qa-primary) shadow-sm"
                   : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
               }`}
             >
@@ -733,7 +733,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               onClick={() => handleOptionChange("offline")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 option === "offline"
-                  ? "bg-white text-blue-600 shadow-sm"
+                  ? "bg-white text-(--qa-primary) shadow-sm"
                   : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
               }`}
             >
@@ -755,7 +755,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
             <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col flex-grow space-y-6 overflow-hidden h-full min-h-0">
               <div className="flex flex-col gap-1.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <Zap className="text-blue-600 w-5 h-5 animate-pulse" />
+                  <Zap className="text-(--qa-primary) w-5 h-5 animate-pulse" />
                   <h2 className="text-base font-bold text-slate-900">
                     Traducteur local instantané
                   </h2>
@@ -783,7 +783,7 @@ await page.goto('/');
 await page.getByRole('button', { name: 'Se connecter' }).click();
 await expect(page).toHaveURL(/\\/compte/);
 await expect(page).toHaveScreenshot('compte.png');`}
-                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-sky-400 focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
+                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-sky-400 focus:outline-none focus:border-(--qa-primary) transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
                 />
               </div>
 
@@ -846,7 +846,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 <button
                   onClick={() => handleCopy(offlineResult)}
                   disabled={!offlineResult}
-                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-blue-600 hover:text-blue-600 disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -902,7 +902,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                       ? "Saisissez votre cas de test en langage naturel..."
                       : "Saisissez votre clé API ci-dessous pour débloquer la génération..."
                   }
-                  className="w-full flex-grow bg-slate-50 disabled:bg-slate-100/50 disabled:cursor-not-allowed border border-slate-200 rounded-2xl p-4 text-xs font-medium text-slate-700 focus:outline-none focus:border-blue-500 transition-colors placeholder:text-slate-400 resize-none overflow-auto h-full min-h-0"
+                  className="w-full flex-grow bg-slate-50 disabled:bg-slate-100/50 disabled:cursor-not-allowed border border-slate-200 rounded-2xl p-4 text-xs font-medium text-slate-700 focus:outline-none focus:border-(--qa-primary) transition-colors placeholder:text-slate-400 resize-none overflow-auto h-full min-h-0"
                 />
               </div>
 
@@ -919,7 +919,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                   disabled={
                     aiLoading || !aiDescription.trim() || !apiKey.trim()
                   }
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:hover:bg-blue-600 disabled:cursor-not-allowed rounded-xl text-xs font-bold uppercase tracking-wider text-white shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-40 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-bold uppercase tracking-wider text-white shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   {aiLoading ? (
                     <>Génération en cours...</>
@@ -964,7 +964,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                             value={apiKey}
                             onChange={(e) => handleApiKeyChange(e.target.value)}
                             placeholder="Saisir votre clé..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-10 py-2 text-xs font-mono font-bold text-slate-600 focus:outline-none focus:border-blue-500"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-10 py-2 text-xs font-mono font-bold text-slate-600 focus:outline-none focus:border-(--qa-primary)"
                           />
                           <button
                             type="button"
@@ -987,7 +987,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                           id="gemini-model-input"
                           value={apiModel}
                           onChange={(e) => saveApiModelLocal(e.target.value)}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 focus:outline-none focus:border-blue-500 cursor-pointer"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 focus:outline-none focus:border-(--qa-primary) cursor-pointer"
                         >
                           <option value="gemini-3.1-pro-preview">
                             Gemini 3.1 Pro (Nouveau)
@@ -1045,8 +1045,8 @@ await expect(page).toHaveScreenshot('compte.png');`}
                     <div className="flex flex-col items-center justify-center text-center h-full text-slate-500 gap-3">
                       {aiLoading ? (
                         <>
-                          <Wand2 className="w-8 h-8 text-blue-500 animate-spin" />
-                          <p className="text-xs font-bold uppercase tracking-wider text-blue-500">
+                          <Wand2 className="w-8 h-8 text-(--qa-primary) animate-spin" />
+                          <p className="text-xs font-bold uppercase tracking-wider text-(--qa-primary)">
                             Génération en cours...
                           </p>
                         </>
@@ -1075,7 +1075,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 <button
                   onClick={() => handleCopy(aiResult)}
                   disabled={!aiResult}
-                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-blue-600 hover:text-blue-600 disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? (
                     <>

@@ -127,7 +127,7 @@ export default function TestResultPieChart({
   return (
     <div
       onClick={handleClick}
-      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-blue-200 hover:shadow-md transition-all h-[350px] w-full flex flex-col justify-between group cursor-pointer"
+      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] w-full flex flex-col justify-between group cursor-pointer"
       title="Voir les détails complets des résultats"
     >
       {/* Header */}
@@ -154,7 +154,7 @@ export default function TestResultPieChart({
         </div>
         <ArrowUpRight
           size={14}
-          className="text-slate-300 group-hover:text-blue-600 transition-colors"
+          className="text-slate-300 group-hover:text-(--qa-primary) transition-colors"
         />
       </div>
 
@@ -220,7 +220,7 @@ export default function TestResultPieChart({
       </div>
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-blue-600 transition-colors">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
         <span>
           {onClick ? "Filtrer ce projet" : "Voir les détails complets"}
         </span>

@@ -107,7 +107,7 @@ export function ComparisonSummaryChart({
     <Link
       href={compareUrl}
       data-testid="comparison-summary-card"
-      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-blue-200 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
+      className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm hover:border-(--qa-primary)/20 hover:shadow-md transition-all h-[350px] flex flex-col justify-between group cursor-pointer"
       title="Ouvrir la comparaison détaillée des 2 derniers runs"
     >
       {/* Header */}
@@ -134,7 +134,7 @@ export function ComparisonSummaryChart({
         </div>
         <ArrowUpRight
           size={14}
-          className="text-slate-300 group-hover:text-blue-600 transition-colors"
+          className="text-slate-300 group-hover:text-(--qa-primary) transition-colors"
         />
       </div>
 
@@ -254,7 +254,7 @@ export function ComparisonSummaryChart({
       )}
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-blue-600 transition-colors">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
         <span>Voir le comparatif</span>
         <ArrowRight
           size={12}

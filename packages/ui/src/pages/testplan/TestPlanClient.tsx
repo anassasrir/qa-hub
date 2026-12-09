@@ -295,7 +295,7 @@ function TestPlanInternal({
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <BookOpen className="text-blue-600 w-6 h-6" />
+              <BookOpen className="text-(--qa-primary) w-6 h-6" />
               Plan de Test
             </h1>
           </div>
@@ -321,7 +321,7 @@ function TestPlanInternal({
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Dernier résultat d&apos;exécution :
               </span>
-              <span className="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+              <span className="text-xs font-mono font-bold text-(--qa-primary) bg-(--qa-primary)/5 px-2 py-0.5 rounded border border-(--qa-primary)/10">
                 {latestRunStats.runId}
               </span>
               <span className="text-slate-300 hidden sm:inline">&bull;</span>
@@ -442,7 +442,7 @@ function TestPlanInternal({
                     setExpandedSuites(new Set(filteredSuites.map((s) => s.id)))
                   }
                   title="Tout déplier"
-                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-blue-600 hover:bg-blue-50 transition-all border border-slate-200 shadow-sm cursor-pointer"
+                  className="w-7 h-7 flex items-center justify-center rounded-lg bg-white text-(--qa-primary) hover:bg-(--qa-primary)/5 transition-all border border-slate-200 shadow-sm cursor-pointer"
                 >
                   <Plus size={13} />
                 </button>
@@ -455,7 +455,7 @@ function TestPlanInternal({
                 </button>
               </div>
               <div className="flex items-center gap-2 min-w-0">
-                <Layers size={14} className="text-blue-600 shrink-0" />
+                <Layers size={14} className="text-(--qa-primary) shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-tight truncate">
                   Arborescence des Tests
                 </h3>
@@ -475,7 +475,7 @@ function TestPlanInternal({
                 placeholder="Rechercher une fonction ou un test..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-7 py-1.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-blue-200 outline-none transition-all"
+                className="w-full pl-9 pr-7 py-1.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary)/20 outline-none transition-all"
               />
               {searchTerm && (
                 <button
@@ -513,15 +513,15 @@ function TestPlanInternal({
                           toggleSuite(suite.id);
                         }}
                         title={isExpanded ? "Replier la suite" : "Déplier la suite"}
-                        className="text-slate-400 group-hover:text-blue-600 hover:bg-slate-200/60 rounded p-0.5 transition-colors shrink-0 cursor-pointer"
+                        className="text-slate-400 group-hover:text-(--qa-primary) hover:bg-slate-200/60 rounded p-0.5 transition-colors shrink-0 cursor-pointer"
                       >
                         {isExpanded ? (
-                          <ChevronDown size={13} className="text-blue-600" />
+                          <ChevronDown size={13} className="text-(--qa-primary)" />
                         ) : (
                           <ChevronRight size={13} />
                         )}
                       </span>
-                      <div className="text-blue-600 shrink-0">
+                      <div className="text-(--qa-primary) shrink-0">
                         {isExpanded ? (
                           <FolderOpen size={14} />
                         ) : (
@@ -529,7 +529,7 @@ function TestPlanInternal({
                         )}
                       </div>
                       <span
-                        className="text-xs font-bold text-slate-800 group-hover:text-blue-600 transition-colors truncate"
+                        className="text-xs font-bold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
                         title={suite.title}
                       >
                         {suite.title}
@@ -583,7 +583,7 @@ function TestPlanInternal({
                             onClick={() => handleTestCaseClick(tc, suite.id)}
                             className={`w-full px-2.5 py-1.5 rounded-lg transition-all flex items-start justify-between cursor-pointer gap-2 group/tc ${
                               isSelected
-                                ? "bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-200"
+                                ? "bg-(--qa-primary)/5 text-(--qa-primary) shadow-sm ring-1 ring-(--qa-primary)/20"
                                 : "hover:bg-slate-50 text-slate-700"
                             }`}
                           >
@@ -617,8 +617,8 @@ function TestPlanInternal({
                                 <p
                                   className={`text-xs font-medium leading-snug break-words [overflow-wrap:anywhere] transition-colors ${
                                     isSelected
-                                      ? "text-blue-700 font-bold"
-                                      : "text-slate-700 group-hover/tc:text-blue-600"
+                                      ? "text-(--qa-primary) font-bold"
+                                      : "text-slate-700 group-hover/tc:text-(--qa-primary)"
                                   }`}
                                 >
                                   {tc.title}
@@ -628,7 +628,7 @@ function TestPlanInternal({
                                     {tc.tags.map((tag) => (
                                       <span
                                         key={tag}
-                                        className="text-[8px] font-bold uppercase bg-blue-50 text-blue-600 px-1 py-0.2 rounded border border-blue-100 flex items-center gap-0.5"
+                                        className="text-[8px] font-bold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1 py-0.2 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
                                       >
                                         <Tag size={7} />
                                         {tag.replace("@", "")}
@@ -693,7 +693,7 @@ function TestPlanInternal({
                 <div className="min-w-0 flex-1">
                   {activeSuite && (
                     <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                      <Folder size={11} className="text-blue-500" />
+                      <Folder size={11} className="text-(--qa-primary)" />
                       <span className="truncate">{activeSuite.title}</span>
                       <span>&bull;</span>
                       <span className="font-mono">{selectedTestCase.file}</span>
@@ -771,7 +771,7 @@ function TestPlanInternal({
                     })()}
 
                     <span className="text-[9px] font-bold text-slate-500 flex items-center gap-1 font-mono">
-                      <ListTree size={11} className="text-blue-500" />
+                      <ListTree size={11} className="text-(--qa-primary)" />
                       {selectedTestCase.steps.length} étape
                       {selectedTestCase.steps.length > 1 ? "s" : ""}
                     </span>
@@ -806,7 +806,7 @@ function TestPlanInternal({
                           {selectedTestCase.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-[8px] font-bold uppercase bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 flex items-center gap-0.5"
+                              className="text-[8px] font-bold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1.5 py-0.5 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
                             >
                               <Tag size={7} />
                               {tag.replace("@", "")}
@@ -828,7 +828,7 @@ function TestPlanInternal({
               {/* Steps Body */}
               <div className="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[620px]">
                 <div className="flex items-center gap-2 text-slate-400 pb-2.5 border-b border-slate-100 min-w-0">
-                  <FileCode size={13} className="text-blue-500 shrink-0" />
+                  <FileCode size={13} className="text-(--qa-primary) shrink-0" />
                   <span
                     className="text-[10px] font-medium font-mono text-slate-500 truncate min-w-0 flex-1"
                     title={selectedTestCase.file}
@@ -844,11 +844,11 @@ function TestPlanInternal({
                       className="flex gap-3 min-w-0 items-start group"
                     >
                       <div className="flex flex-col items-center shrink-0">
-                        <div className="w-5 h-5 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-[9px] font-bold shrink-0 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <div className="w-5 h-5 rounded-lg bg-(--qa-primary)/5 text-(--qa-primary) border border-(--qa-primary)/10 flex items-center justify-center text-[9px] font-bold shrink-0 shadow-sm group-hover:bg-(--qa-primary) group-hover:text-white transition-all">
                           {index + 1}
                         </div>
                         {index < selectedTestCase.steps.length - 1 && (
-                          <div className="w-px h-full bg-slate-100 my-1 group-hover:bg-blue-100 transition-colors"></div>
+                          <div className="w-px h-full bg-slate-100 my-1 group-hover:bg-(--qa-primary)/10 transition-colors"></div>
                         )}
                       </div>
                       <div className="pt-0.5 flex-1 min-w-0">
@@ -873,7 +873,7 @@ function TestPlanInternal({
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-3xl border border-slate-100 text-center space-y-3 shadow-sm">
-              <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
+              <div className="w-14 h-14 bg-(--qa-primary)/5 text-(--qa-primary) rounded-2xl flex items-center justify-center">
                 {currentProject !== "all" && filteredSuites.length === 0 ? (
                   <Layers size={28} />
                 ) : (

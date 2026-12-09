@@ -128,7 +128,7 @@ function RunSelector({
           setIsOpen(!isOpen);
           setSearch("");
         }}
-        className="w-full bg-slate-50 hover:bg-white border border-slate-100 hover:border-blue-200 focus:border-blue-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 flex items-center justify-between cursor-pointer transition-all outline-none"
+        className="w-full bg-slate-50 hover:bg-white border border-slate-100 hover:border-(--qa-primary)/20 focus:border-(--qa-primary)/20 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 flex items-center justify-between cursor-pointer transition-all outline-none"
       >
         {selectedRun ? (
           <div className="flex items-center justify-between flex-grow overflow-hidden mr-2">
@@ -171,7 +171,7 @@ function RunSelector({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher une CI pipeline..."
-            className="w-full px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder:text-slate-400 focus:bg-white focus:border-blue-200 outline-none flex-shrink-0"
+            className="w-full px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-medium text-slate-700 placeholder:text-slate-400 focus:bg-white focus:border-(--qa-primary)/20 outline-none flex-shrink-0"
             onClick={(e) => e.stopPropagation()}
             autoFocus
           />
@@ -192,7 +192,7 @@ function RunSelector({
                     run.id === disabledValue
                       ? "opacity-40 cursor-not-allowed bg-slate-50"
                       : value === run.id
-                        ? "bg-blue-50 text-blue-600 cursor-pointer font-bold"
+                        ? "bg-(--qa-primary)/5 text-(--qa-primary) cursor-pointer font-bold"
                         : "text-slate-700 hover:bg-slate-50 cursor-pointer"
                   }`}
                 >
@@ -447,7 +447,7 @@ export default function CompareClient({ history }: CompareClientProps) {
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3 whitespace-nowrap">
-              <GitCompare className="text-blue-600 w-6 h-6" />
+              <GitCompare className="text-(--qa-primary) w-6 h-6" />
               Comparaison des Runs
             </h1>
           </div>
@@ -510,7 +510,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             <button
               onClick={handleApplyCompare}
               disabled={!localRun1 || !localRun2 || localRun1 === localRun2}
-              className="w-full md:w-auto px-5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:hover:bg-blue-600 disabled:cursor-not-allowed rounded-xl text-xs font-bold text-white shadow-sm active:scale-95 transition-all cursor-pointer"
+              className="w-full md:w-auto px-5 py-2 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-bold text-white shadow-sm active:scale-95 transition-all cursor-pointer"
             >
               Comparer
             </button>
@@ -699,11 +699,11 @@ export default function CompareClient({ history }: CompareClientProps) {
                           </p>
                           <Link
                             href={`/details?id=${encodeURIComponent(runB.id)}&test=${encodeURIComponent(reg.title)}${selectedProject !== "all" ? `&project=${encodeURIComponent(selectedProject)}` : ""}`}
-                            className="text-xs font-bold text-slate-800 hover:text-blue-600 hover:underline transition-colors flex items-center gap-1.5 group cursor-pointer"
+                            className="text-xs font-bold text-slate-800 hover:text-(--qa-primary) hover:underline transition-colors flex items-center gap-1.5 group cursor-pointer"
                             title="Ouvrir le détail de ce test dans le run cible"
                           >
                             <span>{reg.title}</span>
-                            <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+                            <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-(--qa-primary) opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                           </Link>
                         </div>
                       ))}
@@ -811,7 +811,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                             backgroundColor: `${THEME.colors.blue}04`,
                             borderColor: `${THEME.colors.blue}15`,
                           }}
-                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-blue-300 transition-colors"
+                          className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-primary)/30 transition-colors"
                         >
                           <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
                             {add.suite}
