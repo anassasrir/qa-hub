@@ -18,7 +18,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { RunData, THEME, alpha, setStoredProject } from "../../lib/utils";
-import { PageLayout, PageHeader, HeaderPill } from "../../components/ui";
+import { PageLayout, PageHeader, HeaderPill, EmptyState } from "../../components/ui";
 
 interface CompareClientProps {
   history: RunData[];
@@ -905,17 +905,11 @@ export default function CompareClient({ history }: CompareClientProps) {
           )}
         </div>
       ) : (
-        <div className="bg-white p-12 sm:p-16 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center justify-center text-center min-h-[350px]">
-          <CircleSlash size={36} className="text-slate-300 mb-3" />
-          <p className="text-sm font-bold text-slate-800 mb-1.5 uppercase tracking-tight">
-            En attente de comparaison
-          </p>
-          <p className="text-slate-400 text-xs max-w-md font-medium leading-relaxed">
-            Sélectionnez deux runs de la CI différents ci-dessus ou depuis la
-            page Historique pour comparer leurs résultats, régressions et
-            améliorations de manière détaillée.
-          </p>
-        </div>
+        <EmptyState icon={CircleSlash} title="En attente de comparaison">
+          Sélectionnez deux runs de la CI différents ci-dessus ou depuis la
+          page Historique pour comparer leurs résultats, régressions et
+          améliorations de manière détaillée.
+        </EmptyState>
       )}
     </PageLayout>
   );
