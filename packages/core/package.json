@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "schema:generate": "tsx scripts/generate-json-schema.ts",
     "db:generate": "drizzle-kit generate",
-    "dev": "tsx scripts/dev-server.ts"
+    "dev": "tsx scripts/dev-server.ts",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.2",
     "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "5.1.2",
     "drizzle-kit": "0.31.11",
     "tsx": "^4.19.2",
     "typescript": "^5.6.0",
