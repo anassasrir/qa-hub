@@ -53,7 +53,7 @@ export function ComparisonSummaryChart({
         <h3 className="text-sm font-bold text-slate-900 leading-tight">
           Comparaison inter-runs
         </h3>
-        <p className="text-xs text-slate-500 truncate">
+        <p className="text-xs text-slate-500 mt-1 max-w-[220px]">
           {history.length === 1
             ? "1 seul run disponible. Au moins 2 exécutions sont requises."
             : "Aucun run disponible pour générer la comparaison."}
@@ -123,7 +123,7 @@ export function ComparisonSummaryChart({
             <h3 className="text-sm font-bold text-slate-900 leading-tight">
               Évolution inter-runs
             </h3>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-xs text-slate-500 flex items-center gap-1">
               <span>{formatRunLabel(runA.id)}</span>
               <ArrowRight size={10} className="text-slate-300" />
               <span style={{ color: THEME.colors.blue }}>
