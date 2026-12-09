@@ -130,8 +130,6 @@ export const featuresSchema = z.object({
   visual: z.boolean().default(false),
   testplan: z.boolean().default(true),
   bugs: z.boolean().default(true),
-  /** Générateur Gherkin assisté par IA : nécessite une clé d'API. */
-  generator: z.boolean().default(false),
   /** Page interne /design : thèmes, couleurs et composants. Hors menu, non indexée. */
   design: z.boolean().default(true),
 });

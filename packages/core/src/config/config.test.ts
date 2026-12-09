@@ -45,7 +45,6 @@ describe("defineConfig", () => {
     expect(config.retention).toEqual({ detailMonths: 12, keepAggregates: true });
     expect(config.thresholds.passRate).toEqual({ ok: 95, warning: 80 });
     expect(config.thresholds.coverage).toEqual({ ok: 75, warning: 50 });
-    expect(config.features.generator).toBe(false);
     expect(config.features.bugs).toBe(true);
     expect(config.featureGroups.map((g) => g.id)).toEqual(["components", "visual"]);
   });

@@ -2772,10 +2772,6 @@
           "default": true,
           "type": "boolean"
         },
-        "generator": {
-          "default": false,
-          "type": "boolean"
-        },
         "design": {
           "default": true,
           "type": "boolean"
