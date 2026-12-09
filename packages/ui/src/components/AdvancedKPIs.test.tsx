@@ -67,6 +67,17 @@ describe("AdvancedKPIs", () => {
       expect(screen.getAllByText("auth").length).toBeGreaterThan(0);
       expect(screen.getAllByText("payment").length).toBeGreaterThan(0);
     });
+
+    it("retire toutes les extensions de test (.spec.tsx, .test.ts)", () => {
+      const tests = [
+        { ...mockTests[0], file: "components/bouton.spec.tsx" },
+        { ...mockTests[0], file: "src/prix.test.ts" },
+      ];
+      render(<FeatureHealthChart tests={tests} />);
+      expect(screen.getAllByText("bouton").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("prix").length).toBeGreaterThan(0);
+      expect(screen.queryByText("boutonx")).not.toBeInTheDocument();
+    });
   });
 
   describe("FailureTypeChart", () => {
