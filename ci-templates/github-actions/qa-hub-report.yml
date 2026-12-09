@@ -1,0 +1,36 @@
+# Envoi des résultats à qa-hub depuis GitHub Actions.
+# À ajouter à la fin du job qui lance les tests (mêmes fichiers de rapports).
+#
+# Prérequis dans le dépôt du projet :
+#   - variable  QA_HUB_URL     (Settings › Variables) : URL de l'instance qa-hub ;
+#   - secret    QA_HUB_TOKEN   (Settings › Secrets)   : secret d'ingestion du projet,
+#     identique à QA_HUB_INGEST_SECRET_<SLUG> côté instance ;
+#   - accès en lecture au package @anassasrir/qa-hub-reporter (GitHub Packages).
+#
+# Rapports lus s'ils existent (les absents sont ignorés) :
+#   test-results/playwright.json   reporter: [["json", { outputFile: "test-results/playwright.json" }]]
+#   test-results/vitest.json       vitest run --reporter=json --outputFile=test-results/vitest.json
+#   coverage/coverage-summary.json coverage.reporter: ["json-summary"]
+#   test-results/eslint.json       eslint . --format json --output-file test-results/eslint.json
+#   test-results/audit.json        pnpm audit --json > test-results/audit.json
+#   test-results/typecheck.txt     tsc --noEmit > test-results/typecheck.txt
+
+      - name: Configurer l'accès à GitHub Packages
+        if: always()
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@anassasrir"
+
+      - name: Envoyer les résultats à qa-hub
+        # Toujours exécuté, même si les tests ont échoué ; n'échoue jamais le job.
+        if: always()
+        env:
+          QA_HUB_URL: ${{ vars.QA_HUB_URL }}
+          QA_HUB_TOKEN: ${{ secrets.QA_HUB_TOKEN }}
+          QA_HUB_PROJECT: mon-projet            # slug du projet dans qa-hub.config.ts
+          QA_HUB_ENVIRONMENT: staging           # facultatif
+          # QA_HUB_RUN_SUFFIX: shard-${{ matrix.shardIndex }}   # si plusieurs envois par job (shards)
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes @anassasrir/qa-hub-reporter
