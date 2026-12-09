@@ -45,9 +45,8 @@ import {
   TestCategory,
   inferFeatureName,
 } from "../../lib/utils";
-import ProjectSelector, {
-  PROJECTS_CONFIG,
-} from "../../components/ProjectSelector";
+import ProjectSelector from "../../components/ProjectSelector";
+import { useProjectLabel } from "../../client/QaHubProvider";
 
 // Logos SVG officiels
 const ChromeLogo = ({ className }: { className?: string }) => (
@@ -124,31 +123,19 @@ const AndroidLogo = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const getBusinessProject = (filePath: string) => {
-  if (!filePath) return "Autre";
-  const pathLower = filePath.toLowerCase();
-  for (const config of PROJECTS_CONFIG) {
-    if (config.keywords && config.keywords.some((kw) => pathLower.includes(kw)))
-      return config.label;
-  }
-  return "Autre";
-};
-
 const getTestData = (filePath: string, title?: string, suite?: string) => {
   if (!filePath)
     return {
-      project: "Inconnu",
       fileName: "N/A",
       feature: "Autre",
       category: "functional" as TestCategory,
     };
   const parts = filePath.split("/");
   const fileName = parts[parts.length - 1];
-  const projectLabel = getBusinessProject(filePath);
   const category = inferTestCategory(filePath, title);
   const feature = inferFeatureName(filePath, suite);
 
-  return { project: projectLabel, fileName, feature, category };
+  return { fileName, feature, category };
 };
 
 const DEVICE_CONFIG = [
@@ -367,63 +354,13 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
 
   const tableHeaderRef = useRef<HTMLDivElement>(null);
 
-  const currentRun = useMemo(() => {
-    if (runId) return allRuns.find((r) => r.id === runId);
-
-    if (projectFilter === "all") {
-      const compositeTests: TestData[] = [];
-      const seenTestTitles = new Set<string>();
-
-      PROJECTS_CONFIG.filter((p) => p.id !== "all").forEach((project) => {
-        const keywords = project.keywords || [project.id];
-
-        for (const run of allRuns) {
-          const projectTests = run.tests.filter((t) =>
-            keywords.some((kw) => t.file.toLowerCase().includes(kw)),
-          );
-
-          if (projectTests.length > 0) {
-            projectTests.forEach((test) => {
-              const uniqueKey = `${test.title}-${test.project}-${test.file}`;
-              if (!seenTestTitles.has(uniqueKey)) {
-                compositeTests.push(test);
-                seenTestTitles.add(uniqueKey);
-              }
-            });
-            break;
-          }
-        }
-      });
-
-      return {
-        id: "Composite View",
-        date: "État actuel (Tous les projets)",
-        tests: compositeTests,
-        stats: {
-          total: compositeTests.length,
-          expected: compositeTests.filter(
-            (t) => t.status === "passed" || t.status === "expected",
-          ).length,
-          unexpected: compositeTests.filter(
-            (t) => t.status === "failed" || t.status === "unexpected",
-          ).length,
-          flaky: compositeTests.filter((t) => t.status === "flaky").length,
-          skipped: compositeTests.filter((t) => t.status === "skipped").length,
-          duration: compositeTests.reduce((acc, t) => acc + t.duration, 0),
-        },
-      };
-    }
-
-    const targetLabel = PROJECTS_CONFIG.find(
-      (p) => p.id === projectFilter,
-    )?.label;
-    const runWithData = allRuns.find((run) =>
-      run.tests.some(
-        (t: TestData) => getBusinessProject(t.file) === targetLabel,
-      ),
-    );
-    return runWithData || allRuns[0];
-  }, [runId, allRuns, projectFilter]);
+  // Le serveur charge le run demandé (ou le dernier run du projet) avec ses tentatives.
+  const currentRun = useMemo(
+    () => (runId ? allRuns.find((r) => r.id === runId) : undefined) ?? allRuns[0],
+    [runId, allRuns],
+  );
+  const projectLabel = useProjectLabel();
+  const runProjectLabel = currentRun?.project ? projectLabel(currentRun.project) : "—";
 
   if (testTitleParam && testTitleParam !== lastProcessedTest && currentRun) {
     const targetTest = currentRun.tests.find(
@@ -497,7 +434,10 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
   const handleProjectChange = (projectId: string) => {
     setSelectedTest(null);
     const params = new URLSearchParams(searchParams.toString());
-    params.set("project", projectId);
+    if (projectId === "all") params.delete("project");
+    else params.set("project", projectId);
+    // Changer de projet affiche son dernier run.
+    params.delete("id");
     params.delete("test");
     params.delete("file");
     router.push(`?${params.toString()}`, { scroll: false });
@@ -553,13 +493,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
 
   const filteredTests = useMemo(() => {
     if (!currentRun) return [];
-    const targetLabel =
-      projectFilter !== "all"
-        ? PROJECTS_CONFIG.find((p) => p.id === projectFilter)?.label
-        : "all";
     return (currentRun.tests as TestData[])
       .filter((test) => {
-        const { project } = getTestData(test.file, test.title, test.suite);
         const device = test.project?.toLowerCase() || "";
         const testTags = getTestTags(test);
         const matchesSearch =
@@ -578,7 +513,6 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             return status === sf;
           });
 
-        const matchesProject = targetLabel === "all" || project === targetLabel;
         const matchesDevice =
           selectedDevices.length === 0 ||
           selectedDevices.some((d) => {
@@ -602,7 +536,6 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
         return (
           matchesSearch &&
           matchesStatus &&
-          matchesProject &&
           matchesDevice &&
           matchesTag &&
           matchesCategory
@@ -627,7 +560,6 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
     currentRun,
     searchTerm,
     statusFilters,
-    projectFilter,
     selectedDevices,
     tagFilter,
     categoryFilter,
@@ -743,7 +675,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 </span>
               )}
               <span className="text-[8px] font-bold uppercase tracking-wider text-slate-600 bg-slate-50 px-1 py-0.2 rounded border border-slate-200">
-                {getTestData(test.file, test.title, test.suite).project}
+                {runProjectLabel}
               </span>
               {test.project && (
                 <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200">
@@ -1141,7 +1073,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                       </div>
                       <div className="text-[10px] text-slate-400 font-mono font-medium flex flex-wrap items-center gap-2 mt-1">
                         <span className="text-[9px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
-                          {getTestData(selectedTest.file, selectedTest.title, selectedTest.suite).project}
+                          {runProjectLabel}
                         </span>
                         {selectedTest.project && (
                           <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">

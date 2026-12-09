@@ -19,9 +19,8 @@ import {
   getStoredProject,
   setStoredProject,
 } from "../../lib/utils";
-import ProjectSelector, {
-  PROJECTS_CONFIG,
-} from "../../components/ProjectSelector";
+import ProjectSelector from "../../components/ProjectSelector";
+import { useQaHubConfig } from "../../client/QaHubProvider";
 
 // Hook utilitaire pour remplacer le isMounted sans déclencher le linter
 function useIsClient() {
@@ -91,14 +90,17 @@ export default function DashboardClient({ history }: DashboardClientProps) {
   const pathname = usePathname();
   const isClient = useIsClient();
 
+  const { projects, environments } = useQaHubConfig();
   const selectedProject = searchParams.get("project") || "all";
-  const selectedEnvironment = searchParams.get("env") || "staging";
+  const projectDefaultEnv = projects.find((p) => p.slug === selectedProject)?.defaultEnvironment;
+  /** Environnement affiché : celui de l'URL, sinon celui du projet ; « all » ne filtre pas. */
+  const selectedEnvironment = searchParams.get("env") || projectDefaultEnv || "all";
 
   useEffect(() => {
     const projectParam = searchParams.get("project");
     if (!projectParam) {
       const savedProject = getStoredProject();
-      if (savedProject) {
+      if (savedProject && projects.some((p) => p.slug === savedProject)) {
         const params = new URLSearchParams(searchParams.toString());
         params.set("project", savedProject);
         router.replace(`${pathname}?${params.toString()}`, { scroll: false });
@@ -112,7 +114,7 @@ export default function DashboardClient({ history }: DashboardClientProps) {
     } else {
       setStoredProject(projectParam);
     }
-  }, [searchParams, router, pathname]);
+  }, [searchParams, router, pathname, projects]);
 
   const handleProjectChange = useCallback(
     (projectId: string) => {
@@ -141,117 +143,39 @@ export default function DashboardClient({ history }: DashboardClientProps) {
   );
 
   const filteredData = useMemo(() => {
-    // Include all runs (both CI and Local runs for local testing)
-    const effectiveHistory = history;
-
-    const envFilteredHistory = effectiveHistory.filter(
-      (run) => (run.environment || "staging").toLowerCase() === selectedEnvironment.toLowerCase(),
-    );
+    const envFilteredHistory =
+      selectedEnvironment === "all"
+        ? history
+        : history.filter((run) => (run.environment || "").toLowerCase() === selectedEnvironment.toLowerCase());
 
     if (selectedProject === "all") {
-      const projectStatuses = PROJECTS_CONFIG.filter((p) => p.id !== "all").map(
-        (project) => {
-          const keywords = project.keywords || [project.id];
-          const excludeKeywords = project.excludeKeywords || [];
-          let latestProjectRun = null;
-          for (const run of envFilteredHistory) {
-            const filteredTests = run.tests.filter((test) =>
-              keywords.some(
-                (kw) =>
-                  test.file.toLowerCase().includes(kw) ||
-                  (test.project && test.project.toLowerCase().includes(kw)),
-              ) &&
-              !excludeKeywords.some((ekw) => test.file.toLowerCase().includes(ekw)),
-            );
-            if (filteredTests.length > 0) {
-              const stats: RunStats = {
-                total: filteredTests.length,
-                expected: filteredTests.filter(
-                  (t) => t.status === "passed" || t.status === "expected",
-                ).length,
-                unexpected: filteredTests.filter(
-                  (t) => t.status === "failed" || t.status === "unexpected",
-                ).length,
-                skipped: filteredTests.filter((t) => t.status === "skipped")
-                  .length,
-                flaky: filteredTests.filter((t) => t.status === "flaky").length,
-                duration: filteredTests.reduce((acc, t) => acc + t.duration, 0),
-              };
-              const categories = computeCategoryBreakdown(filteredTests);
-              latestProjectRun = {
-                id: project.id,
-                label: project.label,
-                status: stats.unexpected > 0 ? "failed" : "passed",
-                stats,
-                lastRunId: run.id,
-                categories,
-              };
-              break;
-            }
-          }
-
-          return (
-            latestProjectRun || {
-              id: project.id,
+      const projectStatuses = projects.map((project) => {
+        const latest = envFilteredHistory.find((run) => run.project === project.slug && run.stats.total > 0);
+        return latest
+          ? {
+              id: project.slug,
               label: project.label,
-              status: "unknown",
-              stats: EMPTY_STATS,
-              lastRunId: "N/A",
+              status: latest.stats.unexpected > 0 ? "failed" : "passed",
+              stats: latest.stats,
+              lastRunId: latest.id,
+              categories: computeCategoryBreakdown(latest.tests),
             }
-          );
-        },
-      );
-
+          : { id: project.slug, label: project.label, status: "unknown", stats: EMPTY_STATS, lastRunId: "N/A" };
+      });
       return {
-        latestRun: envFilteredHistory.length > 0 ? envFilteredHistory[0] : null,
+        latestRun: envFilteredHistory[0] ?? null,
         history: envFilteredHistory,
         projectStatuses,
       };
     }
-    const currentProject = PROJECTS_CONFIG.find(
-      (p) => p.id === selectedProject,
-    );
-    const keywords = currentProject?.keywords || [selectedProject];
-    const excludeKeywords = currentProject?.excludeKeywords || [];
-    const processedHistory = envFilteredHistory.map((run) => {
-      const filteredTests = run.tests.filter((test) =>
-        keywords.some(
-          (kw) =>
-            test.file.toLowerCase().includes(kw) ||
-            (test.project && test.project.toLowerCase().includes(kw)),
-        ) &&
-        !excludeKeywords.some((ekw) => test.file.toLowerCase().includes(ekw)),
-      );
-      if (filteredTests.length === 0)
-        return { ...run, tests: [], stats: EMPTY_STATS };
-      const stats: RunStats = {
-        total: filteredTests.length,
-        expected: filteredTests.filter(
-          (t) => t.status === "passed" || t.status === "expected",
-        ).length,
-        unexpected: filteredTests.filter(
-          (t) => t.status === "failed" || t.status === "unexpected",
-        ).length,
-        skipped: filteredTests.filter((t) => t.status === "skipped").length,
-        flaky: filteredTests.filter((t) => t.status === "flaky").length,
-        duration: filteredTests.reduce((acc, t) => acc + t.duration, 0),
-      };
-      return { ...run, tests: filteredTests, stats };
-    });
-    const historyWithData = processedHistory.filter(
-      (run) => run.stats.total > 0,
-    );
+
+    const projectHistory = envFilteredHistory.filter((run) => run.project === selectedProject && run.stats.total > 0);
     return {
-      latestRun:
-        historyWithData.length > 0
-          ? historyWithData[0]
-          : processedHistory.length > 0
-            ? { ...processedHistory[0], stats: EMPTY_STATS, tests: [] }
-            : null,
-      history: historyWithData,
+      latestRun: projectHistory[0] ?? null,
+      history: projectHistory,
       projectStatuses: [],
     };
-  }, [history, selectedProject, selectedEnvironment]);
+  }, [history, projects, selectedProject, selectedEnvironment]);
 
   // Si pas encore monté sur le client, on ne rend rien pour éviter les erreurs d'hydratation
   if (!isClient) return null;
@@ -262,7 +186,7 @@ export default function DashboardClient({ history }: DashboardClientProps) {
         <div className="flex flex-col md:flex-row md:items-center gap-6">
           <div className="md:w-[380px] shrink-0">
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-              <LayoutDashboard className="text-blue-600 w-6 h-6" />
+              <LayoutDashboard className="text-(--qa-primary) w-6 h-6" />
               Tableau de Bord
             </h1>
           </div>
@@ -274,16 +198,13 @@ export default function DashboardClient({ history }: DashboardClientProps) {
         </div>
         <div className="flex items-center gap-4">
           <div className="flex gap-1.5 p-1 bg-slate-100 rounded-xl">
-            {[
-              { id: "dev", label: "Dev" },
-              { id: "staging", label: "Staging" },
-            ].map((env) => (
+            {[{ id: "all", label: "Tous" }, ...environments].map((env) => (
               <button
                 key={env.id}
                 onClick={() => handleEnvironmentChange(env.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   selectedEnvironment === env.id
-                    ? "bg-white text-blue-600 shadow-sm"
+                    ? "bg-white text-(--qa-primary) shadow-sm"
                     : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
                 }`}
               >

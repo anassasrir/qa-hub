@@ -139,6 +139,9 @@ export interface RunData {
   project?: string;
   branch?: string;
   environment?: string;
+  commitSha?: string;
+  /** Lien vers le pipeline de CI. */
+  runUrl?: string;
   stats: RunStats;
   tests: TestData[];
 }

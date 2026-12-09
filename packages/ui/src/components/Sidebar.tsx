@@ -15,23 +15,31 @@ import {
   GitCompare,
   Sparkles,
   Eye,
+  Bug,
 } from "lucide-react";
+import { useQaHubConfig } from "../client/QaHubProvider";
+import type { PublicConfig } from "../public-config";
 
-const navigation = [
-  { name: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Historique", href: "/history", icon: History },
-  { name: "Comparaison des Runs", href: "/compare", icon: GitCompare },
-  { name: "Tests Visuels", href: "/visual", icon: Eye },
-  { name: "Dernier run", href: "/details", icon: FileText },
-  { name: "Plan de test", href: "/testplan", icon: BookOpen },
-  { name: "Qualité du code", href: "/quality", icon: ShieldCheck },
-  { name: "Générateur Gherkin", href: "/generator", icon: Sparkles },
+type Feature = keyof PublicConfig["features"];
+
+export const NAVIGATION: { name: string; href: string; icon: typeof LayoutDashboard; feature: Feature }[] = [
+  { name: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard, feature: "dashboard" },
+  { name: "Historique", href: "/history", icon: History, feature: "history" },
+  { name: "Comparaison des Runs", href: "/compare", icon: GitCompare, feature: "compare" },
+  { name: "Tests Visuels", href: "/visual", icon: Eye, feature: "visual" },
+  { name: "Dernier run", href: "/details", icon: FileText, feature: "details" },
+  { name: "Plan de test", href: "/testplan", icon: BookOpen, feature: "testplan" },
+  { name: "Bugs", href: "/bugs", icon: Bug, feature: "bugs" },
+  { name: "Qualité du code", href: "/quality", icon: ShieldCheck, feature: "quality" },
+  { name: "Générateur Gherkin", href: "/generator", icon: Sparkles, feature: "generator" },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ hidden = [] }: { hidden?: Feature[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentProject = searchParams.get("project");
+  const { branding, features } = useQaHubConfig();
+  const navigation = NAVIGATION.filter((item) => features[item.feature] && !hidden.includes(item.feature));
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -49,11 +57,16 @@ export default function Sidebar() {
           href={getHrefWithProject("/dashboard")}
           className="flex items-center gap-3 shrink-0 group transition-transform active:scale-95"
         >
-          <div className="w-9 h-9 bg-blue-600 group-hover:bg-blue-500 rounded-xl flex items-center justify-center transition-colors shadow-md shadow-blue-600/30">
-            <Beaker className="w-5 h-5 text-white" />
-          </div>
+          {branding.logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- logo d'instance, URL libre
+            <img src={branding.logoUrl} alt="" className="w-9 h-9 rounded-xl object-contain" />
+          ) : (
+            <div className="w-9 h-9 bg-(--qa-primary) rounded-xl flex items-center justify-center shadow-md">
+              <Beaker className="w-5 h-5 text-white" />
+            </div>
+          )}
           <span className="text-lg font-black text-white tracking-tight whitespace-nowrap">
-            {process.env.NEXT_PUBLIC_DASHBOARD_TITLE || "QA Engineering Hub"}
+            {branding.name}
           </span>
         </Link>
 
@@ -71,13 +84,13 @@ export default function Sidebar() {
                 href={hrefWithProject}
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold tracking-wide transition-all duration-200 whitespace-nowrap group ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-900/30"
+                    ? "bg-(--qa-primary) text-white shadow-md"
                     : "text-slate-400 hover:text-white hover:bg-slate-800/80"
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? "text-white" : "text-slate-400 group-hover:text-blue-400"
+                    isActive ? "text-white" : "text-slate-400 group-hover:text-white"
                   }`}
                 />
                 <span>{item.name}</span>
@@ -115,7 +128,7 @@ export default function Sidebar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-sm"
+                    ? "bg-(--qa-primary) text-white shadow-sm"
                     : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >

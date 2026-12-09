@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent } from "../test/render";
 import FailureRadar from "./FailureRadar";
 import React from "react";
 import { useRouter, useSearchParams } from "next/navigation";

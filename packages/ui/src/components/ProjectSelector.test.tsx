@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent } from "../test/render";
 import ProjectSelector from "./ProjectSelector";
 import React from "react";
 
@@ -28,7 +28,7 @@ describe("ProjectSelector", () => {
 
     const demoButton = screen.getByText("Demo Store QA Hub");
     expect(demoButton).toHaveClass("bg-white");
-    expect(demoButton).toHaveClass("text-blue-600");
+    expect(demoButton).toHaveClass("text-(--qa-primary)");
   });
 
   it("should call onProjectChange when a button is clicked", () => {

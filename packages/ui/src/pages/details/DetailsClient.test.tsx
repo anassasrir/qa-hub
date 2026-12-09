@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent } from "../../test/render";
 import DetailsClient from "./DetailsClient";
 import React from "react";
 import { ProjectSelectorProps } from "../../components/ProjectSelector";
@@ -33,10 +33,6 @@ vi.mock("../../components/ProjectSelector", () => ({
       <option value="demo">Demo Store</option>
     </select>
   ),
-  PROJECTS_CONFIG: [
-    { id: "all", label: "All Projects" },
-    { id: "demo", label: "Demo Store", keywords: ["demo", "demo-store", "shop"] },
-  ],
 }));
 
 // mock scrollIntoView
@@ -238,7 +234,8 @@ describe("DetailsClient", () => {
     render(<DetailsClient allRuns={mockRuns} />);
     const selector = screen.getByTestId("project-selector");
     fireEvent.change(selector, { target: { value: "demo" } });
-    expect(mockPush).toHaveBeenCalledWith("?id=run-123&project=demo", {
+    // Changer de projet affiche son dernier run : l'identifiant du run est retiré.
+    expect(mockPush).toHaveBeenCalledWith("?project=demo", {
       scroll: false,
     });
   });
@@ -275,7 +272,7 @@ describe("DetailsClient", () => {
     ).toBeInTheDocument();
 
     // router.push should be called with test and file removed
-    expect(mockPush).toHaveBeenCalledWith("?id=run-123&project=all", {
+    expect(mockPush).toHaveBeenCalledWith("?", {
       scroll: false,
     });
   });

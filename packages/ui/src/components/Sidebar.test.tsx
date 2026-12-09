@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent } from "../test/render";
 import Sidebar from "./Sidebar";
 import React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -46,7 +46,7 @@ describe("Sidebar", () => {
     render(<Sidebar />);
 
     const dashboardLink = screen.getByText("Tableau de bord").closest("a");
-    expect(dashboardLink).toHaveClass("bg-blue-600");
+    expect(dashboardLink).toHaveClass("bg-(--qa-primary)");
   });
 
   it("should include project param in links if present", () => {
