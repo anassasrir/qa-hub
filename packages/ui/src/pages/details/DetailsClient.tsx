@@ -176,6 +176,15 @@ const stripAnsi = (str: string) => {
   );
 };
 
+/** Message puis pile d'appels : la pile seule ne dit pas ce qui était attendu. */
+export const formatError = (error: { message?: string; stack?: string }) => {
+  const message = error.message ?? "";
+  const stack = error.stack ?? "";
+  if (!stack) return message;
+  if (!message || stack.includes(message)) return stack;
+  return `${message}\n\n${stack}`;
+};
+
 function ReproductionSteps({
   steps,
   depth = 0,
@@ -1434,10 +1443,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                       </div>
                       <div className="bg-slate-900 rounded-2xl p-4 overflow-x-auto">
                         <pre className="text-[10px] font-mono text-slate-300 leading-relaxed whitespace-pre-wrap">
-                          {stripAnsi(
-                            currentResult.error.stack ||
-                              currentResult.error.message,
-                          )}
+                          {stripAnsi(formatError(currentResult.error))}
                         </pre>
                       </div>
                     </div>

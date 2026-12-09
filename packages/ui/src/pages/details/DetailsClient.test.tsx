@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "../../test/render";
-import DetailsClient from "./DetailsClient";
+import DetailsClient, { formatError } from "./DetailsClient";
 import React from "react";
 import { ProjectSelectorProps } from "../../components/ProjectSelector";
 import { RunData } from "../../lib/utils";
@@ -221,7 +221,7 @@ describe("DetailsClient", () => {
     expect(screen.getByText("Capture d'écran")).toBeInTheDocument();
     expect(screen.getByText("Vidéo")).toBeInTheDocument();
     expect(screen.getByText("Stacktrace")).toBeInTheDocument();
-    expect(screen.getByText("Some stack trace")).toBeInTheDocument();
+    expect(screen.getByText(/Error with trace\s+Some stack trace/)).toBeInTheDocument();
 
     // Trigger window.open
     const image = screen.getByAltText("screenshot");
@@ -323,5 +323,21 @@ describe("DetailsClient", () => {
     // "Composants" should be present in the category filter and the feature tree
     const compElements = screen.getAllByText("Composants");
     expect(compElements.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("formatError", () => {
+  it("affiche le message avant la pile d'appels", () => {
+    expect(formatError({ message: 'Expected: "45,00 €"', stack: "    at a.ts:1:1" })).toBe(
+      'Expected: "45,00 €"\n\n    at a.ts:1:1',
+    );
+  });
+
+  it("ne répète pas un message déjà contenu dans la pile", () => {
+    expect(formatError({ message: "Boom", stack: "Error: Boom\n    at a.ts:1:1" })).toBe("Error: Boom\n    at a.ts:1:1");
+  });
+
+  it("se contente du message sans pile", () => {
+    expect(formatError({ message: "Boom", stack: "" })).toBe("Boom");
   });
 });
