@@ -23,6 +23,9 @@ export function themeVars(theme: Theme): Record<string, string> {
     "--qa-bg": theme.background,
     "--qa-surface": theme.surface,
     "--color-white": theme.surface,
+    // Valeurs de `display` pour les éléments propres à un mode (ex. logos en couleur en clair).
+    "--qa-light-only": theme.mode === "light" ? "inline-block" : "none",
+    "--qa-dark-only": theme.mode === "dark" ? "inline-block" : "none",
   };
   for (const key of THEME_COLOR_KEYS) vars[`--qa-${key}`] = theme.colors[key];
   for (const key of TONED_KEYS) {
