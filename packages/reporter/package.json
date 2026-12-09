@@ -1,0 +1,36 @@
+{
+  "name": "@anassasrir/qa-hub-reporter",
+  "version": "0.1.0",
+  "description": "Envoie les résultats de test et de qualité d'une CI vers une instance qa-hub, sans jamais faire échouer le pipeline",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "qa-hub-reporter": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "fixtures:generate": "tsx scripts/generate-fixtures.ts",
+    "demo": "tsx scripts/demo.ts"
+  },
+  "devDependencies": {
+    "@anassasrir/qa-hub-core": "workspace:*",
+    "@electric-sql/pglite": "^0.6.2",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "drizzle-orm": "0.45.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}
