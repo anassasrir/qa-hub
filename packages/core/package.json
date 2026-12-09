@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./config": "./src/config/index.ts",
-    "./db": "./src/db/index.ts"
+    "./db": "./src/db/index.ts",
+    "./ingest": "./src/ingest/index.ts",
+    "./trackers": "./src/trackers/index.ts"
   },
   "scripts": {
     "test": "vitest run",
