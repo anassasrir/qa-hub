@@ -20,6 +20,8 @@ import TestPlanClient from "../pages/testplan/TestPlanClient";
 import { brandingCss, toPublicConfig, type PublicConfig } from "../public-config";
 import { createDataLoaders } from "./data";
 import { generateGherkin } from "./generate-gherkin";
+import { themeChoiceCss } from "../lib/theme-tokens";
+import { themeInitScript } from "../lib/theme-preference";
 
 export interface QaHubOptions {
   config: QaHubConfig;
@@ -86,12 +88,24 @@ export function createQaHub(options: QaHubOptions) {
 
   function Layout({ children }: { children: React.ReactNode }) {
     return (
-      <html lang={publicConfig.branding.locale} className="h-full antialiased [scrollbar-gutter:stable]">
+      // Le script en tête de <body> pose data-qa-theme avant l'hydratation : attribut volontairement différent.
+      <html
+        lang={publicConfig.branding.locale}
+        className="h-full antialiased [scrollbar-gutter:stable]"
+        suppressHydrationWarning
+      >
         <body className="min-h-full flex flex-col bg-(--qa-bg) tech-grid font-sans">
+          {/* Thème choisi sur /design, posé avant l'affichage du contenu. */}
+          <script dangerouslySetInnerHTML={{ __html: themeInitScript(THEME_IDS) }} />
           {/* Couleurs de la marque ; React place la feuille dans <head>. */}
           <style href="qa-hub-branding" precedence="high">
             {brandingCss(publicConfig)}
           </style>
+          {publicConfig.features.design && (
+            <style href="qa-hub-themes" precedence="high">
+              {themeChoiceCss(THEME_IDS.map((id) => THEMES[id]))}
+            </style>
+          )}
           <QaHubProvider config={publicConfig}>
             <Suspense fallback={<div className="qa-fixed-neutrals h-16 w-full bg-slate-900 border-b border-slate-800" />}>
               <Sidebar />

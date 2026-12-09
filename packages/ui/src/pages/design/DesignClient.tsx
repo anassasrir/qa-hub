@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { Activity, Bug, Check, CircleSlash, Info, Palette, RefreshCw, TriangleAlert, X } from "lucide-react";
 import { NEUTRAL_STEPS, type Theme } from "@anassasrir/qa-hub-core/themes";
 import ActivityTrendChart from "../../components/ActivityTrendChart";
@@ -28,6 +28,7 @@ import {
   type Tone,
 } from "../../components/ui";
 import { contrast } from "../../lib/color";
+import { applyThemeChoice, readThemeChoice, subscribeThemeChoice } from "../../lib/theme-preference";
 import { TONED_KEYS, themeVars, tones, type TonedKey } from "../../lib/theme-tokens";
 import { SAMPLE_HISTORY, SAMPLE_RUN } from "./samples";
 
@@ -132,24 +133,18 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
   const options = [{ id: "instance", label: `Instance (${instanceTheme.label})`, theme: instanceTheme }].concat(
     themes.map((t) => ({ id: t.id, label: t.label, theme: t })),
   );
-  const [selected, setSelected] = useState("instance");
+  const ids = themes.map((t) => t.id);
+  // Thème mémorisé dans le navigateur ; « instance » sans choix (et côté serveur).
+  const selected = useSyncExternalStore(
+    subscribeThemeChoice,
+    () => readThemeChoice(ids) ?? "instance",
+    () => "instance",
+  );
+  const setSelected = (id: string) => applyThemeChoice(id === "instance" ? null : id);
   const theme = options.find((o) => o.id === selected)?.theme ?? instanceTheme;
   const [project, setProject] = useState("all");
   const [environment, setEnvironment] = useState("all");
   const [search, setSearch] = useState("");
-
-  // Le thème prévisualisé s'applique à toute la page (fond pointillé compris), puis est retiré en
-  // quittant /design.
-  useEffect(() => {
-    const root = document.documentElement;
-    const vars = themeVars(theme);
-    for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
-    root.style.colorScheme = theme.mode;
-    return () => {
-      for (const name of Object.keys(vars)) root.style.removeProperty(name);
-      root.style.colorScheme = "";
-    };
-  }, [theme]);
 
   return (
     <div

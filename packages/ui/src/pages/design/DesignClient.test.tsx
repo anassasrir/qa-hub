@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, afterEach } from "vitest";
 import { THEME_IDS, THEMES, resolveTheme } from "@anassasrir/qa-hub-core/themes";
 import { fireEvent, render, screen, within } from "../../test/render";
 import DesignClient from "./DesignClient";
@@ -13,6 +13,11 @@ vi.mock("next/navigation", () => ({
 const themes = THEME_IDS.map((id) => THEMES[id]);
 
 describe("DesignClient", () => {
+  afterEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute("data-qa-theme");
+  });
+
   it("applique le thème de l'instance, surcharges comprises", () => {
     render(<DesignClient instanceTheme={resolveTheme("classic", { primary: "#123456" })} themes={themes} />);
     const preview = screen.getByTestId("design-preview");
@@ -30,15 +35,19 @@ describe("DesignClient", () => {
     expect(screen.getByRole("radio", { name: "Sombre" })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("applique le thème prévisualisé à toute la page, puis le retire en quittant /design", () => {
+  it("mémorise le thème choisi pour toutes les pages, puis revient au thème de l'instance", () => {
     const { unmount } = render(<DesignClient instanceTheme={THEMES.classic} themes={themes} />);
     fireEvent.click(screen.getByRole("radio", { name: "Sombre" }));
-    const root = document.documentElement;
-    expect(root.style.getPropertyValue("--qa-bg")).toBe(THEMES.dark.background);
-    expect(root.style.colorScheme).toBe("dark");
+    expect(document.documentElement.getAttribute("data-qa-theme")).toBe("dark");
     unmount();
-    expect(root.style.getPropertyValue("--qa-bg")).toBe("");
-    expect(root.style.colorScheme).toBe("");
+    // En quittant /design, le choix reste appliqué ; en y revenant, il est présélectionné.
+    expect(document.documentElement.getAttribute("data-qa-theme")).toBe("dark");
+    render(<DesignClient instanceTheme={THEMES.classic} themes={themes} />);
+    expect(screen.getByRole("radio", { name: "Sombre" })).toHaveAttribute("aria-checked", "true");
+
+    fireEvent.click(screen.getByRole("radio", { name: /^Instance/ }));
+    expect(document.documentElement.hasAttribute("data-qa-theme")).toBe(false);
+    expect(localStorage.getItem("qa-hub-theme")).toBeNull();
   });
 
   it("présente les couleurs, les composants et les graphiques", () => {
