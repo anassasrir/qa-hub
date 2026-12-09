@@ -8,6 +8,31 @@ import React from "react";
 import { Search, type LucideIcon } from "lucide-react";
 import ProjectSelector from "./ProjectSelector";
 
+/**
+ * Échelle typographique unique (règle UI-04). Toute l'interface s'y tient : petits textes en
+ * semi-gras, titres et chiffres en gras, une seule taille pour les libellés et badges.
+ */
+export const TYPE = {
+  /** Titre de page (en-tête). */
+  pageTitle: "text-2xl font-bold tracking-tight text-slate-900",
+  /** Titre de section, au-dessus d'un groupe de cartes. */
+  sectionTitle: "text-base font-bold text-slate-900",
+  /** Titre de carte. */
+  cardTitle: "text-sm font-bold text-slate-900 leading-tight",
+  /** Texte courant. */
+  body: "text-sm text-slate-700",
+  /** Texte secondaire : sous-titres, dates, métadonnées. */
+  caption: "text-xs text-slate-500",
+  /** Libellé en petites capitales : champs, colonnes, badges. */
+  label: "text-[11px] font-semibold uppercase tracking-wider text-slate-500",
+  /** Chiffre clé d'une carte. */
+  value: "text-2xl font-bold tabular-nums text-slate-900",
+  /** Commandes : boutons, commutateurs, champs. */
+  control: "text-sm font-semibold",
+  /** Code, chemins de fichiers, identifiants. */
+  code: "font-mono text-xs text-slate-700",
+} as const;
+
 /** Conteneur de page : même largeur et mêmes marges partout. */
 export function PageLayout({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`space-y-6 p-6 md:p-10 max-w-[1600px] mx-auto text-slate-900 ${className}`}>{children}</div>;
@@ -38,7 +63,7 @@ export function PageHeader({ icon: Icon, title, project, selector, actions, ref 
     >
       <div className="flex flex-col md:flex-row md:items-center gap-6 min-w-0">
         <div className="md:w-[380px] shrink-0">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-3 whitespace-nowrap">
+          <h1 className={`${TYPE.pageTitle} flex items-center gap-3 whitespace-nowrap`}>
             <Icon className="text-(--qa-primary) w-6 h-6 shrink-0" />
             {title}
           </h1>
@@ -105,7 +130,7 @@ export function CardHeader({
         )}
         <div className="min-w-0">
           <h3 className={CARD_TITLE}>{title}</h3>
-          {subtitle && <p className="text-xs text-slate-500 truncate">{subtitle}</p>}
+          {subtitle && <p className={`${TYPE.caption} truncate`}>{subtitle}</p>}
         </div>
       </div>
       {action}
@@ -114,10 +139,10 @@ export function CardHeader({
 }
 
 /** Style des titres de carte, pour les rares cartes qui composent leur propre en-tête. */
-export const CARD_TITLE = "text-sm font-bold text-slate-900 leading-tight truncate";
+export const CARD_TITLE = `${TYPE.cardTitle} truncate`;
 
 /** Libellé de section (au-dessus d'un groupe de cartes ou d'un champ). */
-export const SECTION_LABEL = "text-[10px] font-bold uppercase tracking-wider text-slate-500";
+export const SECTION_LABEL = TYPE.label;
 
 export type Tone = "passed" | "failed" | "flaky" | "skipped" | "primary";
 
@@ -135,7 +160,7 @@ export function StatusBadge({
 }) {
   return (
     <span
-      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border"
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border"
       style={
         solid
           ? { backgroundColor: `var(--qa-${tone})`, color: `var(--qa-on-${tone})`, borderColor: "transparent" }
@@ -168,7 +193,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl ${TYPE.control} border transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 ${BUTTON_VARIANTS[variant]} ${className}`}
     />
   );
 }
@@ -194,7 +219,7 @@ export function SegmentedControl<T extends string>({
           role="radio"
           aria-checked={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg ${TYPE.control} transition-all ${
             value === o.id ? "bg-white text-(--qa-primary-strong) shadow-sm" : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
           }`}
         >
@@ -208,7 +233,7 @@ export function SegmentedControl<T extends string>({
 /** Compteur discret dans l'en-tête (ex. « 16 scénarios • 35s »). */
 export function HeaderPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold font-mono whitespace-nowrap">
+    <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold tabular-nums whitespace-nowrap">
       {children}
     </span>
   );
@@ -238,14 +263,14 @@ export function SearchField({
         disabled={disabled}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary) focus:ring-2 focus:ring-(--qa-primary-soft) outline-none transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder-slate-400 focus:bg-white focus:border-(--qa-primary) focus:ring-2 focus:ring-(--qa-primary-soft) outline-none transition-all disabled:opacity-60 disabled:cursor-not-allowed"
       />
     </div>
   );
 }
 
 /** Titre de section dans une page (au-dessus d'un groupe de cartes). */
-export const SECTION_TITLE = "text-base font-bold text-slate-900";
+export const SECTION_TITLE = TYPE.sectionTitle;
 
 /** Barre de filtres, juste sous l'en-tête. */
 export function FilterBar({ children }: { children: React.ReactNode }) {
@@ -261,8 +286,8 @@ export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; 
   return (
     <div className="bg-slate-50/50 p-16 rounded-2xl border border-slate-200 border-dashed flex flex-col items-center justify-center text-center min-h-[300px]">
       <Icon size={40} className="text-slate-300 mb-4" />
-      <p className="text-sm font-bold text-slate-600">{title}</p>
-      {children && <div className="text-xs text-slate-500 mt-2 max-w-md">{children}</div>}
+      <p className={TYPE.cardTitle}>{title}</p>
+      {children && <div className={`${TYPE.caption} mt-2 max-w-md leading-relaxed`}>{children}</div>}
     </div>
   );
 }
