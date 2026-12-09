@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, type Page } from "@playwright/test";
 
 /** Erreurs JavaScript de la page, pour vérifier qu'aucune page ne casse côté navigateur. */
 function trackErrors(page: Page) {
@@ -187,5 +187,22 @@ test.describe("mise en page", () => {
     }
     for (const path of Object.keys(positions)) expect(positions[path], path).toBe(positions["/history"]);
     for (const path of withProject) expect(selectors[path], path).toBe(selectors["/history"]);
+  });
+
+  test("la barre de défilement d'une page longue ne décale pas le contenu", async ({ baseURL }) => {
+    // Le mode headless masque les barres de défilement : on les réactive, comme sous Windows.
+    const browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+    try {
+      const page = await browser.newPage({ viewport: { width: 1882, height: 800 }, baseURL });
+      const xs: Record<string, number> = {};
+      for (const path of ["/dashboard", "/history"]) {
+        await page.goto(path);
+        const title = await page.getByTestId("page-header").first().getByRole("heading", { level: 1 }).boundingBox();
+        xs[path] = Math.round(title!.x);
+      }
+      expect(xs["/history"]).toBe(xs["/dashboard"]);
+    } finally {
+      await browser.close();
+    }
   });
 });
