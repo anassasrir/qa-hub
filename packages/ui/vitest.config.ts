@@ -12,7 +12,7 @@ export default defineConfig({
       include: ["src/**"],
       exclude: ["src/**/*.test.{ts,tsx}", "src/test/**"],
       // Cliquet : relever ces seuils quand la couverture progresse, ne jamais les baisser.
-      thresholds: { statements: 71, branches: 67, functions: 79, lines: 72 },
+      thresholds: { statements: 83, branches: 73, functions: 84, lines: 84 },
     },
   },
 });
