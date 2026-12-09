@@ -1,6 +1,6 @@
 {
   "name": "qa-hub",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Agnostic Enterprise QA Automation Framework, Agentic Starter Kit & White-Label Dashboard",
   "private": true,
   "type": "module",
