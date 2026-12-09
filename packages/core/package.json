@@ -17,6 +17,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./config": "./src/config/index.ts",
+    "./themes": "./src/config/themes.ts",
     "./db": "./src/db/index.ts",
     "./migrations": "./src/db/migrations.ts",
     "./ingest": "./src/ingest/index.ts",

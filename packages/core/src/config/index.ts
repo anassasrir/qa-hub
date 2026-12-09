@@ -9,6 +9,7 @@ import type { TrackerConfig } from "./trackers";
 
 export * from "./schema";
 export * from "./trackers";
+export * from "./themes";
 
 /** Erreur levée quand une configuration est invalide ; le message liste chaque problème. */
 export class QaHubConfigError extends Error {

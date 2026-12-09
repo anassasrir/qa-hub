@@ -53,37 +53,45 @@
           "default": "dd/MM/yyyy",
           "type": "string"
         },
+        "theme": {
+          "default": "classic",
+          "type": "string",
+          "enum": [
+            "classic",
+            "ocean",
+            "contrast",
+            "dark"
+          ]
+        },
         "colors": {
           "default": {},
           "type": "object",
           "properties": {
             "primary": {
-              "default": "#2563eb",
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             },
             "accent": {
-              "default": "#f59e0b",
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             },
             "passed": {
-              "default": "#16a34a",
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             },
             "failed": {
-              "default": "#dc2626",
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             },
             "flaky": {
-              "default": "#d97706",
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             },
             "skipped": {
-              "default": "#737373",
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
+            },
+            "empty": {
               "type": "string",
               "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
             }
@@ -2766,6 +2774,10 @@
         },
         "generator": {
           "default": false,
+          "type": "boolean"
+        },
+        "design": {
+          "default": true,
           "type": "boolean"
         }
       }
