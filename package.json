@@ -22,6 +22,8 @@
     "secrets:run": "node tools/secrets/run-with-secrets.ts",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --parallel exec tsc --noEmit",
+    "build": "pnpm -r --if-present build",
+    "check": "pnpm typecheck && pnpm lint && pnpm test:coverage && pnpm build",
     "clean:cache": "rm -rf apps/playground/.next",
     "clean:reports": "rm -rf artifact test-results playwright-report"
   },
