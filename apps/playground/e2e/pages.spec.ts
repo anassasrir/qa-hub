@@ -203,7 +203,7 @@ test.describe("mise en page", () => {
     const withProject = ["/dashboard", "/history", "/compare", "/details", "/testplan", "/bugs", "/quality"];
     const positions: Record<string, string> = {};
     const selectors: Record<string, string> = {};
-    for (const path of [...withProject, "/generator", "/design"]) {
+    for (const path of [...withProject, "/design"]) {
       await page.goto(withProject.includes(path) ? `${path}?project=demo` : path);
       positions[path] = JSON.stringify(await measure(page));
       if (withProject.includes(path)) {

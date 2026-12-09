@@ -21,5 +21,4 @@ export default defineConfig({
     { slug: "vitrine", label: "Site vitrine", repo: "acme/vitrine", defaultEnvironment: "production" },
   ],
   tracker: { type: "github", repo: "acme/demo" },
-  features: { generator: true },
 });

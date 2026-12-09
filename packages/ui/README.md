@@ -23,12 +23,11 @@ Chaque fichier `app/` réexporte ce dont il a besoin :
 | --- | --- |
 | `app/layout.tsx` | `export const metadata = qaHub.metadata; export default qaHub.Layout;` |
 | `app/page.tsx` | `export default qaHub.pages.Home;` (redirige vers le tableau de bord) |
-| `app/<page>/page.tsx` | `qaHub.pages.Dashboard`, `History`, `Compare`, `Details`, `TestPlan`, `Bugs`, `Quality`, `Generator` |
+| `app/<page>/page.tsx` | `qaHub.pages.Dashboard`, `History`, `Compare`, `Details`, `TestPlan`, `Bugs`, `Quality`, `Design` |
 | `app/api/ingest/runs/route.ts` | `export const POST = qaHub.routes.ingestRuns;` |
 | `app/api/ingest/quality/route.ts` | `export const POST = qaHub.routes.ingestQuality;` |
 | `app/api/attachments/[...key]/route.ts` | `export const GET = qaHub.routes.getAttachment;` |
 | `app/api/cron/trackers/route.ts` | `export const GET = qaHub.routes.cronTrackers;` |
-| `app/api/generate-gherkin/route.ts` | `export const POST = qaHub.routes.generateGherkin;` |
 
 Les pages sont dynamiques (`export const dynamic = "force-dynamic"`). Une page désactivée dans
 `features` répond 404.
