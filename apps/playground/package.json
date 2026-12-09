@@ -1,15 +1,17 @@
 {
   "name": "@qa-hub/playground",
   "version": "1.0.0",
-  "description": "Instance qa-hub de démonstration : coquille Next qui monte les pages de @anassasrir/qa-hub-ui",
+  "description": "Instance qa-hub de démonstration : config exemple, données fictives et tests E2E de l'interface",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "pnpm db:migrate && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "tsx scripts/migrate.mts"
+    "db:migrate": "tsx scripts/migrate.mts",
+    "seed": "tsx scripts/seed.mts"
   },
   "dependencies": {
     "@anassasrir/qa-hub-core": "workspace:*",
