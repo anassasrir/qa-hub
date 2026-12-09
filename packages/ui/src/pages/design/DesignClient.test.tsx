@@ -35,9 +35,11 @@ describe("DesignClient", () => {
     for (const title of ["Couleurs de marque et de statut", "Neutres et surfaces", "Typographie", "Composants et états"]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
-    const badges = screen.getByRole("heading", { name: "Badges de statut" }).parentElement!;
+    const badges = screen.getByRole("heading", { name: "Badges de statut" }).closest(".rounded-2xl") as HTMLElement;
     expect(within(badges).getAllByText("Instable")).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: "Sélecteur de projet" })).toBeInTheDocument();
+    for (const title of ["En-tête de page", "Barre de filtres", "Boutons", "État vide", "En-tête de carte"]) {
+      expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+    }
     expect(screen.getAllByText(/AA/).length).toBeGreaterThan(10);
     expect(screen.queryByText("✗")).not.toBeInTheDocument();
   });
