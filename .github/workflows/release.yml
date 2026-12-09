@@ -1,0 +1,84 @@
+# Release (REL-02) : après une CI verte sur main, si la version de package.json n'est pas encore
+# taguée, publie les packages @anassasrir/qa-hub-* sur GitHub Packages puis crée le tag et la
+# release `vX.Y.Z`. Pour publier : monter la même version dans package.json et packages/*/package.json.
+name: release
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Version à publier
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          for p in core ui reporter; do
+            v=$(node -p "require('./packages/$p/package.json').version")
+            if [ "$v" != "$version" ]; then
+              echo "::error::packages/$p est en $v, package.json en $version : les versions doivent être identiques."
+              exit 1
+            fi
+          done
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version existe déjà : rien à publier."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        if: steps.version.outputs.publish == 'true'
+        with:
+          version: 11.0.8
+
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.publish == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: "@anassasrir"
+
+      - name: Install
+        if: steps.version.outputs.publish == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build du reporter
+        if: steps.version.outputs.publish == 'true'
+        run: pnpm --filter @anassasrir/qa-hub-reporter build
+
+      # pnpm ignore les packages privés et les versions déjà publiées : une relance après un échec
+      # partiel ne republie rien.
+      - name: Publication sur GitHub Packages
+        if: steps.version.outputs.publish == 'true'
+        run: pnpm -r publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag et release
+        if: steps.version.outputs.publish == 'true'
+        run: gh release create "v${{ steps.version.outputs.version }}" --target "${{ github.event.workflow_run.head_sha }}" --title "v${{ steps.version.outputs.version }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
