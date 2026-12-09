@@ -65,7 +65,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
       
       const mockGherkin = `# language: fr
 # URL : https://app.example.com/
-@${project} @souscription @visual
+@${project} @regression
 Fonctionnalité: ${featureName}
 
   Scénario: Validation fonctionnelle nominative de l'actualisation

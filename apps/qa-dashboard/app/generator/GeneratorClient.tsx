@@ -17,53 +17,28 @@ import {
   Send,
 } from "lucide-react";
 
-// Dictionnaire universel des correspondances sémantiques pour le Page Object Model (POM) Demo Store / SHOP
+// Correspondances génériques entre méthodes de Page Object et étapes Gherkin.
+// Une instance peut les enrichir avec le vocabulaire métier de ses projets.
 const POM_METHOD_MAPPINGS: {
   [key: string]: string | ((args: string) => string);
 } = {
-  enablefastmode: 'j\'active le mode "Fast Mode"',
-  disablefastmode: 'je désactive le mode "Fast Mode"',
-  openoperationssimplemenu: "j'ouvre le menu des opérations simples",
-  selectnouvellesouscription: 'je sélectionne "Nouvelle souscription"',
-  selectoperation: 'je sélectionne "Effectuer une opération"',
   validate: "je valide",
-  validateinformation: "je valide les informations",
-  validatedepositaccount: "je valide le compte de dépôt",
-  gotosituation: "je vais sur la page Situation",
-  gotoupdatesituation:
-    "je vais sur le formulaire d'actualisation de ma situation",
-  gotopatrimony: "je vais sur la page Patrimoine",
-  gotoupdatepatrimony:
-    "je vais sur le formulaire d'actualisation de mon patrimoine",
-  gotobudget: "je vais sur la page Budget",
-  gotoupdatebudget: "je vais sur le formulaire d'actualisation de mon budget",
-  gototransmisssion: "je vais sur la page Transmission",
   continue: 'je clique sur "Continuer"',
-  setneutrepreferences:
-    'je définis les préférences conformité et Taxonomie sur "Neutre"',
-  handlesessionmodal: "je valide le message de session",
-  waitforreportloaded: "j'attends le chargement du rapport",
+  save: 'je clique sur "Enregistrer"',
+  cancel: 'je clique sur "Annuler"',
+  submit: "je soumets le formulaire",
+  login: "je me connecte",
+  logout: "je me déconnecte",
+  gotohome: "je vais sur la page d'accueil",
+  closemodal: "je ferme la modale",
+  waitforpageloaded: "j'attends le chargement de la page",
 
   // Méthodes dynamiques acceptant des arguments
-  addfund: (args) => `j'ajoute le fonds ${args}`,
-  fillinitialdeposit: (args) =>
-    `je saisis un versement initial de ${args} euros`,
-  fillmonthlydeposit: (args) =>
-    `je saisis un versement programmé de ${args} euros`,
-  fillcomplementaryinvestment: (args) =>
-    `je saisis un versement complémentaire de ${args} euros`,
-  fillinitialinvestment: (args) =>
-    `je saisis un versement initial de ${args} euros`,
-  fillprogrammedinvestment: (args) =>
-    `je saisis un versement programmé de ${args} euros`,
-  verifymetric: (args) => {
-    const parts = args.split(",").map((p) => p.trim());
-    return `je vérifie que la métrique ${parts[0] || ""} vaut ${parts[1] || ""}`;
-  },
-  verifyprojectamounts: (args) => {
-    const parts = args.split(",").map((p) => p.trim());
-    return `je vérifie que les montants du projet sont de ${parts[0] || ""} euros et ${parts[1] || ""} euros`;
-  },
+  search: (args) => `je recherche ${args}`,
+  additem: (args) => `j'ajoute l'élément ${args}`,
+  removeitem: (args) => `je retire l'élément ${args}`,
+  goto: (args) => `je vais sur la page ${args}`,
+  verifytext: (args) => `je vois le texte ${args}`,
 };
 
 // Traducteur local Playwright -> Gherkin (FR) basé sur le dictionnaire de mapping universel
@@ -85,16 +60,11 @@ function translatePlaywrightToGherkin(code: string): string {
   gherkinLines.push(
     `# URL de départ : https://app.example.com/`,
   );
-  gherkinLines.push(`@shop @visual @regression @flags:fastMode,newUi`);
+  gherkinLines.push(`@regression`);
   gherkinLines.push(`Fonctionnalité: ${featureName}\n`);
   gherkinLines.push(`  Contexte:`);
-  gherkinLines.push(
-    `    Étant donné que je suis connecté en tant que "conseiller" avec l'identifiant "user@example.com"`,
-  );
-  gherkinLines.push(
-    `    Et que les feature flags activés sont "fastMode, isNewUiEnabled"`,
-  );
-  gherkinLines.push(`    Et que je suis sur la page "/synthese"\n`);
+  gherkinLines.push(`    Étant donné que je suis connecté`);
+  gherkinLines.push(`    Et que je suis sur la page "/"\n`);
   gherkinLines.push(`  Scénario: ${scenarioName}`);
 
   let stepCount = 0;
@@ -390,7 +360,7 @@ function highlightGherkin(text: string): React.ReactNode {
           );
         }
 
-        // 2. Tags (@shop, @visual, etc.)
+        // 2. Tags (@regression, @visual, etc.)
         if (trimmed.startsWith("@")) {
           return (
             <div
@@ -549,18 +519,16 @@ export default function GeneratorClient() {
 
     return `# language: fr
 # URL de départ : https://app.example.com/
-@shop @souscription @visual @flags:fastMode,newUi
+@regression @visual
 Fonctionnalité: ${featureTitle}
 
   Contexte:
-    Étant donné que je suis connecté en tant que "conseiller" avec l'identifiant "user@example.com"
-    Et que les feature flags activés sont "fastMode, isNewUiEnabled"
-    Et que je suis sur la page "/synthese"
+    Étant donné que je suis connecté
+    Et que je suis sur la page "/"
 
-  Scénario: Validation fonctionnelle de l'actualisation
+  Scénario: Validation fonctionnelle du parcours
     Quand je réalise l'action : "${offlineInput.trim()}"
-    Alors l'écran correspond au snapshot visuel "ecran-synthese"
-    Et le composant "Orientation" correspond au snapshot visuel "synthese-orientations"`;
+    Alors l'écran correspond au snapshot visuel "ecran-accueil"`;
   }, [offlineInput]);
 
   // --- États pour l'Option B (Assistant IA) ---
@@ -631,7 +599,7 @@ Fonctionnalité: ${featureTitle}
       } catch {
         console.warn("Local API route failed or not deployed (Static Export). Falling back to direct client-side Gemini API call...");
         
-        const systemPrompt = `Vous êtes l'agent 'po-assistant', expert en analyse métier, méthodologie BDD et tests automatisés (Playwright). Votre rôle est de cadrer les besoins des Product Owners (PO) pour concevoir des fichiers de scénarios Gherkin (.feature) clairs, exhaustifs, extrêmement précis sur le plan de l'IHM et prêts à être automatisés pour Demo Store.
+        const systemPrompt = `Vous êtes l'agent 'po-assistant', expert en analyse métier, méthodologie BDD et tests automatisés (Playwright). Votre rôle est de cadrer les besoins des Product Owners (PO) pour concevoir des fichiers de scénarios Gherkin (.feature) clairs, exhaustifs, extrêmement précis sur le plan de l'IHM et prêts à être automatisés.
 
 ---
 
@@ -660,17 +628,14 @@ Rédigez le scénario en Gherkin (# language: fr).
    - Ne faites pas de snapshot générique. Spécifiez toujours un identifiant explicite de capture :
      - "Alors l'écran correspond au snapshot visuel \\"ecran-[nom-de-l-etape]\\""
 
-5. Complétion contextuelle métier (conformité & Préférences) :
-   - Sur les parcours d'investissement (notamment SHOP), incluez explicitement les étapes par défaut requises à l'écran pour débloquer la suite du tunnel :
-     - Préférences conformité/Taxonomie réglées sur "Neutre"
-     - Sélection/Désélection des secteurs exclus
-     - Actions de validation intermédiaire (boutons "Enregistrer", "Valider et continuer")
+5. Étapes intermédiaires explicites :
+   - Incluez les actions requises à l'écran pour débloquer la suite d'un parcours (choix par défaut, boutons "Enregistrer", "Valider et continuer").
 
-6. Séparation des étapes d'allocation (Saisie + Validation) :
-   - Pour les tableaux financiers, découpez l'action en deux étapes : la saisie de la valeur, puis l'enregistrement/validation du support.
+6. Séparation saisie / validation :
+   - Pour les tableaux et formulaires de saisie, découpez l'action en deux étapes : la saisie de la valeur, puis son enregistrement.
 
 #### Entêtes et Tags :
-- Ajoutez les tags en en-tête : @produit (ex: @shop, @crm, @demo, @advisory), @type (ex: @souscription, @visual, @regression), et @flags:fastMode,newUi si requis.
+- Ajoutez les tags en en-tête : @projet (identifiant du projet), @type (ex: @visual, @regression, @smoke) et les tickets liés (ex: @bug:123).
 - Précisez l'URL de départ en commentaire au-dessus du scénario.
 
 Ne renvoyez QUE le code Gherkin valide (sans balises de bloc markdown comme \`\`\`gherkin ou d'explications superflues). Soyez extrêmement précis dans la génération de chaque étape.`;
@@ -814,10 +779,10 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
                   value={offlineInput}
                   onChange={(e) => setOfflineInput(e.target.value)}
                   placeholder={`Collez votre script Playwright ici. Exemple :
-await page.goto('/#/synthese');
-await page.getByRole('button', { name: 'Actualiser' }).click();
-await expect(page).toHaveURL(/#\\/transmission/);
-await expect(page).toHaveScreenshot('synthese.png');`}
+await page.goto('/');
+await page.getByRole('button', { name: 'Se connecter' }).click();
+await expect(page).toHaveURL(/\\/compte/);
+await expect(page).toHaveScreenshot('compte.png');`}
                   className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-sky-400 focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
                 />
               </div>
@@ -1149,7 +1114,7 @@ await expect(page).toHaveScreenshot('synthese.png');`}
             {/* Decorative subtle chat speech bubbles in background */}
             <div className="absolute top-10 left-10 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 max-w-xs opacity-20 pointer-events-none">
               <p className="text-xs font-semibold text-slate-600">
-                Peux-tu me générer le scénario de test pour la souscription ?
+                Peux-tu me générer le scénario de test pour la création de compte ?
               </p>
             </div>
             <div className="absolute bottom-20 right-10 p-4 bg-purple-50 rounded-2xl shadow-sm border border-purple-100 max-w-xs opacity-20 pointer-events-none">
