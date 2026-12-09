@@ -1,40 +1,35 @@
 {
   "name": "@qa-hub/qa-dashboard",
   "version": "1.0.0",
-  "description": "White-Label QA Engineering Hub & Observability Platform",
+  "description": "Instance qa-hub de démonstration : coquille Next qui monte les pages de @anassasrir/qa-hub-ui",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "pnpm db:migrate && next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "sync:sonar": "tsx lib/syncSonar.ts",
-    "test": "vitest run"
+    "db:migrate": "tsx scripts/migrate.mts"
   },
   "dependencies": {
-    "axios": "^1.22.0",
-    "lucide-react": "1.88.0",
+    "@anassasrir/qa-hub-core": "workspace:*",
+    "@anassasrir/qa-hub-ui": "workspace:*",
+    "@electric-sql/pglite": "^0.6.2",
+    "drizzle-orm": "0.45.4",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "recharts": "2.15.4"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.16.0",
     "eslint-config-next": "16.5.0",
-    "jsdom": "^31.0.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.19.2",
-    "typescript": "^5.6.0",
-    "vitest": "^5.1.2"
+    "typescript": "^5.6.0"
   }
 }
