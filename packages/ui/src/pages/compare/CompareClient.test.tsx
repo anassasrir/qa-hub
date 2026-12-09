@@ -114,9 +114,9 @@ describe("CompareClient", () => {
 
     // Check headings
     expect(screen.getByRole("heading", { name: "Comparaison des runs" })).toBeInTheDocument();
-    expect(screen.getByText("TESTS EN RÉGRESSION (1)")).toBeInTheDocument();
-    expect(screen.getByText("TESTS REPASSÉS AU VERT (1)")).toBeInTheDocument();
-    expect(screen.getByText("TESTS EN PLUS (1)")).toBeInTheDocument();
+    expect(screen.getByText("Tests en régression (1)")).toBeInTheDocument();
+    expect(screen.getByText("Tests repassés au vert (1)")).toBeInTheDocument();
+    expect(screen.getByText("Tests en plus (1)")).toBeInTheDocument();
 
     // Check specific tests
     expect(screen.getByText("Test Regression")).toBeInTheDocument();

@@ -833,7 +833,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
 
       <div className="flex flex-col lg:flex-row gap-6 items-start">
         {/* Scenarios Worktree Card */}
-        <div className="w-full lg:w-[42%] xl:w-[38%] shrink-0 min-w-0 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+        <div className="w-full lg:w-[42%] xl:w-[38%] shrink-0 min-w-0 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           <div className="p-4 sm:p-5 bg-slate-50/40 border-b border-slate-100 flex justify-between items-center gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex gap-1.5 shrink-0">
@@ -856,8 +856,8 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               </div>
               <div className="flex items-center gap-2 min-w-0">
                 <Layers size={14} className="text-(--qa-primary) shrink-0" />
-                <h3 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-tight truncate">
-                  Arborescence des Scénarios
+                <h3 className="text-sm font-bold text-slate-900 leading-tight truncate">
+                  Arborescence des scénarios
                 </h3>
               </div>
             </div>
@@ -969,7 +969,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
         <div className="flex-1 w-full min-w-0">
           {selectedTest ? (
             <div className="sticky top-[24px] animate-in fade-in slide-in-from-right-4 duration-300 self-start">
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-xl flex flex-col max-h-[calc(100vh-100px)] overflow-hidden">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-xl flex flex-col max-h-[calc(100vh-100px)] overflow-hidden">
                 <div className="p-5 border-b border-slate-100 bg-white">
                   <div className="flex justify-between items-start mb-3">
                     <div className="min-w-0 pr-4">
@@ -1246,7 +1246,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           ({currentResult.steps.length})
                         </span>
                       </div>
-                      <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                         <ReproductionSteps steps={currentResult.steps} />
                       </div>
                     </div>
@@ -1362,15 +1362,15 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-3xl border border-slate-100 text-center space-y-3 shadow-sm">
+            <div className="flex flex-col items-center justify-center w-full py-36 bg-white rounded-2xl border border-slate-200 text-center space-y-3 shadow-sm">
               <div className="w-14 h-14 bg-(--qa-primary)/5 text-(--qa-primary) rounded-2xl flex items-center justify-center">
                 <Beaker size={28} />
               </div>
               <div className="space-y-1 px-6">
-                <h3 className="text-base font-bold text-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 leading-tight">
                   Sélectionnez un scénario
                 </h3>
-                <p className="text-slate-400 max-w-md mx-auto text-xs leading-relaxed">
+                <p className="text-xs text-slate-500 truncate">
                   Cliquez sur un test dans l&apos;arborescence à gauche pour afficher le détail de son exécution, ses étapes et ses traces.
                 </p>
               </div>

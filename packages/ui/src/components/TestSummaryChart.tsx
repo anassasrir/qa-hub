@@ -55,7 +55,7 @@ export default function TestSummaryChart({ passed, failed, total }: Props) {
 
       {/* La légende style Testmo à droite */}
       <div className="w-full md:w-1/2 space-y-5 pl-0 md:pl-10 mt-6 md:mt-0">
-        <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">
+        <h3 className="text-sm font-bold text-slate-900 leading-tight mb-4">
           Statistiques d&apos;automatisation
         </h3>
         {data.map((item) => (

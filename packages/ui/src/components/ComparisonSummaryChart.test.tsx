@@ -150,7 +150,7 @@ describe("ComparisonSummaryChart", () => {
     );
 
     // Header runs
-    expect(screen.getByText("Évolution Inter-Runs")).toBeInTheDocument();
+    expect(screen.getByText("Évolution inter-runs")).toBeInTheDocument();
     expect(screen.getByText("#199")).toBeInTheDocument();
     expect(screen.getByText("#200")).toBeInTheDocument();
 

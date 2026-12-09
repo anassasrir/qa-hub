@@ -302,7 +302,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                   />
                   <div
                     data-testid="date-picker-popover"
-                    className="absolute top-full mt-2 left-0 sm:right-0 sm:left-auto bg-white p-4 rounded-2xl shadow-xl border border-slate-100 z-50 w-72 space-y-3"
+                    className="absolute top-full mt-2 left-0 sm:right-0 sm:left-auto bg-white p-4 rounded-2xl shadow-xl border border-slate-200 z-50 w-72 space-y-3"
                   >
                     {/* Header Mois & Navigation */}
                     <div className="flex items-center justify-between pb-1 border-b border-slate-100">
@@ -526,9 +526,9 @@ export default function HistoryClient({ history }: HistoryClientProps) {
       </div>
 
       {/* History Table Card - Harmonized with Dashboard */}
-      <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-4 sm:p-5 bg-slate-50/40 border-b border-slate-100 flex justify-between items-center">
-          <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
+          <h3 className="text-sm font-bold text-slate-900 leading-tight">
             Historique des exécutions
           </h3>
           <span className="text-xs font-bold text-slate-400 font-mono">

@@ -745,7 +745,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch animate-in fade-in duration-300 flex-grow h-full min-h-0 overflow-hidden">
           {/* Left Form Panel */}
           <div className="lg:col-span-6 flex flex-col h-full min-h-0">
-            <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col flex-grow space-y-6 overflow-hidden h-full min-h-0">
+            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-grow space-y-6 overflow-hidden h-full min-h-0">
               <div className="flex flex-col gap-1.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
                   <Zap className="text-(--qa-primary) w-5 h-5 animate-pulse" />
@@ -794,7 +794,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
           {/* Right Code Block Panel */}
           <div className="lg:col-span-6 flex flex-col h-full min-h-0">
-            <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col flex-grow h-full min-h-0 space-y-6 overflow-hidden">
+            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-grow h-full min-h-0 space-y-6 overflow-hidden">
               {/* Output Panel Header */}
               <div className="flex flex-col gap-1.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
@@ -862,7 +862,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch animate-in fade-in duration-300 flex-grow h-full min-h-0 overflow-hidden">
           {/* Left Form Panel */}
           <div className="lg:col-span-6 flex flex-col h-full min-h-0">
-            <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col flex-grow space-y-6 overflow-hidden h-full min-h-0">
+            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-grow space-y-6 overflow-hidden h-full min-h-0">
               <div className="flex flex-col gap-1.5 flex-shrink-0">
                 <h2 className="text-base font-bold text-slate-900">
                   Génération assistée par IA
@@ -1011,7 +1011,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
           {/* Right Output Code Block Panel */}
           <div className="lg:col-span-6 flex flex-col h-full min-h-0">
-            <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col flex-grow h-full min-h-0 space-y-6 overflow-hidden">
+            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col flex-grow h-full min-h-0 space-y-6 overflow-hidden">
               {/* Output Panel Header */}
               <div className="flex flex-col gap-1.5 flex-shrink-0">
                 <div className="flex items-center gap-2">
@@ -1088,12 +1088,12 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
       {option === "gemini-gem" && (
         /* --- OPTION C: GOOGLE GEM EXTERNAL REDIRECT --- */
-        <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex flex-col flex-grow h-full min-h-0 animate-in fade-in duration-300">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col flex-grow h-full min-h-0 animate-in fade-in duration-300">
           {/* Mock Topbar */}
           <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-2">
               <Sparkles size={18} className="text-purple-600" />
-              <h2 className="text-xs sm:text-sm font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900">
                 Google Gem &quot;QA PO Assistant&quot;
               </h2>
             </div>
@@ -1105,7 +1105,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
           {/* Mock Chat Body */}
           <div className="flex-grow bg-slate-50/50 p-8 flex flex-col items-center justify-center relative overflow-hidden h-full min-h-0">
             {/* Decorative subtle chat speech bubbles in background */}
-            <div className="absolute top-10 left-10 p-4 bg-white rounded-2xl shadow-sm border border-slate-100 max-w-xs opacity-20 pointer-events-none">
+            <div className="absolute top-10 left-10 p-4 bg-white rounded-2xl shadow-sm border border-slate-200 max-w-xs opacity-20 pointer-events-none">
               <p className="text-xs font-semibold text-slate-600">
                 Peux-tu me générer le scénario de test pour la création de compte ?
               </p>
@@ -1117,16 +1117,16 @@ await expect(page).toHaveScreenshot('compte.png');`}
             </div>
 
             {/* Central Action Card */}
-            <div className="max-w-md w-full bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center space-y-6 z-10 animate-in fade-in zoom-in-95 duration-300">
+            <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-xl border border-slate-200 text-center space-y-6 z-10 animate-in fade-in zoom-in-95 duration-300">
               <div className="w-16 h-16 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
                 <Sparkles size={32} className="animate-pulse" />
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-slate-900 leading-tight">
                   Lancer la session Google Gem
                 </h3>
-                <p className="text-xs text-slate-400 font-medium leading-relaxed">
+                <p className="text-xs text-slate-500 truncate">
                   Par mesure de sécurité, Google interdit l&apos;incrustation
                   directe de son application `gemini.google.com` (blocage des
                   navigateurs via l&apos;en-tête `X-Frame-Options`).

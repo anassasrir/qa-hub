@@ -48,7 +48,7 @@ export default function DeviceSuccessCards({ tests }: Props) {
       {deviceStats.map((device) => (
         <div
           key={device.id}
-          className="bg-white px-4 py-2.5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-3 transition-all hover:shadow-md group flex-1 min-w-[140px]"
+          className="bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3 transition-all hover:shadow-md group flex-1 min-w-[140px]"
         >
           <div className="w-8 h-8 flex items-center justify-center flex-shrink-0">
             <device.logo

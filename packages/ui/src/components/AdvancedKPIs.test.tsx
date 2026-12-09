@@ -57,7 +57,7 @@ describe("AdvancedKPIs", () => {
   describe("FeatureHealthChart", () => {
     it("should render the chart title", () => {
       render(<FeatureHealthChart tests={mockTests} />);
-      expect(screen.getByText(/Santé des Modules/i)).toBeInTheDocument();
+      expect(screen.getByText(/Santé des modules/i)).toBeInTheDocument();
       expect(screen.getByText(/% de succès par fichier/i)).toBeInTheDocument();
     });
 
@@ -83,7 +83,7 @@ describe("AdvancedKPIs", () => {
   describe("FailureTypeChart", () => {
     it("should render the chart title", () => {
       render(<FailureTypeChart tests={mockTests} />);
-      expect(screen.getByText("Motifs d'Échec")).toBeInTheDocument();
+      expect(screen.getByText("Motifs d'échec")).toBeInTheDocument();
     });
 
     it('should show "Aucun échec détecté" when no failures', () => {
