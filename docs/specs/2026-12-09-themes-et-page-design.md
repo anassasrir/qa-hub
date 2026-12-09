@@ -64,9 +64,16 @@ Elle présente, pour chacun des quatre thèmes au choix :
   sélecteur de projet, champs, cartes d'indicateurs, graphiques (répartition, tendance,
   comparaison, radars d'instabilité et d'échecs, appareils), alimentés par des données d'exemple.
 
+Le thème choisi sur `/design` est mémorisé dans le navigateur (`localStorage`, clé `qa-hub-theme`)
+et s'applique à toutes les pages, y compris après rechargement. Un script en tête de `<body>` pose
+`<html data-qa-theme="…">` avant l'affichage, ce qui évite d'afficher un instant le thème de
+l'instance. L'option « Instance » efface ce choix. Le thème de la config reste celui de tout
+nouveau visiteur, et le choix est sans effet si `features.design` est désactivé.
+
 ## Vérification
 
 - Core : résolution du thème (défaut `classic`, surcharges, thème inconnu refusé).
 - UI : chaque paire texte/fond des quatre thèmes atteint AA (UI-02) ; CSS émis ; page `/design`.
 - E2E : `/design` s'affiche sans erreur, change de thème, et les couleurs de statut du thème
-  `classic` sont appliquées sur le tableau de bord.
+  `classic` sont appliquées sur le tableau de bord ; le thème choisi sur `/design` s'applique aux
+  autres pages et survit au rechargement.
