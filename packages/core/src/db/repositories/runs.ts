@@ -296,45 +296,72 @@ export function runRepository(db: QaHubDb) {
     async get(runId: number) {
       const [run] = await db.select().from(testRuns).where(eq(testRuns.id, runId));
       if (!run) return null;
-      const results = await db
-        .select({
-          id: testResults.id,
-          testCaseId: testResults.testCaseId,
-          file: testCases.file,
-          title: testCases.title,
-          suite: testCases.suite,
-          category: testCases.category,
-          browserProject: testResults.browserProject,
-          status: testResults.status,
-          durationMs: testResults.durationMs,
-          retries: testResults.retries,
-          tags: testResults.tags,
-        })
-        .from(testResults)
-        .innerJoin(testCases, eq(testCases.id, testResults.testCaseId))
-        .where(eq(testResults.runId, runId))
-        .orderBy(asc(testCases.file), asc(testCases.title), asc(testResults.browserProject));
-      return { run, results };
+      return { run, results: await this.results([runId]) };
+    },
+
+    /** Résultats de plusieurs runs en une requête, triés par run puis fichier, titre et navigateur. */
+    async results(runIds: readonly number[]) {
+      const rows = [];
+      for (const ids of chunk(runIds)) {
+        rows.push(
+          ...(await db
+            .select({
+              id: testResults.id,
+              runId: testResults.runId,
+              testCaseId: testResults.testCaseId,
+              file: testCases.file,
+              title: testCases.title,
+              suite: testCases.suite,
+              category: testCases.category,
+              browserProject: testResults.browserProject,
+              status: testResults.status,
+              durationMs: testResults.durationMs,
+              retries: testResults.retries,
+              tags: testResults.tags,
+            })
+            .from(testResults)
+            .innerJoin(testCases, eq(testCases.id, testResults.testCaseId))
+            .where(inArray(testResults.runId, ids))
+            .orderBy(asc(testResults.runId), asc(testCases.file), asc(testCases.title), asc(testResults.browserProject))),
+        );
+      }
+      return rows;
     },
 
     /** Tentatives d'un résultat, avec leurs étapes et pièces jointes. */
     async resultDetails(resultId: number) {
-      const attemptRows = await db
-        .select()
-        .from(testAttempts)
-        .where(eq(testAttempts.resultId, resultId))
-        .orderBy(asc(testAttempts.attempt));
-      const ids = attemptRows.map((a) => a.id);
-      if (!ids.length) return [];
-      const [stepRows, fileRows] = await Promise.all([
-        db.select().from(testSteps).where(inArray(testSteps.attemptId, ids)).orderBy(asc(testSteps.position)),
-        db.select().from(attachments).where(inArray(attachments.attemptId, ids)).orderBy(asc(attachments.id)),
-      ]);
-      return attemptRows.map((a) => ({
-        ...a,
-        steps: stepRows.filter((s) => s.attemptId === a.id),
-        attachments: fileRows.filter((f) => f.attemptId === a.id),
-      }));
+      return (await this.attempts([resultId])).get(resultId) ?? [];
+    },
+
+    /** Tentatives de plusieurs résultats (étapes et pièces jointes comprises), par résultat. */
+    async attempts(resultIds: readonly number[]) {
+      const attemptRows = [];
+      for (const ids of chunk(resultIds)) {
+        attemptRows.push(
+          ...(await db
+            .select()
+            .from(testAttempts)
+            .where(inArray(testAttempts.resultId, ids))
+            .orderBy(asc(testAttempts.resultId), asc(testAttempts.attempt))),
+        );
+      }
+      const stepRows = [];
+      const fileRows = [];
+      for (const ids of chunk(attemptRows.map((a) => a.id))) {
+        const [steps, files] = await Promise.all([
+          db.select().from(testSteps).where(inArray(testSteps.attemptId, ids)).orderBy(asc(testSteps.attemptId), asc(testSteps.position)),
+          db.select().from(attachments).where(inArray(attachments.attemptId, ids)).orderBy(asc(attachments.id)),
+        ]);
+        stepRows.push(...steps);
+        fileRows.push(...files);
+      }
+      const byResult = new Map<number, (typeof attemptRows[number] & { steps: typeof stepRows; attachments: typeof fileRows })[]>();
+      for (const a of attemptRows) {
+        const list = byResult.get(a.resultId) ?? [];
+        list.push({ ...a, steps: stepRows.filter((s) => s.attemptId === a.id), attachments: fileRows.filter((f) => f.attemptId === a.id) });
+        byResult.set(a.resultId, list);
+      }
+      return byResult;
     },
 
     /** Derniers résultats d'un test, du plus récent au plus ancien. */

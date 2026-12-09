@@ -202,6 +202,21 @@ describe("runRepository.get / resultDetails / history / flaky", () => {
     expect(await runs.get(999_999)).toBeNull();
   });
 
+  it("charge les résultats de plusieurs runs et leurs tentatives en lot", async () => {
+    const a = await runs.save(run({ externalRunId: "a" }));
+    const b = await runs.save(run({ externalRunId: "b" }));
+    const results = await runs.results([a.runId, b.runId]);
+    expect(results.filter((r) => r.runId === a.runId)).toHaveLength(4);
+    expect(results.filter((r) => r.runId === b.runId)).toHaveLength(4);
+    expect(await runs.results([])).toEqual([]);
+
+    const byResult = await runs.attempts(results.map((r) => r.id));
+    const failed = results.find((r) => r.runId === b.runId && r.status === "failed")!;
+    expect(byResult.get(failed.id)?.map((x) => x.attempt)).toEqual([0, 1]);
+    expect(byResult.get(failed.id)?.[0]?.attachments).toHaveLength(1);
+    expect((await runs.attempts([])).size).toBe(0);
+  });
+
   it("donne l'historique d'un test, du plus récent au plus ancien", async () => {
     await runs.save(run({ externalRunId: "a", startedAt: new Date("2026-12-01T00:00:00Z") }));
     const { testCaseIds } = await runs.save(
