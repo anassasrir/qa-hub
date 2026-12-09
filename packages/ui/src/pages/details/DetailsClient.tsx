@@ -153,7 +153,7 @@ function ReproductionSteps({
           <div key={idx} className="group/step">
             <div className="flex items-start gap-3 py-1">
               <div
-                className="text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-lg flex-shrink-0 border"
+                className="text-[11px] font-semibold w-5 h-5 flex items-center justify-center rounded-lg flex-shrink-0 border"
                 style={{
                   backgroundColor: isFailed
                     ? `${alpha(THEME.colors.failed, 0x10)}`
@@ -184,7 +184,7 @@ function ReproductionSteps({
                   }
                 >
                   {step.title}
-                  <span className="text-[10px] font-mono text-slate-400 ml-2 opacity-0 group-hover/step:opacity-100 transition-opacity">
+                  <span className="text-[11px] tabular-nums text-slate-400 ml-2 opacity-0 group-hover/step:opacity-100 transition-opacity">
                     {formatDuration(step.duration)}
                   </span>
                 </p>
@@ -213,7 +213,7 @@ function Tooltip({
     <div className="group/tooltip relative inline-block">
       {children}
       <div
-        className={`absolute ${position === "top" ? "bottom-full mb-2" : "top-full mt-2"} left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider rounded-lg opacity-0 group-hover/tooltip:opacity-100 pointer-events-none transition-all duration-100 z-[100] whitespace-nowrap shadow-xl`}
+        className={`absolute ${position === "top" ? "bottom-full mb-2" : "top-full mt-2"} left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-900 text-white text-[11px] font-semibold uppercase tracking-wider rounded-lg opacity-0 group-hover/tooltip:opacity-100 pointer-events-none transition-all duration-100 z-[100] whitespace-nowrap shadow-xl`}
       >
         {label}
         <div
@@ -573,7 +573,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               <p
                 className={`text-xs font-semibold leading-snug break-words [overflow-wrap:anywhere] transition-colors ${
                   isSelected
-                    ? "text-(--qa-primary) font-bold"
+                    ? "text-(--qa-primary) font-semibold"
                     : "text-slate-700 group-hover/tc:text-(--qa-primary)"
                 }`}
               >
@@ -598,7 +598,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
             <div className="flex flex-wrap items-center gap-1.5 mt-1">
               {test.results && test.results.length > 1 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[8px] font-bold uppercase px-1.5 py-0.2 rounded border"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase px-1.5 py-0.2 rounded border"
                   style={{
                     color: THEME.colors.flaky,
                     backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
@@ -608,11 +608,11 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                   {test.results.length} tentatives
                 </span>
               )}
-              <span className="text-[8px] font-bold uppercase tracking-wider text-slate-600 bg-slate-50 px-1 py-0.2 rounded border border-slate-200">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-50 px-1 py-0.2 rounded border border-slate-200">
                 {runProjectLabel}
               </span>
               {test.project && (
-                <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.2 rounded border border-(--qa-primary)/20">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.2 rounded border border-(--qa-primary)/20">
                   {test.project.toLowerCase().includes("android") ? (
                     <>
                       <Smartphone size={9} className="text-(--qa-passed-strong)" />
@@ -646,14 +646,14 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                   test.category || inferTestCategory(test.file, test.title);
                 if (cat === "component") {
                   return (
-                    <span className="text-[8px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-1 py-0.2 rounded border border-purple-200">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-700 bg-purple-50 px-1 py-0.2 rounded border border-purple-200">
                       Composant
                     </span>
                   );
                 }
                 if (cat === "visual") {
                   return (
-                    <span className="text-[8px] font-bold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1 py-0.2 rounded border border-(--qa-passed-border)">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1 py-0.2 rounded border border-(--qa-passed-border)">
                       Visuel
                     </span>
                   );
@@ -661,7 +661,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 return null;
               })()}
               {isPromoted && (
-                <span className="text-[8px] font-bold uppercase text-white bg-(--qa-primary) px-1.5 py-0.2 rounded flex items-center gap-0.5 shadow-sm">
+                <span className="text-[11px] font-semibold uppercase text-white bg-(--qa-primary) px-1.5 py-0.2 rounded flex items-center gap-0.5 shadow-sm">
                   <Focus size={8} /> Actif
                 </span>
               )}
@@ -670,7 +670,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0 pt-0.5">
-          <span className="font-mono text-[9px] font-bold text-slate-400">
+          <span className="tabular-nums text-[11px] font-semibold text-slate-400">
             {formatDuration(test.duration)}
           </span>
           <ChevronRight
@@ -708,7 +708,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto shrink-0 justify-between lg:justify-start">
             {/* Multi-Status Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">
+              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">
                 Statut :
               </span>
               <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
@@ -746,7 +746,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
 
             {/* Platform/Browser Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">
+              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">
                 Plateforme :
               </span>
               <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
@@ -782,7 +782,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               onChange={(e) => setTagFilter(e.target.value)}
               className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all min-w-[120px]"
             >
-              <option value="all">Tous les Tags</option>
+              <option value="all">Tous les tags</option>
               {tags.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -798,7 +798,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
               onChange={(e) => setCategoryFilter(e.target.value)}
               className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all"
             >
-              <option value="all">Toutes Catégories</option>
+              <option value="all">Toutes les catégories</option>
               <option value="functional">Fonctionnel</option>
               <option value="component">Composants</option>
               <option value="visual">Visuel & Snapshots</option>
@@ -851,7 +851,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                 </h3>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-400 font-mono shrink-0">
+            <span className="text-xs font-semibold text-slate-400 tabular-nums shrink-0">
               {Object.keys(groupedByFeature).length} fonct. &bull; {filteredTests.length} tests
             </span>
           </div>
@@ -897,7 +897,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         )}
                       </div>
                       <span
-                        className="text-xs font-bold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
+                        className="text-xs font-semibold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
                         title={feature}
                       >
                         {feature}
@@ -912,7 +912,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
                             borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                           }}
-                          className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded border"
+                          className="text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded border"
                         >
                           {failedTestsCount} {failedTestsCount > 1 ? "échecs" : "échec"}
                         </span>
@@ -924,12 +924,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             backgroundColor: `${alpha(THEME.colors.flaky, 0x15)}`,
                             borderColor: `${alpha(THEME.colors.flaky, 0x30)}`,
                           }}
-                          className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded border"
+                          className="text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded border"
                         >
                           {flakyTestsCount} inst.
                         </span>
                       )}
-                      <span className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                      <span className="text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
                         {tests.length}
                       </span>
                     </div>
@@ -980,12 +980,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           )}
                         </button>
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono font-medium flex flex-wrap items-center gap-2 mt-1">
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
+                      <div className="text-[11px] text-slate-400 tabular-nums font-medium flex flex-wrap items-center gap-2 mt-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
                           {runProjectLabel}
                         </span>
                         {selectedTest.project && (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
                             {selectedTest.project.toLowerCase().includes("android") ? (
                               <>
                                 <Smartphone size={10} className="text-(--qa-passed-strong)" />
@@ -1024,20 +1024,20 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             );
                           if (cat === "component") {
                             return (
-                              <span className="text-[9px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
+                              <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded border border-purple-200">
                                 Composant
                               </span>
                             );
                           }
                           if (cat === "visual") {
                             return (
-                              <span className="text-[9px] font-bold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1.5 py-0.5 rounded border border-(--qa-passed-border)">
+                              <span className="text-[11px] font-semibold uppercase tracking-wider text-(--qa-passed-strong) bg-(--qa-passed-soft) px-1.5 py-0.5 rounded border border-(--qa-passed-border)">
                                 Visuel
                               </span>
                             );
                           }
                           return (
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-(--qa-primary) bg-(--qa-primary)/5 px-1.5 py-0.5 rounded border border-(--qa-primary)/20">
                               Fonctionnel
                             </span>
                           );
@@ -1055,7 +1055,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             {testTags.map((tag) => (
                               <span
                                 key={tag}
-                                className="text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200"
+                                className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200"
                               >
                                 {tag}
                               </span>
@@ -1068,7 +1068,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                       <div className="flex flex-wrap items-center gap-1.5 mt-3">
                         <Link
                           href={`/testplan?test=${encodeURIComponent(selectedTest.title.replace(/@[\w-]+/g, "").trim())}&file=${encodeURIComponent(selectedTest.file.replace("tests/", "").replace(".spec.ts", ".feature"))}`}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-primary)/5 text-(--qa-primary) hover:bg-(--qa-primary) hover:text-white transition-all border border-(--qa-primary)/10 text-xs font-bold shrink-0"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-primary)/5 text-(--qa-primary) hover:bg-(--qa-primary) hover:text-white transition-all border border-(--qa-primary)/10 text-xs font-semibold shrink-0"
                         >
                           <BookOpen size={12} />
                           <span>Plan de Test</span>
@@ -1103,7 +1103,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                               href={traceUrl || "#"}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white transition-all border border-purple-100 text-xs font-bold shrink-0"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white transition-all border border-purple-100 text-xs font-semibold shrink-0"
                             >
                               <Activity size={12} />
                               <span>Trace Playwright</span>
@@ -1124,7 +1124,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                           return (
                             <Link
                               href={`/visual?id=${(runId || "").replace("CI Run - ", "").replace("CI-", "").trim()}`}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-flaky-soft) text-(--qa-flaky-strong) hover:bg-(--qa-flaky) hover:text-white transition-all border border-(--qa-flaky-border) text-xs font-bold shrink-0"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-(--qa-flaky-soft) text-(--qa-flaky-strong) hover:bg-(--qa-flaky) hover:text-white transition-all border border-(--qa-flaky-border) text-xs font-semibold shrink-0"
                             >
                               <Eye size={12} />
                               <span>Comparateur Visuel</span>
@@ -1152,7 +1152,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             <button
                               key={idx}
                               onClick={() => setSelectedRetryIndex(idx)}
-                              className={`flex-1 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                              className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 isSelected
                                   ? "bg-white text-(--qa-primary) shadow-sm"
                                   : "text-slate-500 hover:text-slate-900"
@@ -1196,7 +1196,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                       />
                       <div>
                         <h4
-                          className="text-xs font-bold uppercase tracking-wider"
+                          className="text-xs font-semibold uppercase tracking-wider"
                           style={{ color: THEME.colors.flaky }}
                         >
                           Tentative Instable
@@ -1229,7 +1229,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         }}
                       >
                         <ListTree size={13} />
-                        <span className="text-[10px] font-bold uppercase tracking-wider">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider">
                           {isSuccessStatus
                             ? "Étapes du scénario"
                             : "Étapes de reproduction"}{" "}
@@ -1260,7 +1260,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             return (
                               <div key={idx} className="space-y-1.5 group">
                                 <div className="flex justify-between items-center px-1">
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     {isImage ? (
                                       <ImageIcon size={12} />
                                     ) : (
@@ -1272,7 +1272,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                                     href={att.path}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="text-[10px] font-bold text-(--qa-primary) hover:underline flex items-center gap-1 uppercase"
+                                    className="text-[11px] font-semibold text-(--qa-primary) hover:underline flex items-center gap-1 uppercase"
                                   >
                                     Ouvrir <ExternalLink size={10} />
                                   </a>
@@ -1321,7 +1321,7 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                             />
                           )}
                         </div>
-                        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                           Aucun détail supplémentaire
                         </p>
                       </div>
@@ -1337,12 +1337,12 @@ export default function DetailsClient({ allRuns }: { allRuns: RunData[] }) {
                         }}
                       >
                         <FileCode size={13} />
-                        <span className="text-[10px] font-bold uppercase tracking-wider">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider">
                           Stacktrace
                         </span>
                       </div>
                       <div className="bg-slate-900 rounded-2xl p-4 overflow-x-auto">
-                        <pre className="text-[10px] font-mono text-slate-300 leading-relaxed whitespace-pre-wrap">
+                        <pre className="text-[11px] font-mono text-slate-300 leading-relaxed whitespace-pre-wrap">
                           {stripAnsi(formatError(currentResult.error))}
                         </pre>
                       </div>

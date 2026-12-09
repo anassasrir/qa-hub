@@ -117,7 +117,7 @@ function RunSelector({
     <div
       className={`relative flex flex-col gap-1 w-full ${safeContainerClass}`}
     >
-      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
         {label}
       </label>
 
@@ -134,10 +134,10 @@ function RunSelector({
           <div className="flex items-center justify-between flex-grow overflow-hidden mr-2">
             <div className="flex items-center gap-2 overflow-hidden">
               {getRunStatusIcon(selectedRun)}
-              <span className="truncate font-mono text-xs font-bold text-slate-800">
+              <span className="truncate font-mono text-xs font-semibold text-slate-800">
                 {selectedRun.id}
               </span>
-              <span className="text-[10px] text-slate-400 font-mono font-medium shrink-0">
+              <span className="text-[11px] text-slate-400 tabular-nums font-medium shrink-0">
                 ({formatRunDate(selectedRun.date)})
               </span>
             </div>
@@ -157,7 +157,7 @@ function RunSelector({
             {placeholder}
           </span>
         )}
-        <span className="text-slate-400 select-none flex-shrink-0 text-[10px]">
+        <span className="text-slate-400 select-none flex-shrink-0 text-[11px]">
           {isOpen ? "▲" : "▼"}
         </span>
       </button>
@@ -192,7 +192,7 @@ function RunSelector({
                     run.id === disabledValue
                       ? "opacity-40 cursor-not-allowed bg-slate-50"
                       : value === run.id
-                        ? "bg-(--qa-primary)/5 text-(--qa-primary) cursor-pointer font-bold"
+                        ? "bg-(--qa-primary)/5 text-(--qa-primary) cursor-pointer font-semibold"
                         : "text-slate-700 hover:bg-slate-50 cursor-pointer"
                   }`}
                 >
@@ -201,11 +201,11 @@ function RunSelector({
                     <span className="truncate font-mono">{run.id}</span>
                   </div>
                   {run.id === disabledValue ? (
-                    <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
+                    <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
                       {disabledLabel || "Déjà sélectionné"}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-slate-400 font-mono font-medium shrink-0">
+                    <span className="text-[11px] text-slate-400 tabular-nums font-medium shrink-0">
                       {formatRunDate(run.date)}
                     </span>
                   )}
@@ -432,7 +432,7 @@ export default function CompareClient({ history }: CompareClientProps) {
     return (
       <span
         style={style}
-        className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold border leading-none"
+        className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] tabular-nums font-semibold border leading-none"
       >
         {sign}
         {diff}
@@ -493,7 +493,7 @@ export default function CompareClient({ history }: CompareClientProps) {
             <button
               onClick={handleApplyCompare}
               disabled={!localRun1 || !localRun2 || localRun1 === localRun2}
-              className="w-full md:w-auto px-5 py-2 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-bold text-white shadow-sm active:scale-95 transition-all cursor-pointer"
+              className="w-full md:w-auto px-5 py-2 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-semibold text-white shadow-sm active:scale-95 transition-all cursor-pointer"
             >
               Comparer
             </button>
@@ -509,18 +509,18 @@ export default function CompareClient({ history }: CompareClientProps) {
             {/* Total Tests */}
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
               <div className="flex justify-between items-start mb-2">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                   Tests Totaux
                 </span>
                 {diffStats && renderBadge(diffStats.total, "neutral")}
               </div>
               <div className="flex items-baseline justify-between mt-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-slate-400 font-mono">
+                  <span className="text-base font-bold text-slate-400 tabular-nums">
                     {runA.stats.total}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-300" />
-                  <span className="text-xl font-bold text-slate-900 font-mono">
+                  <span className="text-xl font-bold text-slate-900 tabular-nums">
                     {runB.stats.total}
                   </span>
                 </div>
@@ -532,7 +532,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.passed }}
-                  className="text-[10px] font-bold uppercase tracking-wider"
+                  className="text-[11px] font-semibold uppercase tracking-wider"
                 >
                   Succès
                 </span>
@@ -540,12 +540,12 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
               <div className="flex items-baseline justify-between mt-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-slate-400 font-mono">
+                  <span className="text-base font-bold text-slate-400 tabular-nums">
                     {runA.stats.expected}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-300" />
                   <span
-                    className="text-xl font-bold font-mono"
+                    className="text-xl font-bold tabular-nums"
                     style={{ color: THEME.colors.passed }}
                   >
                     {runB.stats.expected}
@@ -559,7 +559,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.failed }}
-                  className="text-[10px] font-bold uppercase tracking-wider"
+                  className="text-[11px] font-semibold uppercase tracking-wider"
                 >
                   Échecs
                 </span>
@@ -567,12 +567,12 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
               <div className="flex items-baseline justify-between mt-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-slate-400 font-mono">
+                  <span className="text-base font-bold text-slate-400 tabular-nums">
                     {runA.stats.unexpected}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-300" />
                   <span
-                    className="text-xl font-bold font-mono"
+                    className="text-xl font-bold tabular-nums"
                     style={{ color: THEME.colors.failed }}
                   >
                     {runB.stats.unexpected}
@@ -586,7 +586,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.flaky }}
-                  className="text-[10px] font-bold uppercase tracking-wider"
+                  className="text-[11px] font-semibold uppercase tracking-wider"
                 >
                   Instables
                 </span>
@@ -594,12 +594,12 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
               <div className="flex items-baseline justify-between mt-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-slate-400 font-mono">
+                  <span className="text-base font-bold text-slate-400 tabular-nums">
                     {runA.stats.flaky}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-300" />
                   <span
-                    className="text-xl font-bold font-mono"
+                    className="text-xl font-bold tabular-nums"
                     style={{ color: THEME.colors.flaky }}
                   >
                     {runB.stats.flaky}
@@ -613,7 +613,7 @@ export default function CompareClient({ history }: CompareClientProps) {
               <div className="flex justify-between items-start mb-2">
                 <span
                   style={{ color: THEME.colors.skipped }}
-                  className="text-[10px] font-bold uppercase tracking-wider"
+                  className="text-[11px] font-semibold uppercase tracking-wider"
                 >
                   Ignorés
                 </span>
@@ -621,12 +621,12 @@ export default function CompareClient({ history }: CompareClientProps) {
               </div>
               <div className="flex items-baseline justify-between mt-auto">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base font-bold text-slate-400 font-mono">
+                  <span className="text-base font-bold text-slate-400 tabular-nums">
                     {runA.stats.skipped}
                   </span>
                   <ArrowRight className="w-3 h-3 text-slate-300" />
                   <span
-                    className="text-xl font-bold font-mono"
+                    className="text-xl font-bold tabular-nums"
                     style={{ color: THEME.colors.skipped }}
                   >
                     {runB.stats.skipped}
@@ -660,7 +660,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                       borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
                       color: THEME.colors.failed,
                     }}
-                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border"
+                    className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border"
                   >
                     Alerte
                   </span>
@@ -677,12 +677,12 @@ export default function CompareClient({ history }: CompareClientProps) {
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-failed-border) transition-colors"
                         >
-                          <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
+                          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                             {reg.suite}
                           </p>
                           <Link
                             href={`/details?id=${encodeURIComponent(runB.id)}&test=${encodeURIComponent(reg.title)}${selectedProject !== "all" ? `&project=${encodeURIComponent(selectedProject)}` : ""}`}
-                            className="text-xs font-bold text-slate-800 hover:text-(--qa-primary) hover:underline transition-colors flex items-center gap-1.5 group cursor-pointer"
+                            className="text-xs font-semibold text-slate-800 hover:text-(--qa-primary) hover:underline transition-colors flex items-center gap-1.5 group cursor-pointer"
                             title="Ouvrir le détail de ce test dans le run cible"
                           >
                             <span>{reg.title}</span>
@@ -702,7 +702,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                       >
                         <CheckCircle2 size={20} />
                       </div>
-                      <p className="text-xs font-bold text-slate-500">
+                      <p className="text-xs font-semibold text-slate-500">
                         Aucun test en régression.
                       </p>
                     </div>
@@ -731,7 +731,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                       borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
                       color: THEME.colors.passed,
                     }}
-                    className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border"
+                    className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border"
                   >
                     Succès
                   </span>
@@ -748,10 +748,10 @@ export default function CompareClient({ history }: CompareClientProps) {
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-passed-border) transition-colors"
                         >
-                          <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
+                          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                             {imp.suite}
                           </p>
-                          <h4 className="text-xs font-bold text-slate-800">
+                          <h4 className="text-xs font-semibold text-slate-800">
                             {imp.title}
                           </h4>
                         </div>
@@ -760,7 +760,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                   ) : (
                     <div className="flex flex-col items-center justify-center text-center h-full py-10 gap-2 text-slate-400">
                       <TrendingUp size={20} />
-                      <p className="text-xs font-bold text-slate-500">
+                      <p className="text-xs font-semibold text-slate-500">
                         Aucun test repassé au vert.
                       </p>
                     </div>
@@ -796,10 +796,10 @@ export default function CompareClient({ history }: CompareClientProps) {
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-(--qa-primary)/30 transition-colors"
                         >
-                          <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
+                          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                             {add.suite}
                           </p>
-                          <h4 className="text-xs font-bold text-slate-800">
+                          <h4 className="text-xs font-semibold text-slate-800">
                             {add.title}
                           </h4>
                           <span
@@ -817,7 +817,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                                   ? `${alpha(THEME.colors.passed, 0x30)}`
                                   : `${alpha(THEME.colors.failed, 0x30)}`,
                             }}
-                            className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
+                            className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
                           >
                             Statut : {add.status}
                           </span>
@@ -827,7 +827,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                   ) : (
                     <div className="flex flex-col items-center justify-center text-center h-full py-10 gap-2 text-slate-400">
                       <PlusCircle size={20} />
-                      <p className="text-xs font-bold text-slate-500">
+                      <p className="text-xs font-semibold text-slate-500">
                         Aucun test en plus détecté.
                       </p>
                     </div>
@@ -863,10 +863,10 @@ export default function CompareClient({ history }: CompareClientProps) {
                           }}
                           className="flex flex-col p-3.5 rounded-xl border gap-1 hover:border-slate-300 transition-colors"
                         >
-                          <p className="text-[10px] font-bold text-slate-400 font-mono uppercase tracking-wider">
+                          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                             {rem.suite}
                           </p>
-                          <h4 className="text-xs font-bold text-slate-800">
+                          <h4 className="text-xs font-semibold text-slate-800">
                             {rem.title}
                           </h4>
                           <span
@@ -884,7 +884,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                                   ? `${alpha(THEME.colors.passed, 0x30)}`
                                   : `${alpha(THEME.colors.failed, 0x30)}`,
                             }}
-                            className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
+                            className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border self-start mt-1.5"
                           >
                             Ancien statut : {rem.status}
                           </span>
@@ -894,7 +894,7 @@ export default function CompareClient({ history }: CompareClientProps) {
                   ) : (
                     <div className="flex flex-col items-center justify-center text-center h-full py-10 gap-2 text-slate-400">
                       <MinusCircle size={20} />
-                      <p className="text-xs font-bold text-slate-500">
+                      <p className="text-xs font-semibold text-slate-500">
                         Aucun test en moins.
                       </p>
                     </div>

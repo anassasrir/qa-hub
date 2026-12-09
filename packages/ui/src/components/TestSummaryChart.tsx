@@ -44,10 +44,10 @@ export default function TestSummaryChart({ passed, failed, total }: Props) {
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-4xl font-black text-slate-800 tracking-tighter">
+          <span className="text-3xl font-bold text-slate-800 tracking-tight">
             {total}
           </span>
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-[0.2em]">
             Tests
           </span>
         </div>

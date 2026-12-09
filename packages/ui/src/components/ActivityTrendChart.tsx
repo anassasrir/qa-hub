@@ -186,7 +186,7 @@ export default function ActivityTrendChart({ history }: Props) {
                   return (
                     <span className="block mb-1.5">
                       <span className="font-bold block text-slate-900">Build {label}</span>
-                      <span className="text-slate-400 text-[10px] block font-normal mt-0.5">{item.datetime}</span>
+                      <span className="text-slate-400 text-[11px] block font-normal mt-0.5">{item.datetime}</span>
                     </span>
                   );
                 }

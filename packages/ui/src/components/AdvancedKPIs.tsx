@@ -55,9 +55,9 @@ export function FeatureHealthChart({ tests }: { tests: TestData[] }) {
                 if (active && payload && payload.length) {
                   const d = payload[0].payload as { name: string; score: number };
                   return (
-                    <div className="bg-white p-3 border border-slate-100 shadow-xl rounded-xl text-[10px]">
+                    <div className="bg-white p-3 border border-slate-100 shadow-xl rounded-xl text-[11px]">
                       <p className="font-bold text-slate-900">{d.name}</p>
-                      <p className="font-black text-(--qa-passed-strong) uppercase">{d.score}% de succès</p>
+                      <p className="font-bold text-(--qa-passed-strong) uppercase">{d.score}% de succès</p>
                     </div>
                   );
                 }
@@ -117,7 +117,7 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
         {!hasData ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-300">
              <Activity size={32} className="mb-2 opacity-20" />
-             <p className="text-[9px] font-black uppercase tracking-widest">Aucun échec détecté</p>
+             <p className="text-[11px] font-semibold uppercase tracking-wider">Aucun échec détecté</p>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -132,9 +132,9 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
                   if (active && payload && payload.length) {
                     const d = payload[0].payload as { name: string; value: number; color: string };
                     return (
-                      <div className="bg-white p-3 border border-slate-100 shadow-xl rounded-xl text-[10px]">
+                      <div className="bg-white p-3 border border-slate-100 shadow-xl rounded-xl text-[11px]">
                         <p className="font-bold text-slate-900">{d.name}</p>
-                        <p className="font-black" style={{ color: d.color }}>{d.value} occurrences</p>
+                        <p className="font-bold" style={{ color: d.color }}>{d.value} occurrences</p>
                       </div>
                     );
                   }
@@ -150,7 +150,7 @@ export function FailureTypeChart({ tests }: { tests: TestData[] }) {
            {data.map(d => (
              <div key={d.name} className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-full" style={{ backgroundColor: d.color }}></div>
-                <span className="text-[9px] font-bold text-slate-500 uppercase">{d.name}</span>
+                <span className="text-[11px] font-semibold text-slate-500 uppercase">{d.name}</span>
              </div>
            ))}
         </div>

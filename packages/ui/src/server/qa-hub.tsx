@@ -46,7 +46,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 
 function Loading({ label }: { label: string }) {
   return (
-    <div className="p-20 text-center text-slate-400 font-bold uppercase tracking-widest animate-pulse">{label}</div>
+    <div className="p-20 text-center text-slate-400 font-bold uppercase tracking-wider animate-pulse">{label}</div>
   );
 }
 

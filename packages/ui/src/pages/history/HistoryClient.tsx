@@ -321,7 +321,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         <ChevronLeft size={16} />
                       </button>
 
-                      <span className="text-xs font-bold text-slate-800">
+                      <span className="text-xs font-semibold text-slate-800">
                         {monthLabel}
                       </span>
 
@@ -348,7 +348,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                       {DAYS_OF_WEEK.map((d) => (
                         <span
                           key={d}
-                          className="text-[10px] font-bold text-slate-400 py-0.5 uppercase"
+                          className="text-[11px] font-semibold text-slate-400 py-0.5 uppercase"
                         >
                           {d}
                         </span>
@@ -391,9 +391,9 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                             onClick={() => handleDateClick(dateStr)}
                             className={`h-7 w-7 sm:h-8 sm:w-8 text-xs font-semibold flex items-center justify-center transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-(--qa-primary) text-white font-bold rounded-lg shadow-sm"
+                                ? "bg-(--qa-primary) text-white font-semibold rounded-lg shadow-sm"
                                 : isInRange
-                                  ? "bg-(--qa-primary)/5 text-(--qa-primary) font-bold rounded-none"
+                                  ? "bg-(--qa-primary)/5 text-(--qa-primary) font-semibold rounded-none"
                                   : "text-slate-700 hover:bg-slate-100 rounded-lg"
                             } ${isRangeStart ? "rounded-r-none rounded-l-lg" : ""} ${
                               isRangeEnd ? "rounded-l-none rounded-r-lg" : ""
@@ -406,7 +406,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                     </div>
 
                     {/* Raccourcis en dessous du calendrier */}
-                    <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                    <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
                       <button
                         type="button"
                         onClick={() => {
@@ -475,7 +475,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-3.5 py-2 bg-slate-50 border border-slate-100 rounded-xl text-xs font-semibold text-slate-600 outline-none focus:bg-white focus:border-(--qa-primary)/20 cursor-pointer transition-all min-w-[150px]"
             >
-              <option value="all">Tous les Statuts</option>
+              <option value="all">Tous les statuts</option>
               <option value="success">Succès uniquement</option>
               <option value="failed">Échecs uniquement</option>
             </select>
@@ -529,14 +529,14 @@ export default function HistoryClient({ history }: HistoryClientProps) {
           <h3 className="text-sm font-bold text-slate-900 leading-tight">
             Historique des exécutions
           </h3>
-          <span className="text-xs font-bold text-slate-400 font-mono">
+          <span className="text-xs font-semibold text-slate-400 tabular-nums">
             {filteredHistory.length} exécutions affichées
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/20 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
+              <tr className="bg-slate-50/20 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-100">
                 <th className="px-5 py-3 w-12 text-center">Choix</th>
                 <th className="px-5 py-3">Exécution & Projet</th>
                 <th className="px-5 py-3 text-center">Statut</th>
@@ -610,7 +610,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                               {run.id}
                             </Link>
                             {run.project && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-50 text-slate-600 border border-slate-200">
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold bg-slate-50 text-slate-600 border border-slate-200">
                                 {isMobile ? (
                                   <Smartphone size={9} />
                                 ) : (
@@ -620,12 +620,12 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                               </span>
                             )}
                             {isVisualRun && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                              <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
                                 Visuel
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-slate-400 font-mono font-medium flex items-center gap-1 mt-0.5">
+                          <p className="text-[11px] text-slate-400 tabular-nums font-medium flex items-center gap-1 mt-0.5">
                             <Calendar size={10} /> {formatRunDate(run.date)}
                           </p>
                         </div>
@@ -634,7 +634,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                     <td className="px-5 py-3.5 text-center">
                       {isFailed ? (
                         <span
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
                           style={{
                             backgroundColor: `${alpha(THEME.colors.failed, 0x15)}`,
                             borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
@@ -645,7 +645,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"
                           style={{
                             backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
                             borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
@@ -659,22 +659,22 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                     <td className="px-5 py-3.5 text-center">
                       <div className="flex items-center justify-center gap-3 sm:gap-4 text-xs font-semibold">
                         <div className="text-center">
-                          <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-tight">
+                          <span className="text-[11px] text-slate-400 font-semibold block uppercase tracking-tight">
                             Réussis
                           </span>
                           <span
-                            className="font-mono font-bold text-xs"
+                            className="tabular-nums font-semibold text-xs"
                             style={{ color: THEME.colors.passed }}
                           >
                             {run.stats.expected}
                           </span>
                         </div>
                         <div className="text-center">
-                          <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-tight">
+                          <span className="text-[11px] text-slate-400 font-semibold block uppercase tracking-tight">
                             Échecs
                           </span>
                           <span
-                            className="font-mono font-bold text-xs"
+                            className="tabular-nums font-semibold text-xs"
                             style={{
                               color:
                                 run.stats.unexpected > 0
@@ -686,11 +686,11 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           </span>
                         </div>
                         <div className="text-center">
-                          <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-tight">
+                          <span className="text-[11px] text-slate-400 font-semibold block uppercase tracking-tight">
                             Instables
                           </span>
                           <span
-                            className="font-mono font-bold text-xs"
+                            className="tabular-nums font-semibold text-xs"
                             style={{
                               color:
                                 run.stats.flaky > 0
@@ -702,11 +702,11 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                           </span>
                         </div>
                         <div className="text-center">
-                          <span className="text-[9px] text-slate-400 font-bold block uppercase tracking-tight">
+                          <span className="text-[11px] text-slate-400 font-semibold block uppercase tracking-tight">
                             Ignorés
                           </span>
                           <span
-                            className="font-mono font-bold text-xs"
+                            className="tabular-nums font-semibold text-xs"
                             style={{
                               color:
                                 run.stats.skipped > 0
@@ -719,13 +719,13 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-3.5 text-right font-mono text-xs font-bold text-slate-400">
+                    <td className="px-5 py-3.5 text-right tabular-nums text-xs font-semibold text-slate-400">
                       {formatDuration(run.stats.duration)}
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <Link
                         href={runLink}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50/80 hover:bg-(--qa-primary)/5 text-slate-600 hover:text-(--qa-primary) border border-slate-200/80 hover:border-(--qa-primary)/20 rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-50/80 hover:bg-(--qa-primary)/5 text-slate-600 hover:text-(--qa-primary) border border-slate-200/80 hover:border-(--qa-primary)/20 rounded-xl text-xs font-semibold transition-all shadow-sm active:scale-95"
                       >
                         <span>{isVisualRun ? "Visuel" : "Détails"}</span>
                         <ChevronRight size={12} />
@@ -741,7 +741,7 @@ export default function HistoryClient({ history }: HistoryClientProps) {
                       <div className="w-10 h-10 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center">
                         <Search size={20} />
                       </div>
-                      <p className="text-xs font-bold text-slate-400">
+                      <p className="text-xs font-semibold text-slate-400">
                         Aucun résultat pour cette recherche
                       </p>
                     </div>
@@ -757,10 +757,10 @@ export default function HistoryClient({ history }: HistoryClientProps) {
       {selectedRuns.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-5 z-50 border border-slate-800 animate-in slide-in-from-bottom-6 duration-200">
           <div className="flex flex-col">
-            <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
               Comparaison de Runs
             </p>
-            <p className="text-xs font-bold text-slate-200">
+            <p className="text-xs font-semibold text-slate-200">
               {selectedRuns.length} run{selectedRuns.length > 1 ? "s" : ""}{" "}
               sélectionné{selectedRuns.length > 1 ? "s" : ""}
             </p>
@@ -769,14 +769,14 @@ export default function HistoryClient({ history }: HistoryClientProps) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedRuns([])}
-              className="px-3 py-1.5 hover:bg-slate-800 rounded-lg text-xs font-bold transition-colors text-slate-400 hover:text-white cursor-pointer"
+              className="px-3 py-1.5 hover:bg-slate-800 rounded-lg text-xs font-semibold transition-colors text-slate-400 hover:text-white cursor-pointer"
             >
               Vider
             </button>
             <button
               onClick={handleCompare}
               disabled={selectedRuns.length !== 2}
-              className="px-3.5 py-1.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-xs font-bold transition-all shadow-sm"
+              className="px-3.5 py-1.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-30 disabled:cursor-not-allowed rounded-lg text-xs font-semibold transition-all shadow-sm"
             >
               Comparer ({selectedRuns.length}/2)
             </button>

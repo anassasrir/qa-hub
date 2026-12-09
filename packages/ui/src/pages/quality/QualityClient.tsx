@@ -15,7 +15,7 @@ import {
   type QualityView,
 } from "../../lib/quality";
 import { setStoredProject } from "../../lib/utils";
-import { PageLayout, PageHeader, EmptyState, CardHeader, StatusBadge, type Tone } from "../../components/ui";
+import { PageLayout, PageHeader, EmptyState, CardHeader, StatusBadge, TYPE, type Tone } from "../../components/ui";
 
 const LABELS: Record<QualityType, { title: string; icon: typeof Percent; unit: string; higherIsBetter: boolean }> = {
   coverage: { title: "Couverture", icon: Percent, unit: "%", higherIsBetter: true },
@@ -56,7 +56,7 @@ function Details({ type, point }: { type: QualityType; point: QualityPoint }) {
         {rows.map((k) => (
           <div key={k} className="flex justify-between">
             <dt className="capitalize">{k}</dt>
-            <dd className="font-mono text-slate-700">{Number(details[k]).toFixed(1)} %</dd>
+            <dd className="tabular-nums text-slate-700">{Number(details[k]).toFixed(1)} %</dd>
           </div>
         ))}
       </dl>
@@ -93,7 +93,7 @@ function Details({ type, point }: { type: QualityType; point: QualityPoint }) {
         {levels.map(([label, n]) => (
           <div key={label} className="flex justify-between">
             <dt>{label}</dt>
-            <dd className="font-mono text-slate-700">{n ?? 0}</dd>
+            <dd className="tabular-nums text-slate-700">{n ?? 0}</dd>
           </div>
         ))}
       </dl>
@@ -130,13 +130,13 @@ function QualityCard({ type, points }: { type: QualityType; points: QualityPoint
       {latest && value !== null ? (
         <>
           <div className="flex items-end gap-3">
-            <p className="text-3xl font-black text-slate-900 font-mono">
+            <p className={TYPE.value}>
               {type === "coverage" ? value.toFixed(1) : value}
-              <span className="ml-1 text-xs font-bold text-slate-400">{unit}</span>
+              <span className="ml-1 text-xs font-semibold text-slate-400">{unit}</span>
             </p>
             {change !== null && change !== 0 && (
               <p
-                className="flex items-center gap-1 text-xs font-bold pb-1"
+                className="flex items-center gap-1 text-xs font-semibold pb-1"
                 style={{ color: improved ? "var(--qa-passed)" : "var(--qa-failed)" }}
               >
                 {change > 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}

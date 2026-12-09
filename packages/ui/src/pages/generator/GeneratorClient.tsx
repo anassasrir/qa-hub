@@ -366,7 +366,7 @@ function highlightGherkin(text: string): React.ReactNode {
           return (
             <div
               key={index}
-              className="text-purple-400 font-bold tracking-wide whitespace-pre-wrap"
+              className="text-purple-400 font-bold tracking-wider whitespace-pre-wrap"
             >
               {line}
             </div>
@@ -405,7 +405,7 @@ function highlightGherkin(text: string): React.ReactNode {
             return (
               <div
                 key={index}
-                className="text-(--qa-failed-strong) font-extrabold mt-2 whitespace-pre-wrap"
+                className="text-(--qa-failed-strong) font-bold mt-2 whitespace-pre-wrap"
               >
                 {match[1]}
                 <span className="underline">{match[2]}</span>
@@ -464,7 +464,7 @@ function highlightGherkin(text: string): React.ReactNode {
                 className="text-slate-300 leading-relaxed font-semibold whitespace-pre-wrap"
               >
                 {leadingSpaces}
-                <span className="text-(--qa-passed-strong) font-extrabold">
+                <span className="text-(--qa-passed-strong) font-bold">
                   {prefix}
                 </span>
                 <span className="text-slate-300">{highlightQuotes(rest)}</span>
@@ -701,7 +701,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
           <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
             <button
               onClick={() => handleOptionChange("gemini-gem")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 option === "gemini-gem"
                   ? "bg-white text-purple-600 shadow-sm"
                   : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
@@ -711,27 +711,27 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
             </button>
             <button
               onClick={() => handleOptionChange("ai")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 option === "ai"
                   ? "bg-white text-(--qa-primary) shadow-sm"
                   : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
               }`}
             >
               <span>Option B : Gemini intégré</span>
-              <span className="text-[9px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
+              <span className="text-[11px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-semibold uppercase tracking-wider">
                 Under Test
               </span>
             </button>
             <button
               onClick={() => handleOptionChange("offline")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 option === "offline"
                   ? "bg-white text-(--qa-primary) shadow-sm"
                   : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
               }`}
             >
               <span>Option C : Assistant hors-ligne</span>
-              <span className="text-[9px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wider font-mono">
+              <span className="text-[11px] leading-tight bg-(--qa-flaky)/10 text-(--qa-flaky-strong) border border-(--qa-flaky)/20 px-1.5 py-0.5 rounded-md font-semibold uppercase tracking-wider">
                 Under Test
               </span>
             </button>
@@ -763,7 +763,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
               <div className="flex flex-col gap-2 flex-grow overflow-hidden h-full min-h-0">
                 <label
                   htmlFor="offline-textarea"
-                  className="text-xs font-bold text-slate-500 tracking-wide flex-shrink-0"
+                  className="text-xs font-semibold text-slate-500 tracking-wider flex-shrink-0"
                 >
                   Code Playwright (ex: `page.goto()`, `click()`) ou description
                 </label>
@@ -776,7 +776,7 @@ await page.goto('/');
 await page.getByRole('button', { name: 'Se connecter' }).click();
 await expect(page).toHaveURL(/\\/compte/);
 await expect(page).toHaveScreenshot('compte.png');`}
-                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-bold text-(--qa-primary-strong) focus:outline-none focus:border-(--qa-primary) transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
+                  className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono font-semibold text-(--qa-primary-strong) focus:outline-none focus:border-(--qa-primary) transition-all placeholder:text-slate-600 leading-relaxed resize-none overflow-auto h-full min-h-0"
                 />
               </div>
 
@@ -784,7 +784,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
               <div className="flex items-center justify-between border-t border-slate-50 pt-4 flex-shrink-0">
                 <button
                   onClick={() => setOfflineInput("")}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
                 >
                   Effacer
                 </button>
@@ -810,7 +810,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
               {/* Code Rendering Field - Matches the textarea style exactly */}
               <div className="flex flex-col gap-2 flex-grow overflow-hidden h-full min-h-0">
-                <span className="text-xs font-bold text-slate-500 tracking-wide flex-shrink-0">
+                <span className="text-xs font-semibold text-slate-500 tracking-wider flex-shrink-0">
                   Aperçu de la syntaxe Gherkin
                 </span>
                 <div className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono text-slate-300 leading-relaxed overflow-auto relative select-text h-full min-h-0">
@@ -822,7 +822,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                         size={36}
                         className="text-slate-700 animate-pulse"
                       />
-                      <p className="text-xs font-bold uppercase tracking-widest">
+                      <p className="text-xs font-semibold uppercase tracking-wider">
                         En attente d&apos;entrée Playwright ou texte
                       </p>
                       <p className="text-[11px] text-slate-600 max-w-xs font-medium">
@@ -839,7 +839,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 <button
                   onClick={() => handleCopy(offlineResult)}
                   disabled={!offlineResult}
-                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-semibold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -871,7 +871,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
               {/* API Key validation warning if missing */}
               {!apiKey.trim() && (
-                <div className="p-4 bg-(--qa-failed-soft) border border-(--qa-failed-soft) rounded-2xl text-xs text-(--qa-failed-strong) font-bold flex items-center gap-2 flex-shrink-0">
+                <div className="p-4 bg-(--qa-failed-soft) border border-(--qa-failed-soft) rounded-2xl text-xs text-(--qa-failed-strong) font-semibold flex items-center gap-2 flex-shrink-0">
                   <Lock size={16} />
                   Clé API Google Gemini manquante. Configurez-la ci-dessous.
                 </div>
@@ -881,7 +881,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
               <div className="flex flex-col gap-2 flex-grow overflow-hidden h-full min-h-0">
                 <label
                   htmlFor="description-textarea"
-                  className="text-xs font-bold text-slate-500 tracking-wide flex-shrink-0"
+                  className="text-xs font-semibold text-slate-500 tracking-wider flex-shrink-0"
                 >
                   Description du cas de test
                 </label>
@@ -903,7 +903,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
               <div className="flex items-center justify-between flex-shrink-0">
                 <button
                   onClick={() => setAiDescription("")}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
                 >
                   Effacer
                 </button>
@@ -912,7 +912,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                   disabled={
                     aiLoading || !aiDescription.trim() || !apiKey.trim()
                   }
-                  className="px-5 py-2.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-40 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-bold uppercase tracking-wider text-white shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 bg-(--qa-primary) hover:bg-(--qa-primary) disabled:opacity-40 disabled:hover:bg-(--qa-primary) disabled:cursor-not-allowed rounded-xl text-xs font-semibold uppercase tracking-wider text-white shadow-sm active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   {aiLoading ? (
                     <>Génération en cours...</>
@@ -927,7 +927,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
               {/* Local API Key Config */}
               <div className="border-t border-slate-100 pt-6 mt-auto flex-shrink-0">
                 <details className="group" open={!apiKey.trim()}>
-                  <summary className="flex items-center justify-between font-bold text-xs text-slate-400 uppercase tracking-wider cursor-pointer hover:text-slate-600 select-none">
+                  <summary className="flex items-center justify-between font-semibold text-xs text-slate-400 uppercase tracking-wider cursor-pointer hover:text-slate-600 select-none">
                     <span className="flex items-center gap-1.5">
                       <Lock size={12} /> Configuration de la clé API
                     </span>
@@ -946,7 +946,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="gemini-key-input"
-                          className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider"
+                          className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider"
                         >
                           Clé API Gemini
                         </label>
@@ -957,7 +957,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                             value={apiKey}
                             onChange={(e) => handleApiKeyChange(e.target.value)}
                             placeholder="Saisir votre clé..."
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-10 py-2 text-xs font-mono font-bold text-slate-600 focus:outline-none focus:border-(--qa-primary)"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-10 py-2 text-xs font-mono font-semibold text-slate-600 focus:outline-none focus:border-(--qa-primary)"
                           />
                           <button
                             type="button"
@@ -972,7 +972,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                       <div className="flex flex-col gap-1.5">
                         <label
                           htmlFor="gemini-model-input"
-                          className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider"
+                          className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider"
                         >
                           Modèle
                         </label>
@@ -980,7 +980,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                           id="gemini-model-input"
                           value={apiModel}
                           onChange={(e) => saveApiModelLocal(e.target.value)}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-600 focus:outline-none focus:border-(--qa-primary) cursor-pointer"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 focus:outline-none focus:border-(--qa-primary) cursor-pointer"
                         >
                           <option value="gemini-3.1-pro-preview">
                             Gemini 3.1 Pro (Nouveau)
@@ -998,7 +998,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                     {apiKey && (
                       <button
                         onClick={handleClearApiKey}
-                        className="px-3 py-1.5 bg-(--qa-failed-soft) hover:bg-(--qa-failed-soft) text-(--qa-failed-strong) border border-(--qa-failed-border)/50 rounded-lg text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+                        className="px-3 py-1.5 bg-(--qa-failed-soft) hover:bg-(--qa-failed-soft) text-(--qa-failed-strong) border border-(--qa-failed-border)/50 rounded-lg text-[11px] font-semibold uppercase tracking-wider cursor-pointer"
                       >
                         Effacer la clé
                       </button>
@@ -1028,7 +1028,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
 
               {/* Code Rendering Field - Matches the textarea style exactly */}
               <div className="flex flex-col gap-2 flex-grow overflow-hidden h-full min-h-0">
-                <span className="text-xs font-bold text-slate-500 tracking-wide flex-shrink-0">
+                <span className="text-xs font-semibold text-slate-500 tracking-wider flex-shrink-0">
                   Aperçu de la syntaxe Gherkin
                 </span>
                 <div className="w-full flex-grow bg-slate-900 border border-slate-800 rounded-2xl p-4 text-xs font-mono text-slate-300 leading-relaxed overflow-auto relative select-text h-full min-h-0">
@@ -1039,7 +1039,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                       {aiLoading ? (
                         <>
                           <Wand2 className="w-8 h-8 text-(--qa-primary) animate-spin" />
-                          <p className="text-xs font-bold uppercase tracking-wider text-(--qa-primary)">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-(--qa-primary)">
                             Génération en cours...
                           </p>
                         </>
@@ -1049,7 +1049,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                             size={36}
                             className="text-slate-700 animate-pulse"
                           />
-                          <p className="text-xs font-bold uppercase tracking-widest">
+                          <p className="text-xs font-semibold uppercase tracking-wider">
                             En attente de génération par IA
                           </p>
                           <p className="text-[11px] text-slate-600 max-w-xs font-medium">
@@ -1068,7 +1068,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 <button
                   onClick={() => handleCopy(aiResult)}
                   disabled={!aiResult}
-                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-bold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-white border border-slate-200 hover:border-(--qa-primary) hover:text-(--qa-primary) disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-400 rounded-xl text-xs font-semibold text-slate-600 transition-all active:scale-95 shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -1097,7 +1097,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 Google Gem &quot;QA PO Assistant&quot;
               </h2>
             </div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-white border border-slate-200 px-2 py-0.5 rounded-md font-mono">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider bg-white border border-slate-200 px-2 py-0.5 rounded-md">
               Agent IA Externe
             </span>
           </div>
@@ -1142,7 +1142,7 @@ await expect(page).toHaveScreenshot('compte.png');`}
                 href="https://gemini.google.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider active:scale-95 shadow-md transition-all hover:-translate-y-0.5"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold uppercase tracking-wider active:scale-95 shadow-md transition-all hover:-translate-y-0.5"
               >
                 Démarrer le Gem QA PO Assistant
                 <ExternalLink size={14} className="text-slate-400" />

@@ -306,20 +306,20 @@ function TestPlanInternal({
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">
                 Dernier résultat d&apos;exécution :
               </span>
-              <span className="text-xs font-mono font-bold text-(--qa-primary) bg-(--qa-primary)/5 px-2 py-0.5 rounded border border-(--qa-primary)/10">
+              <span className="text-xs font-mono font-semibold text-(--qa-primary) bg-(--qa-primary)/5 px-2 py-0.5 rounded border border-(--qa-primary)/10">
                 {latestRunStats.runId}
               </span>
               <span className="text-slate-300 hidden sm:inline">&bull;</span>
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-slate-400">
                 {latestRunStats.date}
               </span>
             </div>
 
             {/* Légende / Métriques avec les couleurs THEME */}
-            <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold font-mono">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold font-mono">
               <div
                 className="flex items-center gap-1.5"
                 style={{ color: THEME.colors.passed }}
@@ -449,7 +449,7 @@ function TestPlanInternal({
                 </h3>
               </div>
             </div>
-            <span className="text-xs font-bold text-slate-400 font-mono shrink-0">
+            <span className="text-xs font-semibold text-slate-400 font-mono shrink-0">
               {filteredSuites.length} fonct.
             </span>
           </div>
@@ -517,7 +517,7 @@ function TestPlanInternal({
                         )}
                       </div>
                       <span
-                        className="text-xs font-bold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
+                        className="text-xs font-semibold text-slate-800 group-hover:text-(--qa-primary) transition-colors truncate"
                         title={suite.title}
                       >
                         {suite.title}
@@ -542,13 +542,13 @@ function TestPlanInternal({
                               backgroundColor: `${color}15`,
                               borderColor: `${color}35`,
                             }}
-                            className="text-[9px] font-bold font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border"
+                            className="text-[11px] font-semibold font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border"
                           >
                             {pct}%
                           </span>
                         );
                       })()}
-                      <span className="text-[9px] font-bold font-mono px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                      <span className="text-[11px] font-semibold font-mono px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">
                         {suite.testCases.length}
                       </span>
                     </div>
@@ -605,7 +605,7 @@ function TestPlanInternal({
                                 <p
                                   className={`text-xs font-medium leading-snug break-words [overflow-wrap:anywhere] transition-colors ${
                                     isSelected
-                                      ? "text-(--qa-primary) font-bold"
+                                      ? "text-(--qa-primary) font-semibold"
                                       : "text-slate-700 group-hover/tc:text-(--qa-primary)"
                                   }`}
                                 >
@@ -616,7 +616,7 @@ function TestPlanInternal({
                                     {tc.tags.map((tag) => (
                                       <span
                                         key={tag}
-                                        className="text-[8px] font-bold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1 py-0.2 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
+                                        className="text-[11px] font-semibold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1 py-0.2 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
                                       >
                                         <Tag size={7} />
                                         {tag.replace("@", "")}
@@ -636,7 +636,7 @@ function TestPlanInternal({
                                     backgroundColor: `${getRunStatusColor(execution.status)}15`,
                                     borderColor: `${getRunStatusColor(execution.status)}35`,
                                   }}
-                                  className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded border font-mono"
+                                  className="text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded border font-mono"
                                 >
                                   {execution.status === "passed"
                                     ? "PASS"
@@ -647,7 +647,7 @@ function TestPlanInternal({
                                         : "SKIP"}
                                 </span>
                               )}
-                              <span className="text-[9px] font-bold font-mono text-slate-400">
+                              <span className="text-[11px] font-semibold font-mono text-slate-400">
                                 {tc.steps.length} ét.
                               </span>
                             </div>
@@ -680,7 +680,7 @@ function TestPlanInternal({
               <div className="p-4 sm:p-5 bg-white border-b border-slate-100 flex justify-between items-start gap-4">
                 <div className="min-w-0 flex-1">
                   {activeSuite && (
-                    <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
                       <Folder size={11} className="text-(--qa-primary)" />
                       <span className="truncate">{activeSuite.title}</span>
                       <span>&bull;</span>
@@ -737,7 +737,7 @@ function TestPlanInternal({
                               backgroundColor: `${color}15`,
                               borderColor: `${color}35`,
                             }}
-                            className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border font-mono flex items-center gap-1 hover:opacity-80 transition-opacity"
+                            className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border font-mono flex items-center gap-1 hover:opacity-80 transition-opacity"
                             title="Voir les détails dans le rapport d'exécution"
                           >
                             {exec.status === "passed" && (
@@ -758,7 +758,7 @@ function TestPlanInternal({
                       return null;
                     })()}
 
-                    <span className="text-[9px] font-bold text-slate-500 flex items-center gap-1 font-mono">
+                    <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1 font-mono">
                       <ListTree size={11} className="text-(--qa-primary)" />
                       {selectedTestCase.steps.length} étape
                       {selectedTestCase.steps.length > 1 ? "s" : ""}
@@ -771,7 +771,7 @@ function TestPlanInternal({
                           backgroundColor: `${alpha(THEME.colors.passed, 0x15)}`,
                           borderColor: `${alpha(THEME.colors.passed, 0x35)}`,
                         }}
-                        className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border"
+                        className="text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded border"
                       >
                         Automatisé
                       </span>
@@ -782,7 +782,7 @@ function TestPlanInternal({
                           backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
                           borderColor: `${alpha(THEME.colors.skipped, 0x35)}`,
                         }}
-                        className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border"
+                        className="text-[11px] font-semibold uppercase px-1.5 py-0.5 rounded border"
                       >
                         Manuel
                       </span>
@@ -794,7 +794,7 @@ function TestPlanInternal({
                           {selectedTestCase.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-[8px] font-bold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1.5 py-0.5 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
+                              className="text-[11px] font-semibold uppercase bg-(--qa-primary)/5 text-(--qa-primary) px-1.5 py-0.5 rounded border border-(--qa-primary)/10 flex items-center gap-0.5"
                             >
                               <Tag size={7} />
                               {tag.replace("@", "")}
@@ -818,7 +818,7 @@ function TestPlanInternal({
                 <div className="flex items-center gap-2 text-slate-400 pb-2.5 border-b border-slate-100 min-w-0">
                   <FileCode size={13} className="text-(--qa-primary) shrink-0" />
                   <span
-                    className="text-[10px] font-medium font-mono text-slate-500 truncate min-w-0 flex-1"
+                    className="text-[11px] font-medium font-mono text-slate-500 truncate min-w-0 flex-1"
                     title={selectedTestCase.file}
                   >
                     {selectedTestCase.file}
@@ -832,7 +832,7 @@ function TestPlanInternal({
                       className="flex gap-3 min-w-0 items-start group"
                     >
                       <div className="flex flex-col items-center shrink-0">
-                        <div className="w-5 h-5 rounded-lg bg-(--qa-primary)/5 text-(--qa-primary) border border-(--qa-primary)/10 flex items-center justify-center text-[9px] font-bold shrink-0 shadow-sm group-hover:bg-(--qa-primary) group-hover:text-white transition-all">
+                        <div className="w-5 h-5 rounded-lg bg-(--qa-primary)/5 text-(--qa-primary) border border-(--qa-primary)/10 flex items-center justify-center text-[11px] font-semibold shrink-0 shadow-sm group-hover:bg-(--qa-primary) group-hover:text-white transition-all">
                           {index + 1}
                         </div>
                         {index < selectedTestCase.steps.length - 1 && (

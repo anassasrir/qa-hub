@@ -126,7 +126,7 @@ export default function FailureRadar({ tests, runId }: Props) {
                 e.stopPropagation();
                 handleTestClick(test.title);
               }}
-              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition-all hover:brightness-95 cursor-pointer"
+              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold transition-all hover:brightness-95 cursor-pointer"
               style={{
                 backgroundColor: `${alpha(THEME.colors.failed, 0x12)}`,
                 borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
@@ -190,7 +190,7 @@ export default function FailureRadar({ tests, runId }: Props) {
       )}
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
         <span>Voir les détails des échecs</span>
         <ArrowRight
           size={12}
