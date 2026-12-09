@@ -22,6 +22,7 @@ import {
   PageLayout,
   SearchField,
   SECTION_TITLE,
+  TYPE,
   SegmentedControl,
   StatusBadge,
   type Tone,
@@ -57,6 +58,18 @@ interface Props {
   /** Thèmes prédéfinis, pour comparaison. */
   themes: Theme[];
 }
+
+const TYPE_SAMPLES: [keyof typeof TYPE, string, string][] = [
+  ["pageTitle", "Titre de page", "Tableau de bord"],
+  ["sectionTitle", "Titre de section", "Couleurs du thème"],
+  ["cardTitle", "Titre de carte", "Santé des modules"],
+  ["body", "Texte courant", "Le panier conserve les articles après connexion."],
+  ["caption", "Texte secondaire", "Run du 09/12/2026 · 35 s · main"],
+  ["label", "Libellé", "Environnement"],
+  ["value", "Chiffre clé", "94,2 %"],
+  ["control", "Commande", "Tous les projets"],
+  ["code", "Code", "e2e/panier.spec.ts:42:7"],
+];
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -96,8 +109,8 @@ function ColorCard({ theme, colorKey }: { theme: Theme; colorKey: TonedKey }) {
         {swatches.map((s) => (
           <div key={s.name} className="space-y-1">
             <div className="h-10 rounded-lg border border-slate-200" style={{ backgroundColor: s.value }} />
-            <p className="text-[10px] font-bold text-slate-600">{s.name}</p>
-            <p className="text-[10px] font-mono text-slate-500">{s.value}</p>
+            <p className="text-[11px] font-semibold text-slate-600">{s.name}</p>
+            <p className="text-[11px] font-mono text-slate-500">{s.value}</p>
           </div>
         ))}
       </div>
@@ -171,8 +184,8 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
               ].map((s) => (
                 <div key={s.name} className="space-y-1">
                   <div className="h-10 rounded-lg border border-slate-200" style={{ backgroundColor: s.value }} />
-                  <p className="text-[10px] font-bold text-slate-600">{s.name}</p>
-                  <p className="text-[10px] font-mono text-slate-500">{s.value}</p>
+                  <p className="text-[11px] font-semibold text-slate-600">{s.name}</p>
+                  <p className="text-[11px] font-mono text-slate-500">{s.value}</p>
                 </div>
               ))}
             </div>
@@ -190,19 +203,34 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
         </Section>
 
         <Section id="design-typographie" title="Typographie">
-          <Card className="space-y-3">
-            <p className="text-3xl font-bold tracking-tight text-slate-900">Titre de page · PageHeader</p>
-            <p className={SECTION_TITLE}>Titre de section · SECTION_TITLE</p>
-            <p className="text-sm font-bold text-slate-900">Titre de carte · CardHeader</p>
-            <p className="text-sm text-slate-700">Texte courant · sm, pour les descriptions et les listes.</p>
-            <p className="text-xs text-slate-500">Texte secondaire · xs, sous-titres de carte, dates et métadonnées.</p>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Libellé de champ · SECTION_LABEL</p>
-            <p className="font-mono text-xs text-slate-700">Code · mono : e2e/panier.spec.ts:42:7</p>
+          <Card padded={false} className="divide-y divide-slate-100">
+            {TYPE_SAMPLES.map(([key, role, sample]) => (
+              <div key={key} className="flex items-baseline gap-6 px-5 py-3">
+                <span className={`${TYPE.label} w-40 shrink-0`}>{role}</span>
+                <span className={`${TYPE[key]} min-w-0 truncate`}>{sample}</span>
+                <code className="ml-auto text-[11px] text-slate-400 shrink-0 hidden lg:block">TYPE.{key}</code>
+              </div>
+            ))}
           </Card>
         </Section>
 
         <Section id="design-composants" title="Composants et états">
           <div className="grid gap-4 lg:grid-cols-2">
+            <Card className="lg:col-span-2">
+              <CardHeader title="En-tête de page" subtitle="PageHeader : titre, sélecteur de projet, actions" />
+              <div className="rounded-xl border border-dashed border-slate-300 p-4 bg-(--qa-bg) overflow-hidden">
+                <PageHeader
+                  icon={Activity}
+                  title="Exemple"
+                  project={{ selected: project, onChange: setProject }}
+                  actions={<HeaderPill>16 scénarios • 35s</HeaderPill>}
+                />
+              </div>
+              <p className={`${TYPE.caption} mt-3`}>
+                Même hauteur et même colonne de titre sur toutes les pages : rien ne se déplace en changeant de page.
+              </p>
+            </Card>
+
             <Card>
               <CardHeader title="Badges de statut" subtitle="StatusBadge (teinté, puis plein avec solid)" />
               <div className="space-y-3">
@@ -225,7 +253,7 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
 
             <Card>
               <CardHeader title="Boutons" subtitle="Button : primary, secondary, ghost" />
-              <div className="grid grid-cols-3 gap-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <div className="grid grid-cols-3 gap-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 <span>Normal</span>
                 <span>Avec icône</span>
                 <span>Désactivé</span>
@@ -265,21 +293,6 @@ export default function DesignClient({ instanceTheme, themes }: Props) {
               <div className="mt-3">
                 <SearchField placeholder="Champ désactivé" value="" onChange={() => {}} disabled />
               </div>
-            </Card>
-
-            <Card>
-              <CardHeader title="En-tête de page" subtitle="PageHeader : titre, sélecteur de projet, actions" />
-              <div className="rounded-xl border border-dashed border-slate-300 p-4 bg-(--qa-bg) overflow-hidden">
-                <PageHeader
-                  icon={Activity}
-                  title="Exemple"
-                  project={{ selected: project, onChange: setProject }}
-                  actions={<HeaderPill>16 scénarios • 35s</HeaderPill>}
-                />
-              </div>
-              <p className="text-[11px] text-slate-500 mt-3">
-                Même hauteur et même colonne de titre sur toutes les pages : rien ne se déplace en changeant de page.
-              </p>
             </Card>
 
             <Card>

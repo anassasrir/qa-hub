@@ -33,7 +33,7 @@ export default function ProjectSelector({
             id={`project-btn-${p.id}`}
             onClick={() => onProjectChange(p.id)}
             aria-pressed={selectedProject === p.id}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all ${
               selectedProject === p.id
                 ? "bg-white text-(--qa-primary) shadow-sm"
                 : "text-slate-500 hover:text-slate-900 hover:bg-slate-200/50"
