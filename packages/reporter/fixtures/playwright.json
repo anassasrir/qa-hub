@@ -1,0 +1,799 @@
+{
+  "config": {
+    "argv": [
+      "/abs/Program Files\\nodejs\\node.exe",
+      "/abs/cli.js",
+      "test",
+      "--config",
+      "playwright.config.ts"
+    ],
+    "configFile": "/repo/playwright.config.ts",
+    "rootDir": "/repo/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/abs/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/repo/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/abs/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "Mobile Safari",
+        "name": "Mobile Safari",
+        "testDir": "/repo/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/abs/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium",
+        "testDir": "/repo/e2e",
+        "snapshotDir": "/repo/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/abs/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "Mobile Safari",
+        "testDir": "/repo/e2e",
+        "snapshotDir": "/repo/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "Mobile Safari"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "../playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 12,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "panier.spec.ts",
+      "file": "panier.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "accueil s'affiche",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T16:21:26.006Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Mobile Safari",
+              "projectName": "Mobile Safari",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T16:21:25.976Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a22829b11dcd5b05cb9-533582f869d9ea6e606c",
+          "file": "panier.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "paiement par virement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/repo/e2e/panier.spec.ts",
+                    "line": 31,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T16:21:26.011Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "line": 31,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "/repo/e2e/panier.spec.ts",
+                    "line": 31,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "Mobile Safari",
+              "projectName": "Mobile Safari",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T16:21:25.981Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "line": 31,
+                        "column": 6
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6a22829b11dcd5b05cb9-ba75493ca7bf7c83766e",
+          "file": "panier.spec.ts",
+          "line": 31,
+          "column": 6
+        }
+      ],
+      "suites": [
+        {
+          "title": "Panier",
+          "file": "panier.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ajoute un article",
+              "ok": true,
+              "tags": [
+                "smoke"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "ouvrir le panier",
+                          "duration": 1,
+                          "steps": [
+                            {
+                              "title": "charger la page",
+                              "duration": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.109Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Safari",
+                  "projectName": "Mobile Safari",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "ouvrir le panier",
+                          "duration": 0,
+                          "steps": [
+                            {
+                              "title": "charger la page",
+                              "duration": 0
+                            }
+                          ]
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.083Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6a22829b11dcd5b05cb9-429d2d12f3a16c52ed1b",
+              "file": "panier.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "calcule le total",
+              "ok": false,
+              "tags": [
+                "bug:12",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n    at /repo/e2e/panier.spec.ts:18:30",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 30,
+                          "line": 18
+                        },
+                        "snippet": " \u001b[90m 16 |\u001b[39m     writeFileSync(capture\u001b[33m,\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m\"fausse-capture\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mawait\u001b[39m testInfo\u001b[33m.\u001b[39mattach(\u001b[32m\"capture\"\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m capture\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"image/png\"\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m     expect(\u001b[32m\"Total : 0,00 €\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"Total : 42,00 €\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m\n \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 30,
+                            "line": 18
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n\n  16 |     writeFileSync(capture, Buffer.from(\"fausse-capture\"));\n  17 |     await testInfo.attach(\"capture\", { path: capture, contentType: \"image/png\" });\n> 18 |     expect(\"Total : 0,00 €\").toBe(\"Total : 42,00 €\");\n     |                              ^\n  19 |   });\n  20 |\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n    at /repo/e2e/panier.spec.ts:18:30"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "lire le total",
+                          "duration": 1
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.133Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "journal",
+                          "contentType": "text/plain",
+                          "body": "dG90YWwgYWZmaWNow6kgOiAwLDAwIOKCrA=="
+                        },
+                        {
+                          "name": "capture",
+                          "contentType": "image/png",
+                          "path": "/abs/capture-4e7d15d73c45d4e3f4022d628e929d0713edff07.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 30,
+                        "line": 18
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 8,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n    at /repo/e2e/panier.spec.ts:18:30",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 30,
+                          "line": 18
+                        },
+                        "snippet": " \u001b[90m 16 |\u001b[39m     writeFileSync(capture\u001b[33m,\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m\"fausse-capture\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mawait\u001b[39m testInfo\u001b[33m.\u001b[39mattach(\u001b[32m\"capture\"\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m capture\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"image/png\"\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m     expect(\u001b[32m\"Total : 0,00 €\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"Total : 42,00 €\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m\n \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 30,
+                            "line": 18
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n\n  16 |     writeFileSync(capture, Buffer.from(\"fausse-capture\"));\n  17 |     await testInfo.attach(\"capture\", { path: capture, contentType: \"image/png\" });\n> 18 |     expect(\"Total : 0,00 €\").toBe(\"Total : 42,00 €\");\n     |                              ^\n  19 |   });\n  20 |\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n    at /repo/e2e/panier.spec.ts:18:30"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "steps": [
+                        {
+                          "title": "lire le total",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.412Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "journal",
+                          "contentType": "text/plain",
+                          "body": "dG90YWwgYWZmaWNow6kgOiAwLDAwIOKCrA=="
+                        },
+                        {
+                          "name": "capture",
+                          "contentType": "image/png",
+                          "path": "/abs/capture-0fcd04393e7a9177fe9ebd31e2a0f4b1f979f719.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 30,
+                        "line": 18
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Safari",
+                  "projectName": "Mobile Safari",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 9,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n    at /repo/e2e/panier.spec.ts:18:30",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 30,
+                          "line": 18
+                        },
+                        "snippet": " \u001b[90m 16 |\u001b[39m     writeFileSync(capture\u001b[33m,\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m\"fausse-capture\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mawait\u001b[39m testInfo\u001b[33m.\u001b[39mattach(\u001b[32m\"capture\"\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m capture\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"image/png\"\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m     expect(\u001b[32m\"Total : 0,00 €\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"Total : 42,00 €\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m\n \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 30,
+                            "line": 18
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n\n  16 |     writeFileSync(capture, Buffer.from(\"fausse-capture\"));\n  17 |     await testInfo.attach(\"capture\", { path: capture, contentType: \"image/png\" });\n> 18 |     expect(\"Total : 0,00 €\").toBe(\"Total : 42,00 €\");\n     |                              ^\n  19 |   });\n  20 |\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n    at /repo/e2e/panier.spec.ts:18:30"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "lire le total",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.104Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "journal",
+                          "contentType": "text/plain",
+                          "body": "dG90YWwgYWZmaWNow6kgOiAwLDAwIOKCrA=="
+                        },
+                        {
+                          "name": "capture",
+                          "contentType": "image/png",
+                          "path": "/abs/capture-c97b8f3eece8986b394e39b94336c3b64ae8a35c.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 30,
+                        "line": 18
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 10,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n    at /repo/e2e/panier.spec.ts:18:30",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 30,
+                          "line": 18
+                        },
+                        "snippet": " \u001b[90m 16 |\u001b[39m     writeFileSync(capture\u001b[33m,\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m\"fausse-capture\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mawait\u001b[39m testInfo\u001b[33m.\u001b[39mattach(\u001b[32m\"capture\"\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m capture\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"image/png\"\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m     expect(\u001b[32m\"Total : 0,00 €\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"Total : 42,00 €\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m\n \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 30,
+                            "line": 18
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Total : \u001b[7m42\u001b[27m,00 €\"\u001b[39m\nReceived: \u001b[31m\"Total : \u001b[7m0\u001b[27m,00 €\"\u001b[39m\n\n  16 |     writeFileSync(capture, Buffer.from(\"fausse-capture\"));\n  17 |     await testInfo.attach(\"capture\", { path: capture, contentType: \"image/png\" });\n> 18 |     expect(\"Total : 0,00 €\").toBe(\"Total : 42,00 €\");\n     |                              ^\n  19 |   });\n  20 |\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n    at /repo/e2e/panier.spec.ts:18:30"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "steps": [
+                        {
+                          "title": "lire le total",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-09T16:21:25.378Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "journal",
+                          "contentType": "text/plain",
+                          "body": "dG90YWwgYWZmaWNow6kgOiAwLDAwIOKCrA=="
+                        },
+                        {
+                          "name": "capture",
+                          "contentType": "image/png",
+                          "path": "/abs/capture-d4ef3a62286965e80db4a79cf97289fd16c294b2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 30,
+                        "line": 18
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6a22829b11dcd5b05cb9-5b6144c4ad08d4fe2c11",
+              "file": "panier.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "vide le panier @issue:34",
+              "ok": true,
+              "tags": [
+                "issue:34"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /repo/e2e/panier.spec.ts:23:28",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 28,
+                          "line": 23
+                        },
+                        "snippet": " \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {\n \u001b[90m 22 |\u001b[39m     \u001b[90m// Instable : échoue au premier essai, passe au second.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     expect(testInfo\u001b[33m.\u001b[39mretry)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 28,
+                            "line": 23
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n  22 |     // Instable : échoue au premier essai, passe au second.\n> 23 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  24 |   });\n  25 | });\n  26 |\n    at /repo/e2e/panier.spec.ts:23:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T16:21:25.700Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 28,
+                        "line": 23
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-09T16:21:25.982Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Safari",
+                  "projectName": "Mobile Safari",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 4,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /repo/e2e/panier.spec.ts:23:28",
+                        "location": {
+                          "file": "/repo/e2e/panier.spec.ts",
+                          "column": 28,
+                          "line": 23
+                        },
+                        "snippet": " \u001b[90m 21 |\u001b[39m   test(\u001b[32m\"vide le panier @issue:34\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({}\u001b[33m,\u001b[39m testInfo) \u001b[33m=>\u001b[39m {\n \u001b[90m 22 |\u001b[39m     \u001b[90m// Instable : échoue au premier essai, passe au second.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     expect(testInfo\u001b[33m.\u001b[39mretry)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/repo/e2e/panier.spec.ts",
+                            "column": 28,
+                            "line": 23
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  21 |   test(\"vide le panier @issue:34\", async ({}, testInfo) => {\n  22 |     // Instable : échoue au premier essai, passe au second.\n> 23 |     expect(testInfo.retry).toBe(1);\n     |                            ^\n  24 |   });\n  25 | });\n  26 |\n    at /repo/e2e/panier.spec.ts:23:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T16:21:25.668Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/abs/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/repo/e2e/panier.spec.ts",
+                        "column": 28,
+                        "line": 23
+                      }
+                    },
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-09T16:21:25.952Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "6a22829b11dcd5b05cb9-643990e3dad59f03475b",
+              "file": "panier.spec.ts",
+              "line": 21,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T16:21:24.815Z",
+    "duration": 1208.8519999999999,
+    "expected": 4,
+    "skipped": 2,
+    "unexpected": 2,
+    "flaky": 2
+  }
+}

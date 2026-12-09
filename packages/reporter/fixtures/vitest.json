@@ -1,0 +1,94 @@
+{
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 0,
+  "numFailedTestSuites": 3,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 1,
+  "numFailedTests": 1,
+  "numPendingTests": 1,
+  "numTodoTests": 1,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796833286640,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "prix"
+          ],
+          "fullName": "prix arrondit au centime",
+          "status": "passed",
+          "title": "arrondit au centime",
+          "duration": 0.8083000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "prix",
+            "TVA"
+          ],
+          "fullName": "prix TVA applique 20 % @bug:7",
+          "status": "failed",
+          "title": "applique 20 % @bug:7",
+          "duration": 2.711999999999989,
+          "failureMessages": [
+            "AssertionError: expected 120 to be 121 // Object.is equality\n    at /repo/src/prix.test.ts:10:25\n    at fil/abs/run.zBhXlcZQ.js:1695:35\n    at fil/abs/run.zBhXlcZQ.js:2864:26\n    at fil/abs/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (fil/abs/run.zBhXlcZQ.js:3397:10)\n    at fil/abs/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (fil/abs/run.zBhXlcZQ.js:3339:10)\n    at fil/abs/run.zBhXlcZQ.js:3989:64"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "prix",
+            "TVA"
+          ],
+          "fullName": "prix TVA gère le taux réduit",
+          "status": "todo",
+          "title": "gère le taux réduit",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "prix"
+          ],
+          "fullName": "prix convertit les devises",
+          "status": "skipped",
+          "title": "convertit les devises",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796833286788,
+      "endTime": 1796833286790.712,
+      "status": "failed",
+      "message": "",
+      "name": "/repo/src/prix.test.ts"
+    }
+  ]
+}
