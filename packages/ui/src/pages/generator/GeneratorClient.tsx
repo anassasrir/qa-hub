@@ -693,7 +693,7 @@ Génère le scénario Gherkin correspondant en français en suivant scrupuleusem
   };
 
   return (
-    <PageLayout className="h-[calc(100vh-96px)] lg:h-[calc(100vh-48px)] flex flex-col gap-6 space-y-0 overflow-hidden">
+    <PageLayout className="h-[calc(100vh-96px)] lg:h-[calc(100vh-48px)] flex flex-col overflow-hidden">
       <PageHeader
         icon={Sparkles}
         title="Générateur Gherkin"
