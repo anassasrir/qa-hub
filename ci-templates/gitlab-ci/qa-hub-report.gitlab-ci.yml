@@ -1,0 +1,20 @@
+# Envoi des résultats à qa-hub depuis GitLab CI.
+# Inclure ce fichier, puis étendre `.qa-hub-report` dans le job de tests :
+#
+#   include:
+#     - local: ci-templates/gitlab-ci/qa-hub-report.gitlab-ci.yml
+#   tests:
+#     extends: .qa-hub-report
+#     script:
+#       - pnpm test
+#
+# Variables CI/CD : QA_HUB_URL, QA_HUB_TOKEN (masquée), QA_HUB_PROJECT, et NPM_TOKEN
+# (jeton GitHub avec read:packages) pour télécharger @anassasrir/qa-hub-reporter.
+
+.qa-hub-report:
+  after_script:
+    # after_script s'exécute même si le script a échoué ; `|| true` : jamais d'échec du job.
+    - echo "@anassasrir:registry=https://npm.pkg.github.com" > .npmrc.qa-hub
+    - echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" >> .npmrc.qa-hub
+    - npx --yes --userconfig .npmrc.qa-hub @anassasrir/qa-hub-reporter || true
+    - rm -f .npmrc.qa-hub

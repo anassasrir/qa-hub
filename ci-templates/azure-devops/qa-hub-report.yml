@@ -1,0 +1,33 @@
+# Envoi des résultats à qa-hub depuis Azure Pipelines (modèle d'étapes).
+# Dans le pipeline, après les tests :
+#
+#   steps:
+#     - script: pnpm test
+#     - template: ci-templates/azure-devops/qa-hub-report.yml
+#       parameters:
+#         project: mon-projet
+#
+# Variables du pipeline : QA_HUB_URL, QA_HUB_TOKEN (secrète), NPM_TOKEN (jeton GitHub
+# avec read:packages) pour télécharger @anassasrir/qa-hub-reporter.
+
+parameters:
+  - name: project
+    type: string
+  - name: environment
+    type: string
+    default: ""
+
+steps:
+  - script: |
+      echo "@anassasrir:registry=https://npm.pkg.github.com" > .npmrc.qa-hub
+      echo "//npm.pkg.github.com/:_authToken=$(NPM_TOKEN)" >> .npmrc.qa-hub
+      npx --yes --userconfig .npmrc.qa-hub @anassasrir/qa-hub-reporter || true
+      rm -f .npmrc.qa-hub
+    displayName: Envoyer les résultats à qa-hub
+    # Toujours exécuté, même si les tests ont échoué.
+    condition: always()
+    env:
+      QA_HUB_URL: $(QA_HUB_URL)
+      QA_HUB_TOKEN: $(QA_HUB_TOKEN)
+      QA_HUB_PROJECT: ${{ parameters.project }}
+      QA_HUB_ENVIRONMENT: ${{ parameters.environment }}
