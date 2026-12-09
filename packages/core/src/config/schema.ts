@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { THEME_IDS } from "./themes";
 import { envVarName, trackerSchema } from "./trackers";
 
 const slug = z
@@ -24,14 +25,18 @@ export const brandingSchema = z.object({
   locale: z.enum(["fr", "en"]).default("fr"),
   /** Format de date (tokens Unicode, ex. dd/MM/yyyy). */
   dateFormat: z.string().default("dd/MM/yyyy"),
+  /** Thème de l'interface (voir `THEMES`). */
+  theme: z.enum(THEME_IDS).default("classic"),
+  /** Surcharges facultatives des couleurs du thème. */
   colors: z
     .object({
-      primary: hexColor.default("#2563eb"),
-      accent: hexColor.default("#f59e0b"),
-      passed: hexColor.default("#16a34a"),
-      failed: hexColor.default("#dc2626"),
-      flaky: hexColor.default("#d97706"),
-      skipped: hexColor.default("#737373"),
+      primary: hexColor.optional(),
+      accent: hexColor.optional(),
+      passed: hexColor.optional(),
+      failed: hexColor.optional(),
+      flaky: hexColor.optional(),
+      skipped: hexColor.optional(),
+      empty: hexColor.optional(),
     })
     .prefault({}),
 });
@@ -127,6 +132,8 @@ export const featuresSchema = z.object({
   bugs: z.boolean().default(true),
   /** Générateur Gherkin assisté par IA : nécessite une clé d'API. */
   generator: z.boolean().default(false),
+  /** Page interne /design : thèmes, couleurs et composants. Hors menu, non indexée. */
+  design: z.boolean().default(true),
 });
 
 export const notificationChannelSchema = z.object({

@@ -34,7 +34,9 @@ describe("defineConfig", () => {
 
   it("applique les valeurs par défaut de chaque section", () => {
     const config = defineConfig({});
-    expect(config.branding.colors.primary).toBe("#2563eb");
+    expect(config.branding.theme).toBe("classic");
+    expect(config.branding.colors).toEqual({});
+    expect(config.features.design).toBe(true);
     expect(config.ingest).toEqual({
       secretEnvPrefix: "QA_HUB_INGEST_SECRET_",
       maxPayloadBytes: 5 * 1024 * 1024,
@@ -75,7 +77,7 @@ describe("defineConfig", () => {
       auth: { provider: "github", allowlist: ["acme-admin"] },
     });
 
-    expect(config.branding.colors.accent).toBe("#f59e0b");
+    expect(config.branding.colors).toEqual({ primary: "#000000" });
     expect(config.projects[0].archived).toBe(false);
     expect(config.notifications[0].triggers).toEqual(["on-failure"]);
     const tracker = resolveTracker(config, config.projects[0]);
