@@ -17,7 +17,6 @@ Le dashboard regroupe les pages suivantes :
 | **`/testplan`** | **Plan de Test Vivant** | Cartographie vivante de toutes les spécifications Playwright du code source avec catégories et tags fonctionnels. |
 | **`/bugs`** | **Bugs** | Tickets liés aux tests (tags `@bug:123`), MTTR et bugs ouverts quand le tracker est lu (GitHub). |
 | **`/quality`** | **Qualité & Couverture** | Couverture, lint, typage et audit envoyés par le reporter, avec leur tendance. |
-| **`/generator`** | **Générateur Gherkin** | Outil interactif d'aide à la conception de scénarios de test assisté par IA. |
 
 ---
 
