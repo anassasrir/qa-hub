@@ -34,3 +34,5 @@ jobs:
       - run: pnpm test:core
       - run: pnpm test:reporter
       - run: pnpm audit --audit-level=high
+      - run: pnpm --filter @qa-hub/playground exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
