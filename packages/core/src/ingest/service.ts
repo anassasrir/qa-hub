@@ -6,6 +6,8 @@ import { projectRepository } from "../db/repositories/projects";
 import { qualityRepository } from "../db/repositories/quality";
 import { runRepository, testCaseKey, type AttemptInput, type ResultInput } from "../db/repositories/runs";
 import type { TestStatus } from "../db/schema";
+import { createIssuesForFailures, emptyAutoIssuesReport, matchesBranch, type AutoIssuesReport } from "../trackers/auto-issues";
+import { createTracker } from "../trackers/factory";
 import { buildIssueUrl } from "../trackers/url";
 import { attachmentKey, type AttachmentStore } from "./attachments";
 import type { QualityPayload, RunPayload } from "./payload";
@@ -18,6 +20,8 @@ export interface IngestDeps {
   env?: Record<string, string | undefined>;
   /** Stockage des pièces jointes ; sans store, elles sont ignorées. */
   attachments?: AttachmentStore;
+  /** Client HTTP des trackers (tests, proxy) ; par défaut le `fetch` global. */
+  fetch?: typeof fetch;
 }
 
 /** Refus métier, traduit en statut HTTP par le handler. */
@@ -40,6 +44,8 @@ export type IngestRunResult =
       results: number;
       issueLinks: number;
       attachmentsStored: number;
+      /** Issues créées sur échec (`autoCreateOnFailure` du tracker GitHub). */
+      autoIssues: AutoIssuesReport;
     };
 
 const FAILING: readonly TestStatus[] = ["failed", "flaky", "timed_out", "interrupted"];
@@ -49,15 +55,6 @@ function sameSecret(given: string, expected: string): boolean {
   const a = createHash("sha256").update(given).digest();
   const b = createHash("sha256").update(expected).digest();
   return timingSafeEqual(a, b);
-}
-
-/** `*` remplace n'importe quelle suite de caractères (ex. `release/*`). */
-function matchesBranch(patterns: readonly string[], branch: string | undefined): boolean {
-  if (!patterns.length) return true;
-  if (!branch) return false;
-  return patterns.some((p) =>
-    new RegExp(`^${p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`).test(branch),
-  );
 }
 
 /** Premier groupe dont un segment de dossier du fichier figure dans `pathSegments`. */
@@ -195,6 +192,18 @@ export function createIngestService(deps: IngestDeps) {
       await issues.unlinkTagged([...outcome.testCaseIds.values()]);
       await issues.link(links.map((l) => ({ testCaseId: l.testCaseId, issueId: issueIds.get(l.key)!, kind: l.kind, source: "tag" })));
 
+      const autoIssues =
+        tracker.type === "github"
+          ? await createIssuesForFailures({
+              config: tracker,
+              tracker: createTracker(config, project, { env, fetch: deps.fetch }),
+              issues,
+              projectSlug: project.slug,
+              payload,
+              testCaseIds: outcome.testCaseIds,
+            })
+          : emptyAutoIssuesReport();
+
       return {
         ignored: false,
         runId: outcome.runId,
@@ -202,6 +211,7 @@ export function createIngestService(deps: IngestDeps) {
         results: payload.results.length,
         issueLinks: new Set(links.map((l) => `${l.testCaseId}:${l.key}`)).size,
         attachmentsStored: stored,
+        autoIssues,
       };
     },
 
