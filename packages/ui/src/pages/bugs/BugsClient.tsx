@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 import { Bug, CircleSlash, ExternalLink, Link2, Timer } from "lucide-react";
 import type { BugIssue, BugsView } from "../../lib/bugs";
-import { PageLayout, PageHeader, EmptyState, Card, CardHeader, StatusBadge, type Tone } from "../../components/ui";
+import { PageLayout, PageHeader, EmptyState, Card, CardHeader, StatusBadge, TYPE, type Tone } from "../../components/ui";
 import { setStoredProject } from "../../lib/utils";
 
 const STATUS: Record<BugIssue["statusCategory"], { label: string; tone: Tone }> = {
@@ -26,7 +26,7 @@ function Metric({ label, value, icon: Icon }: { label: string; value: string | n
   return (
     <Card>
       <CardHeader icon={Icon} title={label} className="mb-2" />
-      <p className="text-2xl font-black text-slate-900 font-mono">{value}</p>
+      <p className={TYPE.value}>{value}</p>
     </Card>
   );
 }
@@ -99,7 +99,7 @@ export default function BugsClient({ views }: { views: BugsView[] }) {
         title="Bugs"
         project={{ selected: selectedProject, onChange: handleProjectChange }}
         actions={
-          <label className="flex items-center gap-2 text-xs font-bold text-slate-600">
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
             <input
               type="checkbox"
               className="accent-(--qa-primary)"

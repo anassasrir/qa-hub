@@ -56,13 +56,13 @@ export default function DeviceSuccessCards({ tests }: Props) {
             />
           </div>
           <div className="flex flex-col">
-            <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 leading-none mb-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 leading-none mb-1">
               {device.label}
             </p>
             {device.percentage !== null ? (
               <div className="flex items-baseline gap-1.5">
                 <span
-                  className="text-sm font-black leading-none"
+                  className="text-sm font-bold leading-none"
                   style={{
                     color:
                       device.percentage > 80
@@ -74,12 +74,12 @@ export default function DeviceSuccessCards({ tests }: Props) {
                 >
                   {device.percentage}%
                 </span>
-                <span className="text-[8px] font-bold text-slate-300 uppercase tracking-tighter leading-none">
+                <span className="text-[11px] font-semibold text-slate-300 uppercase tracking-tight leading-none">
                   {device.total} tests
                 </span>
               </div>
             ) : (
-              <span className="text-[10px] font-bold text-slate-300 italic leading-none text-left">
+              <span className="text-[11px] font-semibold text-slate-300 italic leading-none text-left">
                 N/A
               </span>
             )}

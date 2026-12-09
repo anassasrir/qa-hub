@@ -161,10 +161,10 @@ export default function TestResultPieChart({
       {/* Donut Container - Centré avec infobulle au survol */}
       <div className="w-36 h-36 sm:w-44 sm:h-44 relative mx-auto my-auto flex-shrink-0">
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0">
-          <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter leading-none">
+          <span className="text-3xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-none">
             {total}
           </span>
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+          <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             TESTS
           </span>
         </div>
@@ -220,7 +220,7 @@ export default function TestResultPieChart({
       </div>
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
         <span>
           {onClick ? "Filtrer ce projet" : "Voir les détails complets"}
         </span>

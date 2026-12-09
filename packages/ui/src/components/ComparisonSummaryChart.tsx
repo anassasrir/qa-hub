@@ -165,7 +165,7 @@ export function ComparisonSummaryChart({
           {improvementsCount > 0 && (
             <div
               data-testid="delta-improvements"
-              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
+              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold"
               style={{
                 backgroundColor: `${alpha(THEME.colors.passed, 0x12)}`,
                 borderColor: `${alpha(THEME.colors.passed, 0x30)}`,
@@ -188,7 +188,7 @@ export function ComparisonSummaryChart({
           {regressionsCount > 0 && (
             <div
               data-testid="delta-regressions"
-              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
+              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold"
               style={{
                 backgroundColor: `${alpha(THEME.colors.failed, 0x12)}`,
                 borderColor: `${alpha(THEME.colors.failed, 0x30)}`,
@@ -211,7 +211,7 @@ export function ComparisonSummaryChart({
           {addedCount > 0 && (
             <div
               data-testid="delta-added"
-              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
+              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold"
               style={{
                 backgroundColor: `${alpha(THEME.colors.blue, 0x12)}`,
                 borderColor: `${alpha(THEME.colors.blue, 0x30)}`,
@@ -232,7 +232,7 @@ export function ComparisonSummaryChart({
           {removedCount > 0 && (
             <div
               data-testid="delta-removed"
-              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold"
+              className="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-semibold"
               style={{
                 backgroundColor: `${alpha(THEME.colors.skipped, 0x15)}`,
                 borderColor: `${alpha(THEME.colors.skipped, 0x35)}`,
@@ -254,7 +254,7 @@ export function ComparisonSummaryChart({
       )}
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400 group-hover:text-(--qa-primary) transition-colors">
         <span>Voir le comparatif</span>
         <ArrowRight
           size={12}

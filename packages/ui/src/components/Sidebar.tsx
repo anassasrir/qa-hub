@@ -65,7 +65,7 @@ export default function Sidebar({ hidden = [] }: { hidden?: Feature[] }) {
               <Beaker className="w-5 h-5 text-white" />
             </div>
           )}
-          <span className="text-lg font-black text-white tracking-tight whitespace-nowrap">
+          <span className="text-lg font-bold text-white tracking-tight whitespace-nowrap">
             {branding.name}
           </span>
         </Link>
@@ -82,7 +82,7 @@ export default function Sidebar({ hidden = [] }: { hidden?: Feature[] }) {
               <Link
                 key={item.name}
                 href={hrefWithProject}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold tracking-wide transition-all duration-200 whitespace-nowrap group ${
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-200 whitespace-nowrap group ${
                   isActive
                     ? "bg-(--qa-primary) text-white shadow-md"
                     : "text-slate-400 hover:text-white hover:bg-slate-800/80"
