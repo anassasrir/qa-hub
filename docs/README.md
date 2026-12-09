@@ -31,3 +31,5 @@ Les agents et leur documentation sont maintenus dans un dépôt dédié, partag�
 ### 6. DevOps & Gouvernance
 * [15 - Intégration CI/CD (Templates universels)](./devops-ci-cd/index.md)
 * [16 - Gouvernance Git, Conventional Commits et Husky](./git-governance/conventional-commits.md)
+* [Qualité : gates et protection de branche](./quality.md)
+* [Publier une version](./releasing.md)
