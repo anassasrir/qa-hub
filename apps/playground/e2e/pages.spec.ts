@@ -154,6 +154,32 @@ test.describe("design system", () => {
     const passed = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--qa-passed").trim());
     expect(passed).toBe("#76b09a");
   });
+
+  test("le thème choisi sur /design s'applique à toutes les pages et survit au rechargement", async ({ page }) => {
+    const errors = trackErrors(page);
+    const card = () => page.locator(".bg-white.rounded-2xl").first();
+    await page.goto("/design");
+    await page.getByRole("radio", { name: "Sombre" }).click();
+
+    await page.getByRole("link", { name: "Tableau de bord" }).first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Tableau de bord" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("data-qa-theme", "dark");
+    await expect(card()).toHaveCSS("background-color", "rgb(15, 23, 42)");
+
+    // Au rechargement, le thème est posé avant l'affichage (pas de passage par le thème clair).
+    await page.goto("/history", { waitUntil: "commit" });
+    await page.waitForSelector("body > *", { state: "attached" });
+    expect(await page.evaluate(() => document.documentElement.getAttribute("data-qa-theme"))).toBe("dark");
+    await expect(card()).toHaveCSS("background-color", "rgb(15, 23, 42)");
+
+    await page.goto("/design");
+    await expect(page.getByRole("radio", { name: "Sombre" })).toHaveAttribute("aria-checked", "true");
+    await page.getByRole("radio", { name: /^Instance/ }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-qa-theme", /.*/);
+    await page.goto("/dashboard");
+    await expect(card()).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe("mise en page", () => {
