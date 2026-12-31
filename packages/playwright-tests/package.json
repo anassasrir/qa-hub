@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@playwright/test": "^1.66.1",
-    "playwright-bdd": "^9.2.0"
+    "playwright-bdd": "^10.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
